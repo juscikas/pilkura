@@ -1,0 +1,14 @@
+{
+  "name": "pilk-telegram-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PILK — Telegram bot, susiejantis vartotojus per /start <token>",
+  "main": "telegram-bot.js",
+  "scripts": {
+    "start": "node telegram-bot.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "pg": "^8.13.0"
+  }
+}

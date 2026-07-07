@@ -1,0 +1,170 @@
+import { NextResponse } from "next/server";
+import { Client } from "pg";
+
+/**
+ * PILK — /api/admin/import
+ * ============================================================
+ * Priima įkeltą LEA CSV failą (multipart/form-data, laukas "file"),
+ * parsina ir ATNAUJINA kainas ESAMOMS degalinėms (pagal įmonę+adresą).
+ *
+ * SĄMONINGAI NEDAROMA čia: naujų degalinių geokodavimas/Google Places
+ * paieška — tai lieka scripts/daily-update.js darbui lokaliai, nes
+ * naujos degalinės pasitaiko retai ir tas procesas sudėtingesnis.
+ * Ši funkcija tik praneša, jei randa NEATPAŽINTĄ (naują) degalinę,
+ * kad galėtum ją apdoroti atskirai.
+ * ============================================================
+ */
+
+const FUEL_MAP: Record<string, string> = {
+  "Dyzelinas": "diesel",
+  "95 benzinas": "petrol95",
+  "SND": "lpg",
+};
+
+type ParsedStation = {
+  company: string;
+  municipality: string;
+  address: string;
+  prices: Record<string, number>;
+  date: string;
+};
+
+function parseLeaCsv(text: string): { stations: ParsedStation[]; fileDate: string | null } {
+  const raw = text.replace(/^\uFEFF/, "");
+  const lines = raw.split(/\r?\n/);
+  const headerIdx = lines.findIndex((l) => l.startsWith("Įmonė;"));
+  if (headerIdx === -1) {
+    throw new Error("Nerasta antraštės eilutė – ar tikrai LEA failas?");
+  }
+  const dataLines = lines.slice(headerIdx + 1).filter((l) => l.trim() !== "");
+
+  const stations = new Map<string, ParsedStation>();
+  let fileDate: string | null = null;
+
+  for (const line of dataLines) {
+    const cols = line.split(";");
+    const [company, municipality, address, fuelType, priceStr, date] = cols.map(
+      (c) => (c || "").trim()
+    );
+    if (!company || !address || !fuelType) continue;
+    const fuelKey = FUEL_MAP[fuelType];
+    if (!fuelKey) continue;
+    const price = parseFloat(priceStr.replace(",", "."));
+    if (isNaN(price) || price <= 0) continue;
+    if (!fileDate) fileDate = date;
+
+    const key = `${company}|${address}`;
+    if (!stations.has(key)) {
+      stations.set(key, { company, municipality, address, prices: {}, date });
+    }
+    stations.get(key)!.prices[fuelKey] = price;
+  }
+  return { stations: [...stations.values()], fileDate };
+}
+
+// Hobby plane numatytas limitas 10s dažnai per mažas 753 eilučių
+// apdorojimui su daug atskirų DB užklausų — leidžiam iki 60s, IR
+// (svarbiau) žemiau sumažinam pačių užklausų kiekį nuo tūkstančių iki kelių.
+export const maxDuration = 60;
+
+export async function POST(request: Request) {
+  const url = new URL(request.url);
+  if (url.searchParams.get("secret") !== process.env.ADMIN_SECRET) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const formData = await request.formData();
+  const file = formData.get("file");
+  if (!(file instanceof File)) {
+    return NextResponse.json({ error: "Failas nerastas" }, { status: 400 });
+  }
+
+  const text = await file.text();
+  let stations: ParsedStation[];
+  let fileDate: string | null;
+  try {
+    ({ stations, fileDate } = parseLeaCsv(text));
+  } catch (err) {
+    return NextResponse.json(
+      { error: err instanceof Error ? err.message : "Nepavyko perskaityti failo" },
+      { status: 400 }
+    );
+  }
+
+  const client = new Client({ connectionString: process.env.DATABASE_URL });
+  await client.connect();
+
+  try {
+    // 1) VIENA užklausa visoms esamoms degalinėms — vietoj 753 atskirų.
+    const { rows: existingStations } = await client.query<{
+      id: string;
+      company: string;
+      address: string;
+    }>(`select id, company, address from stations`);
+
+    const stationIdByKey = new Map<string, string>();
+    for (const row of existingStations) {
+      stationIdByKey.set(`${row.company}|${row.address}`, row.id);
+    }
+
+    let updated = 0;
+    const newStations: string[] = [];
+    const priceRowsToInsert: [string, string, number, Date][] = [];
+
+    for (const s of stations) {
+      const stationId = stationIdByKey.get(`${s.company}|${s.address}`);
+
+      if (!stationId) {
+        newStations.push(`${s.company} — ${s.address}`);
+        continue;
+      }
+
+      updated++;
+      const reportedAt = fileDate ? new Date(fileDate) : new Date();
+      for (const [fuelType, price] of Object.entries(s.prices)) {
+        priceRowsToInsert.push([stationId, fuelType, price, reportedAt]);
+      }
+    }
+
+    // 2) Kainos įrašomos SUGRUPUOTAI (batch INSERT), po ~500 eilučių
+    //    per užklausą, vietoj vienos INSERT komandos kiekvienai eilutei.
+    const BATCH_SIZE = 500;
+    let priceRows = 0;
+    for (let i = 0; i < priceRowsToInsert.length; i += BATCH_SIZE) {
+      const batch = priceRowsToInsert.slice(i, i + BATCH_SIZE);
+      const values: string[] = [];
+      const params: unknown[] = [];
+      batch.forEach((row, idx) => {
+        const base = idx * 4;
+        values.push(`($${base + 1}, $${base + 2}, $${base + 3}, 'lea', $${base + 4})`);
+        params.push(...row);
+      });
+
+      await client.query(
+        `insert into station_prices (station_id, fuel_type, price, source, reported_at)
+         values ${values.join(", ")}`,
+        params
+      );
+      priceRows += batch.length;
+    }
+
+    if (fileDate) {
+      await client.query(
+        `insert into lea_reminder_log (report_date, imported_at)
+         values ($1, now())
+         on conflict (report_date) do update set imported_at = now()`,
+        [fileDate]
+      );
+    }
+
+    return NextResponse.json({
+      fileDate,
+      updated,
+      priceRows,
+      newStationsCount: newStations.length,
+      newStations: newStations.slice(0, 20),
+    });
+  } finally {
+    await client.end();
+  }
+}

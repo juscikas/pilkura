@@ -1,0 +1,6941 @@
+[
+  {
+    "lat": 54.6710312,
+    "lng": 25.1921158,
+    "name": "Circle K 1-2-3",
+    "brand": "Circle K",
+    "street": "Oslo g.",
+    "house": "12",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.557191,
+    "lng": 23.3540773,
+    "name": "Circle K „Marijampolė Centras“",
+    "brand": "Circle K",
+    "street": "Jono Dailidės g.",
+    "house": "10",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 55.3271809,
+    "lng": 26.1744803,
+    "name": "Propano ir butano dujų centras",
+    "brand": null,
+    "street": "Švenčionių g.",
+    "house": "35",
+    "city": "Ignalina"
+  },
+  {
+    "lat": 55.4129978,
+    "lng": 22.8218867,
+    "name": "Naftrus",
+    "brand": "Naftrus",
+    "street": "Šilo g.",
+    "house": "1",
+    "city": "Yliai"
+  },
+  {
+    "lat": 55.9162497,
+    "lng": 23.247172,
+    "name": "Apsaga",
+    "brand": null,
+    "street": "Nuklono g.",
+    "house": "4A",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.8988339,
+    "lng": 23.2716301,
+    "name": "CPB",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9248038,
+    "lng": 23.3340344,
+    "name": "Circle K 1-2-3 Ežeras",
+    "brand": "Circle K",
+    "street": "Vilniaus g.",
+    "house": "62",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.9247281,
+    "lng": 23.2795796,
+    "name": "Jozita",
+    "brand": "Aidma",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.8969657,
+    "lng": 21.2443997,
+    "name": "Trevena",
+    "brand": "Trevena",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9178654,
+    "lng": 23.2975256,
+    "name": "Apsaga",
+    "brand": "Apsaga",
+    "street": "Pramonės g.",
+    "house": "3A",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.3886298,
+    "lng": 23.125193,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.2973251,
+    "lng": 24.0012859,
+    "name": null,
+    "brand": "Degalinė",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.6197092,
+    "lng": 22.9586276,
+    "name": null,
+    "brand": "Kelmės autobusų parkas",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.0215753,
+    "lng": 22.9693867,
+    "name": "Ventus",
+    "brand": "Ventus",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.0781356,
+    "lng": 22.7448669,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.085509,
+    "lng": 22.7455259,
+    "name": "Ventus",
+    "brand": "Ventus",
+    "street": "Knygnešių g.",
+    "house": "9",
+    "city": "Jurbarkas"
+  },
+  {
+    "lat": 55.480987,
+    "lng": 25.5803216,
+    "name": "Degalinė",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.0382973,
+    "lng": 23.6078065,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Degalinės g.",
+    "house": "1",
+    "city": "Jaučakiai"
+  },
+  {
+    "lat": 53.9901066,
+    "lng": 24.0056413,
+    "name": "Tomega",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.723219,
+    "lng": 25.241427,
+    "name": "Stateta",
+    "brand": null,
+    "street": "Ukmergės g.",
+    "house": "246",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.2717164,
+    "lng": 22.2864955,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Šilalės g.",
+    "house": "105",
+    "city": "Papušynė"
+  },
+  {
+    "lat": 54.668216,
+    "lng": 25.2646382,
+    "name": "Metano dujų sistemos",
+    "brand": null,
+    "street": "Panerių g.",
+    "house": "42",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.9144567,
+    "lng": 23.9002271,
+    "name": "Circle K 1-2-3 „Šilkas“",
+    "brand": "Circle K",
+    "street": "Varnių g.",
+    "house": "46",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.2362512,
+    "lng": 22.2971012,
+    "name": "Madalva Suskystintos Dujos",
+    "brand": null,
+    "street": "Pramonės g.",
+    "house": "10",
+    "city": "Tauragė"
+  },
+  {
+    "lat": 55.9228966,
+    "lng": 23.355974,
+    "name": "Videra",
+    "brand": "Independent",
+    "street": "Vilniaus g.",
+    "house": "1G",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.7848954,
+    "lng": 24.6555747,
+    "name": "PB dujos",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.1060174,
+    "lng": 23.6738021,
+    "name": null,
+    "brand": "Melkasta",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.4280555,
+    "lng": 24.0012409,
+    "name": "Stateta",
+    "brand": "Stateta",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9566861,
+    "lng": 23.3205658,
+    "name": null,
+    "brand": "SGdujos",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.0128803,
+    "lng": 21.1037154,
+    "name": "Sventosios",
+    "brand": null,
+    "street": "Elijos g.",
+    "house": "26",
+    "city": "Palanga"
+  },
+  {
+    "lat": 55.3915268,
+    "lng": 23.1274348,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.2619179,
+    "lng": 22.691726,
+    "name": "milda",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.7392942,
+    "lng": 23.4962233,
+    "name": "Regusa",
+    "brand": null,
+    "street": "S. Daukanto g.",
+    "house": "19D",
+    "city": "Kazlų Rūda"
+  },
+  {
+    "lat": 54.6054654,
+    "lng": 23.4048549,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Plytinės g.",
+    "house": "2",
+    "city": "Puskelniai"
+  },
+  {
+    "lat": 55.2582123,
+    "lng": 22.2945669,
+    "name": "Susyskintos Dujos",
+    "brand": null,
+    "street": "Dariaus ir Girėno g.",
+    "house": "49",
+    "city": "Tauragė"
+  },
+  {
+    "lat": 56.3133646,
+    "lng": 22.3681624,
+    "name": "Kvistija",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.3050207,
+    "lng": 22.3510231,
+    "name": "Baltic Petroleum",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.3050341,
+    "lng": 22.3425652,
+    "name": "TPL",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.3042261,
+    "lng": 22.3602737,
+    "name": "EU",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.3088409,
+    "lng": 22.3172366,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.2212698,
+    "lng": 23.5961926,
+    "name": "Stiksas",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.0695312,
+    "lng": 24.3878814,
+    "name": "Skulas",
+    "brand": "UAB Skulas",
+    "street": "Mūšos g.",
+    "house": "2E",
+    "city": "Pasvalys"
+  },
+  {
+    "lat": 56.1639316,
+    "lng": 22.1015473,
+    "name": "Baltic Petroleum",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9792237,
+    "lng": 22.2266858,
+    "name": "Orlen",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.6767015,
+    "lng": 23.4179279,
+    "name": "Regusa",
+    "brand": null,
+    "street": "Sodo g.",
+    "house": "11",
+    "city": "Gavaltuva"
+  },
+  {
+    "lat": 55.258737,
+    "lng": 23.49586,
+    "name": "Livena",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.276977,
+    "lng": 23.9558296,
+    "name": "Degalinė",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.6502986,
+    "lng": 23.9716687,
+    "name": "Suskystintos dujos",
+    "brand": null,
+    "street": "Kęstučio g.",
+    "house": "101",
+    "city": "Prienai"
+  },
+  {
+    "lat": 54.9210858,
+    "lng": 23.8259223,
+    "name": "Dujos",
+    "brand": "Deguva",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.0788338,
+    "lng": 23.3967563,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.1383517,
+    "lng": 26.1566383,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.5138546,
+    "lng": 21.6097585,
+    "name": "Švėkšnos degalinė",
+    "brand": "Vytautas Marcinkevičius",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.7203248,
+    "lng": 21.1603801,
+    "name": "SG dujos",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.260269,
+    "lng": 21.530029,
+    "name": "Gazimpeks LPG",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.6500792,
+    "lng": 23.4529996,
+    "name": "Avansas",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.7398594,
+    "lng": 23.496041,
+    "name": "Saurida",
+    "brand": null,
+    "street": "S. Daukanto g.",
+    "house": "19E",
+    "city": "Kazlų Rūda"
+  },
+  {
+    "lat": 55.7353895,
+    "lng": 24.4056451,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9114025,
+    "lng": 24.0210519,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Biruliškių g.",
+    "house": "18A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.8970356,
+    "lng": 21.8214264,
+    "name": "Plungės Jozita",
+    "brand": "Jozita",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.3803417,
+    "lng": 22.1846673,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.667999,
+    "lng": 25.2647172,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "Panerių g.",
+    "house": "44",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.9289194,
+    "lng": 24.0381527,
+    "name": "Stateta",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.8930507,
+    "lng": 23.9958043,
+    "name": "Circle K 1-2-3 „Kalanta“",
+    "brand": "Circle K",
+    "street": "R. Kalantos g.",
+    "house": "68",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.7632628,
+    "lng": 23.7428523,
+    "name": "Baltic Patrolium",
+    "brand": "Baltic Patrolium",
+    "street": null,
+    "house": "14",
+    "city": "Užuovėja"
+  },
+  {
+    "lat": 55.3428678,
+    "lng": 21.4966992,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Tilžės g.",
+    "house": "59",
+    "city": "Šilutė"
+  },
+  {
+    "lat": 54.5660715,
+    "lng": 23.3803447,
+    "name": "Alauša",
+    "brand": null,
+    "street": "Sporto g.",
+    "house": "50",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 55.3587747,
+    "lng": 21.5031877,
+    "name": "Andopas",
+    "brand": "Andopas",
+    "street": "Ramučių g.",
+    "house": "43",
+    "city": "Barzdūnai"
+  },
+  {
+    "lat": 55.3487757,
+    "lng": 21.4691887,
+    "name": "Emsi",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.3528888,
+    "lng": 21.4631295,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.3503227,
+    "lng": 21.4745226,
+    "name": "Circle K „Šilutė“",
+    "brand": "Circle K",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.0824636,
+    "lng": 22.7886714,
+    "name": null,
+    "brand": "Olerex",
+    "street": "S. Daukanto g.",
+    "house": "66",
+    "city": "Jurbarkas"
+  },
+  {
+    "lat": 55.6085216,
+    "lng": 21.594013,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Mokyklos g.",
+    "house": "2",
+    "city": "Trepkalniai"
+  },
+  {
+    "lat": 55.3552392,
+    "lng": 21.6800717,
+    "name": "Milda",
+    "brand": "Milda",
+    "street": "Klaipėdos g.",
+    "house": "76",
+    "city": "Žemaičių Naumiestis"
+  },
+  {
+    "lat": 55.6701278,
+    "lng": 24.3498056,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Panevėžio aplinkl.",
+    "house": "5",
+    "city": "Šilagalys"
+  },
+  {
+    "lat": 54.3875212,
+    "lng": 24.0318563,
+    "name": "Stateta",
+    "brand": "Stateta",
+    "street": "Santaikos g.",
+    "house": "28B",
+    "city": "Alytus"
+  },
+  {
+    "lat": 55.6843872,
+    "lng": 21.1496218,
+    "name": "Neste „Minijos“",
+    "brand": "Neste",
+    "street": "Minijos g.",
+    "house": "119",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.7088453,
+    "lng": 25.1897487,
+    "name": "Neste „Pilaitės“",
+    "brand": "Neste",
+    "street": "Pilaitės pr.",
+    "house": "27",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.8273699,
+    "lng": 24.9856205,
+    "name": "Velseka",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.5626096,
+    "lng": 23.3323659,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "Vilkaviškio g.",
+    "house": "61D",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 54.6772095,
+    "lng": 25.2556439,
+    "name": "Neste „Rimi“",
+    "brand": "Neste",
+    "street": "Kedrų g.",
+    "house": "2",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 56.0708348,
+    "lng": 24.4111772,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Mūšos g.",
+    "house": "19",
+    "city": "Aukštikalniai"
+  },
+  {
+    "lat": 54.5603639,
+    "lng": 23.3659257,
+    "name": "Neste „Marijampolės“",
+    "brand": "Neste",
+    "street": "Stoties g.",
+    "house": "4C",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 54.9120996,
+    "lng": 23.9726146,
+    "name": "Neste „Taikos žiedo“",
+    "brand": "Neste",
+    "street": "Taikos pr.",
+    "house": "80A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.920259,
+    "lng": 23.2929924,
+    "name": "Neste „Tilžės“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.6442043,
+    "lng": 25.2070181,
+    "name": "Neste „Savanorių 1“",
+    "brand": "Neste",
+    "street": "Savanorių pr.",
+    "house": "220A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6582884,
+    "lng": 25.1588523,
+    "name": "Neste „Gariūnų“",
+    "brand": "Neste",
+    "street": "Gariūnų g.",
+    "house": "55",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6734231,
+    "lng": 25.2240676,
+    "name": "Neste „Litexpo“",
+    "brand": "Neste",
+    "street": "Parodų g.",
+    "house": "1A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.2781085,
+    "lng": 23.959972,
+    "name": "Neste „Kėdainiai“",
+    "brand": "Neste",
+    "street": "J. Basanavičiaus g.",
+    "house": "91E",
+    "city": "Kėdainiai"
+  },
+  {
+    "lat": 55.6889111,
+    "lng": 21.1551766,
+    "name": "Neste „Taikos“",
+    "brand": "Neste",
+    "street": "Taikos pr.",
+    "house": "60",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.7015789,
+    "lng": 25.2637126,
+    "name": "Neste „Saltoniškių“",
+    "brand": "Neste",
+    "street": "Geležinio Vilko g.",
+    "house": "37",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.7031833,
+    "lng": 21.1647917,
+    "name": "Neste „Sendvario“",
+    "brand": "Neste",
+    "street": "Šilutės pl.",
+    "house": "5C",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.9099418,
+    "lng": 23.9837672,
+    "name": "Neste „Pramonės“",
+    "brand": "Neste",
+    "street": "Pramonės pr.",
+    "house": "6A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.7125119,
+    "lng": 21.3819574,
+    "name": "Trevena",
+    "brand": null,
+    "street": "Klaipėdos g.",
+    "house": "39",
+    "city": "Gargždai"
+  },
+  {
+    "lat": 54.7175523,
+    "lng": 25.3044856,
+    "name": "Neste Žirmūnų",
+    "brand": "Neste",
+    "street": "Žirmūnų g.",
+    "house": "68B",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.8950704,
+    "lng": 23.9859176,
+    "name": "Neste „Kalantos“",
+    "brand": "Neste",
+    "street": "R. Kalantos g.",
+    "house": "27",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.3870841,
+    "lng": 24.0262949,
+    "name": "Neste „Santaikos“",
+    "brand": "Neste",
+    "street": "Santaikos g.",
+    "house": "34A",
+    "city": "Alytus"
+  },
+  {
+    "lat": 54.9010209,
+    "lng": 24.0311752,
+    "name": "Emsi „Palemonas“",
+    "brand": "Emsi",
+    "street": "Palemono g.",
+    "house": "3A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.3127081,
+    "lng": 23.9781131,
+    "name": null,
+    "brand": "S. Savicko IĮ",
+    "street": "S. Dariaus ir S. Girėno g.",
+    "house": "23A",
+    "city": "Kėdainiai"
+  },
+  {
+    "lat": 56.2585625,
+    "lng": 23.6218406,
+    "name": "Circle K „Joniškis“",
+    "brand": "Circle K",
+    "street": "Sidabros g.",
+    "house": "2A",
+    "city": "Satkūnai"
+  },
+  {
+    "lat": 55.73063,
+    "lng": 24.316109,
+    "name": "Neste „Babilonas“",
+    "brand": "Neste",
+    "street": "Klaipėdos g.",
+    "house": "144B",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.8757077,
+    "lng": 23.8909198,
+    "name": "Neste „Veiverių“",
+    "brand": "Neste",
+    "street": "Veiverių g.",
+    "house": "132D",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 56.0049692,
+    "lng": 22.2402294,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "Šiaulių pl.",
+    "house": "1A",
+    "city": "Gaudikaičiai"
+  },
+  {
+    "lat": 54.7119474,
+    "lng": 25.2706441,
+    "name": "Neste „Ozo“",
+    "brand": "Neste",
+    "street": "Geležinio Vilko g.",
+    "house": "63",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.9314194,
+    "lng": 23.9508055,
+    "name": "Neste „Islandijos“",
+    "brand": "Neste",
+    "street": "Islandijos pl.",
+    "house": "191E",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9255312,
+    "lng": 23.8917929,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "Žemaičių pl.",
+    "house": "26",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.7025557,
+    "lng": 25.2190197,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Justiniškių g.",
+    "house": "10",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.5051132,
+    "lng": 25.6246367,
+    "name": "Neste „Utena“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.6992459,
+    "lng": 25.2601956,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Saltoniškių g.",
+    "house": "12",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6716092,
+    "lng": 25.2700889,
+    "name": "Neste „Kauno“",
+    "brand": "Neste",
+    "street": "Kauno g.",
+    "house": "26",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.266997,
+    "lng": 22.3098059,
+    "name": "Circle K „Automatas Tauragė“",
+    "brand": "Circle K",
+    "street": "Dariaus ir Girėno g.",
+    "house": "83A",
+    "city": "Tauragė"
+  },
+  {
+    "lat": 54.9068617,
+    "lng": 23.8728216,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "Raudondvario pl.",
+    "house": "103",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.7214903,
+    "lng": 25.2561146,
+    "name": "Neste „Stanevičiaus“",
+    "brand": "Neste",
+    "street": "S. Stanevičiaus g.",
+    "house": "3",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7219616,
+    "lng": 25.2555185,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.6729525,
+    "lng": 21.2009834,
+    "name": "Neste „Smiltelės“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.709517,
+    "lng": 24.3747541,
+    "name": "Neste „Ramygalos“",
+    "brand": "Neste",
+    "street": "Ramygalos g.",
+    "house": "145B",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.6808398,
+    "lng": 25.2076283,
+    "name": "Neste „Architektų“",
+    "brand": "Neste",
+    "street": "Architektų g.",
+    "house": "130",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6550654,
+    "lng": 25.2706669,
+    "name": "Neste „Kirtimų“",
+    "brand": "Neste",
+    "street": "Dariaus ir Girėno g.",
+    "house": "17",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.7277452,
+    "lng": 24.3488051,
+    "name": "Neste „Klaipėdos“",
+    "brand": "Neste",
+    "street": "Klaipėdos g.",
+    "house": "66",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.7283773,
+    "lng": 24.3323377,
+    "name": "Neste „IKI“",
+    "brand": "Neste",
+    "street": "Klaipėdos g.",
+    "house": "81",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.9383582,
+    "lng": 23.898308,
+    "name": "Circle K 1-2-3 „Mega“",
+    "brand": "Circle K",
+    "street": "Islandijos pl.",
+    "house": "32A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.7066049,
+    "lng": 21.2385464,
+    "name": "Neste „Jakų“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.1600406,
+    "lng": 25.0099562,
+    "name": null,
+    "brand": null,
+    "street": "Rodūnės g.",
+    "house": "118",
+    "city": "Dumblė"
+  },
+  {
+    "lat": 55.9292712,
+    "lng": 23.2943335,
+    "name": "Neste „Dubijos“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9361672,
+    "lng": 23.8853207,
+    "name": "Neste „Kuršių“",
+    "brand": "Neste",
+    "street": "Kuršių g.",
+    "house": "1",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.7176528,
+    "lng": 21.1516884,
+    "name": "Neste „Artojo“",
+    "brand": "Neste",
+    "street": "Artojo g.",
+    "house": "2",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.672591,
+    "lng": 25.1982634,
+    "name": "Neste „Lazdynų“",
+    "brand": "Neste",
+    "street": "Erfurto g.",
+    "house": "41",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.3008802,
+    "lng": 20.9798761,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Nidos-Smiltynės pl.",
+    "house": "6",
+    "city": "Neringa"
+  },
+  {
+    "lat": 55.7193962,
+    "lng": 24.3488668,
+    "name": "Neste „Nemuno“",
+    "brand": "Neste",
+    "street": "Margirio g.",
+    "house": "1B",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.2215852,
+    "lng": 25.4364932,
+    "name": "Neste „Molėtų“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9162534,
+    "lng": 23.9540416,
+    "name": "Neste „Birželio“",
+    "brand": "Neste",
+    "street": "Birželio 23-iosios g.",
+    "house": "23",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.8948329,
+    "lng": 23.9441925,
+    "name": "Neste „Tunelio“",
+    "brand": "Neste",
+    "street": "Tunelio g.",
+    "house": "26",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.6700767,
+    "lng": 21.1928851,
+    "name": "Neste „Smiltelės“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.5211577,
+    "lng": 22.3659284,
+    "name": "Neste „Šilalės r.“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9483515,
+    "lng": 24.0178299,
+    "name": "Neste „Ramučių“",
+    "brand": "Neste",
+    "street": "Vijoklių g.",
+    "house": "1C",
+    "city": "Ramučiai"
+  },
+  {
+    "lat": 55.9060511,
+    "lng": 23.2595037,
+    "name": "Neste „Gegužių“",
+    "brand": "Neste",
+    "street": "Gegužių g.",
+    "house": "28",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.095503,
+    "lng": 24.312665,
+    "name": "Neste Plento",
+    "brand": "Neste",
+    "street": "Plento g.",
+    "house": "7",
+    "city": "Gudžioniai"
+  },
+  {
+    "lat": 54.9293519,
+    "lng": 23.9734688,
+    "name": "Neste „Muravos“",
+    "brand": "Neste",
+    "street": "Savanorių pr.",
+    "house": "441C",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.6703891,
+    "lng": 24.3484309,
+    "name": "Neste „Šilagalio“",
+    "brand": "Neste",
+    "street": "Panevėžio aplinkl.",
+    "house": "7",
+    "city": "Šilagalys"
+  },
+  {
+    "lat": 55.7060737,
+    "lng": 21.2025927,
+    "name": "Neste „Sudmantų“",
+    "brand": "Neste",
+    "street": "Sendvario g.",
+    "house": "2",
+    "city": "Sudmantai"
+  },
+  {
+    "lat": 54.7894417,
+    "lng": 24.6727543,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "Sabališkių g.",
+    "house": "1U",
+    "city": "Elektrėnai"
+  },
+  {
+    "lat": 54.9261978,
+    "lng": 24.0603282,
+    "name": "Neste „Ateities“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9133284,
+    "lng": 23.9116506,
+    "name": "Neste „Jonavos“",
+    "brand": "Neste",
+    "street": "Jonavos g.",
+    "house": "110",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.6767772,
+    "lng": 25.3096066,
+    "name": "Neste „Subačiaus“",
+    "brand": "Neste",
+    "street": "Subačiaus g.",
+    "house": "64",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.3298612,
+    "lng": 23.1502332,
+    "name": "Neste „Kalvarijos 1“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.2420375,
+    "lng": 24.7429222,
+    "name": "Neste „Ukmergės“",
+    "brand": "Neste",
+    "street": "Kauno g.",
+    "house": "45B",
+    "city": "Ukmergė"
+  },
+  {
+    "lat": 54.6242546,
+    "lng": 25.1117098,
+    "name": "Neste „Trakų Vokės“",
+    "brand": "Neste",
+    "street": "J. Tiškevičiaus g.",
+    "house": "19",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.408962,
+    "lng": 24.0051873,
+    "name": "Neste „Ūdrijos“",
+    "brand": "Neste",
+    "street": "Ūdrijos g.",
+    "house": "31",
+    "city": "Alytus"
+  },
+  {
+    "lat": 54.7051214,
+    "lng": 25.2149937,
+    "name": "Neste „Viršuliškių“",
+    "brand": "Neste",
+    "street": "Justiniškių g.",
+    "house": "14B",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.9338087,
+    "lng": 23.8677415,
+    "name": "Neste „Volvo“",
+    "brand": "Neste",
+    "street": "Vakarinis aplinkl.",
+    "house": "18",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.6336683,
+    "lng": 25.3047162,
+    "name": "Neste Liepkalnio",
+    "brand": "Neste",
+    "street": "Servečės g.",
+    "house": "2",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.779293,
+    "lng": 25.3420915,
+    "name": "Baltic Petroleum degalinė ir plovykla",
+    "brand": "Baltic Petroleum",
+    "street": "Visalaukio g.",
+    "house": "2",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7276506,
+    "lng": 25.235269,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Laisvės pr.",
+    "house": "125",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.9169272,
+    "lng": 21.4674662,
+    "name": "Arinta",
+    "brand": "I.Stonkuvienės prekybos įmonė",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.6950788,
+    "lng": 25.298113,
+    "name": "Circle K „Žirmūnų tiltas“",
+    "brand": "Circle K",
+    "street": "Sporto g.",
+    "house": "16A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6626698,
+    "lng": 25.2347375,
+    "name": "Circle K „Vilkpėdė I“",
+    "brand": "Circle K",
+    "street": "Savanorių pr.",
+    "house": "119A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6618437,
+    "lng": 25.2354443,
+    "name": "Circle K „Vilkpėdė II“",
+    "brand": "Circle K",
+    "street": "Savanorių pr.",
+    "house": "118",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7711498,
+    "lng": 24.8209826,
+    "name": "Viada",
+    "brand": null,
+    "street": "Kauno g.",
+    "house": "26A",
+    "city": "Vievis"
+  },
+  {
+    "lat": 54.651113,
+    "lng": 25.150232,
+    "name": "Alauša",
+    "brand": null,
+    "street": "Kirtimų g.",
+    "house": "23A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7263499,
+    "lng": 25.3265765,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Nemenčinės pl.",
+    "house": "5",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6684023,
+    "lng": 25.1116772,
+    "name": "EMSI Grigiškės",
+    "brand": "EMSI",
+    "street": "Spyglių g.",
+    "house": "2",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.9093502,
+    "lng": 23.3194771,
+    "name": "Circle K „Pabaliai“",
+    "brand": "Circle K",
+    "street": "Pramonės g.",
+    "house": "17A",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.9164743,
+    "lng": 23.3019531,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": "Pramonės g.",
+    "house": "7C",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.5691685,
+    "lng": 25.18781,
+    "name": "Dina",
+    "brand": "Dina",
+    "street": "Durpių g.",
+    "house": "45",
+    "city": "Pagiriai"
+  },
+  {
+    "lat": 54.7280617,
+    "lng": 25.3270106,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "O. Milašiaus g.",
+    "house": "31",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6227771,
+    "lng": 25.1050061,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "Gunkliškių g.",
+    "house": "2F",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.622939,
+    "lng": 25.1102914,
+    "name": "Circle K „Vokė“",
+    "brand": "Circle K",
+    "street": "J. Tiškevičiaus g.",
+    "house": "24",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6859076,
+    "lng": 25.4305922,
+    "name": "Jozita",
+    "brand": null,
+    "street": "Parko g.",
+    "house": "64",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.671123,
+    "lng": 25.262349,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Naugarduko g.",
+    "house": "74",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.5945854,
+    "lng": 26.438715,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Statybininkų g.",
+    "house": "1",
+    "city": "Visaginas"
+  },
+  {
+    "lat": 54.6515142,
+    "lng": 25.269463,
+    "name": "Circle K „Oro uostas“",
+    "brand": "Circle K",
+    "street": "Eišiškių pl.",
+    "house": "11",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6433703,
+    "lng": 25.053254,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "Sodų g.",
+    "house": "3",
+    "city": "Lentvaris"
+  },
+  {
+    "lat": 54.6953159,
+    "lng": 25.2182689,
+    "name": "Circle K „Karoliniškės“",
+    "brand": "Circle K",
+    "street": "A. P. Kavoliuko g.",
+    "house": "32A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7156342,
+    "lng": 25.2287084,
+    "name": "Neste „Justiniškių“",
+    "brand": "Neste",
+    "street": "Rygos g.",
+    "house": "2",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7234773,
+    "lng": 25.2329481,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "Laisvės pr.",
+    "house": "80B",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7028173,
+    "lng": 25.2882447,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Rinktinės g.",
+    "house": "59",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7240433,
+    "lng": 25.282353,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Kalvarijų g.",
+    "house": "161A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7223904,
+    "lng": 25.2710589,
+    "name": "Skulas",
+    "brand": "Oniks",
+    "street": "J. Kazlausko g.",
+    "house": "33",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.71083,
+    "lng": 25.2404199,
+    "name": "Alauša",
+    "brand": "Neste",
+    "street": "Buivydiškių g.",
+    "house": "5",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6212846,
+    "lng": 25.2429403,
+    "name": "Neste „Eišiškių“",
+    "brand": "Neste",
+    "street": "Eišiškių pl.",
+    "house": "82",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7202224,
+    "lng": 25.2462981,
+    "name": "Circle K „Fabijoniškės“",
+    "brand": "Circle K",
+    "street": "Ukmergės g.",
+    "house": "231",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7369212,
+    "lng": 25.2320308,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Ukmergės g.",
+    "house": "319",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7357563,
+    "lng": 25.2584607,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Ateities g.",
+    "house": "17B",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.9272209,
+    "lng": 23.9747863,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Pramonės pr.",
+    "house": "44",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.6695608,
+    "lng": 25.2790539,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Sodų g.",
+    "house": "44",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.9146664,
+    "lng": 21.0779032,
+    "name": "Circle K „Palanga“",
+    "brand": "Circle K",
+    "street": "Kretingos g.",
+    "house": "56",
+    "city": "Palanga"
+  },
+  {
+    "lat": 55.8818446,
+    "lng": 23.2052671,
+    "name": "Viada",
+    "brand": null,
+    "street": "Ilgoji g.",
+    "house": "1",
+    "city": "Aukštelkė"
+  },
+  {
+    "lat": 54.7091985,
+    "lng": 25.228042,
+    "name": "Circle K „Viršuliškės“",
+    "brand": "Circle K",
+    "street": "Laisvės pr.",
+    "house": "43C",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.665014,
+    "lng": 25.2464071,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vilkpėdės g.",
+    "house": "2",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6608366,
+    "lng": 25.2333896,
+    "name": "Baltic Petroleum",
+    "brand": "Lukoil",
+    "street": "Savanorių pr.",
+    "house": "121",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.647521,
+    "lng": 25.3040707,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Liepkalnio g.",
+    "house": "128A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.718581,
+    "lng": 25.3006212,
+    "name": "Circle K „Žirmūnai“",
+    "brand": "Circle K",
+    "street": "Kareivių g.",
+    "house": "13",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7119042,
+    "lng": 25.293066,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "P. Lukšio g.",
+    "house": "22",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7179015,
+    "lng": 25.295698,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Kareivių g.",
+    "house": "4",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6332962,
+    "lng": 25.1507286,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Kirtimų g.",
+    "house": "29",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.8732412,
+    "lng": 25.0734568,
+    "name": "Emsi",
+    "brand": "Takuras",
+    "street": "Mokyklos g.",
+    "house": null,
+    "city": "Maišiagala"
+  },
+  {
+    "lat": 54.3668526,
+    "lng": 24.3375602,
+    "name": null,
+    "brand": null,
+    "street": "Neveiglo g.",
+    "house": "25",
+    "city": "Daugai"
+  },
+  {
+    "lat": 54.7155404,
+    "lng": 25.2910226,
+    "name": "Circle K „Verkiai“",
+    "brand": "Circle K",
+    "street": "Kareivių g.",
+    "house": "3",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7137924,
+    "lng": 25.2770784,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Ozo g.",
+    "house": "12",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6710006,
+    "lng": 25.2366237,
+    "name": "Circle K „Vingis“",
+    "brand": "Circle K",
+    "street": "Geležinio Vilko g.",
+    "house": "2A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.922144,
+    "lng": 23.2971145,
+    "name": "Jozita",
+    "brand": "Videra",
+    "street": "Girulių g.",
+    "house": "1",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.6343456,
+    "lng": 23.4363401,
+    "name": "Stateta",
+    "brand": "Stateta",
+    "street": "Naujoji g.",
+    "house": "12",
+    "city": "Kantališkiai"
+  },
+  {
+    "lat": 55.7041492,
+    "lng": 21.1608983,
+    "name": "Circle K „Sendvaris“",
+    "brand": "Circle K",
+    "street": "Tilžės g.",
+    "house": "56A",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.7192159,
+    "lng": 21.1411365,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Priestočio g.",
+    "house": "28",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.7538812,
+    "lng": 21.1313388,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Liepojos g.",
+    "house": "242",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 56.011545,
+    "lng": 24.1643622,
+    "name": null,
+    "brand": "Link geležinkelio",
+    "street": "Vytauto g.",
+    "house": "73",
+    "city": "Joniškėlis"
+  },
+  {
+    "lat": 56.0559384,
+    "lng": 24.407185,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vilniaus g.",
+    "house": "50",
+    "city": "Pasvalys"
+  },
+  {
+    "lat": 54.7023542,
+    "lng": 25.2649591,
+    "name": "Circle K „Šeškinės kalnas“",
+    "brand": "Circle K",
+    "street": "Geležinio Vilko g.",
+    "house": "39",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.5762265,
+    "lng": 23.3715038,
+    "name": "Circle K „Marijampolė“",
+    "brand": "Circle K",
+    "street": "Kauno g.",
+    "house": "130",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 54.5869007,
+    "lng": 23.384638,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Kauno g.",
+    "house": "164",
+    "city": "Pietariai"
+  },
+  {
+    "lat": 54.6742264,
+    "lng": 25.222726,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Laisvės pr.",
+    "house": "8",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6941914,
+    "lng": 25.2634259,
+    "name": "Circle K „Šalia Parlamento“",
+    "brand": "Circle K",
+    "street": "A. Goštauto g.",
+    "house": "13",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.2971288,
+    "lng": 24.0770642,
+    "name": null,
+    "brand": "Ventus Nafta",
+    "street": "Aristavos g.",
+    "house": "4",
+    "city": "Aristava"
+  },
+  {
+    "lat": 54.7208615,
+    "lng": 25.284788,
+    "name": "Alauša",
+    "brand": null,
+    "street": "Kalvarijų g.",
+    "house": "204G",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6476229,
+    "lng": 23.0292475,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vytauto g.",
+    "house": "105",
+    "city": "Vilkaviškis"
+  },
+  {
+    "lat": 54.4081412,
+    "lng": 24.0166467,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Ūdrijos g.",
+    "house": "2",
+    "city": "Alytus"
+  },
+  {
+    "lat": 54.3864789,
+    "lng": 24.0330459,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Santaikos g.",
+    "house": "33",
+    "city": "Alytus"
+  },
+  {
+    "lat": 54.3950373,
+    "lng": 24.0378997,
+    "name": "Circle K „Alytus“",
+    "brand": "Circle K",
+    "street": "Rūtų g.",
+    "house": "2B",
+    "city": "Alytus"
+  },
+  {
+    "lat": 54.4140218,
+    "lng": 24.0101812,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Naujoji g.",
+    "house": "27",
+    "city": "Alytus"
+  },
+  {
+    "lat": 55.6930814,
+    "lng": 21.1747748,
+    "name": "Neste „Baltijos pr.“",
+    "brand": "Neste",
+    "street": "Šilutės pl.",
+    "house": "30",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.4030106,
+    "lng": 24.0371009,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.6817379,
+    "lng": 21.1851775,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Šilutės pl.",
+    "house": "52",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.7137686,
+    "lng": 21.3865893,
+    "name": "Trevena",
+    "brand": null,
+    "street": "Kretingos Plento g.",
+    "house": "1",
+    "city": "Gargždai"
+  },
+  {
+    "lat": 55.6832192,
+    "lng": 21.1604456,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Taikos pr.",
+    "house": "70A",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.0101814,
+    "lng": 23.9932381,
+    "name": "Circle K „Druskininkai“",
+    "brand": "Circle K",
+    "street": "M. K. Čiurlionio g.",
+    "house": "113",
+    "city": "Druskininkai"
+  },
+  {
+    "lat": 55.4645941,
+    "lng": 21.47036,
+    "name": null,
+    "brand": "Trevena",
+    "street": "Tilžės g.",
+    "house": "21",
+    "city": "Saugos"
+  },
+  {
+    "lat": 55.8275247,
+    "lng": 21.1849852,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Klaipėdos g.",
+    "house": "1A",
+    "city": "Kretingalė"
+  },
+  {
+    "lat": 54.7028361,
+    "lng": 25.2639154,
+    "name": "Circle K „Šeškinės kalnas II“",
+    "brand": "Circle K",
+    "street": "Geležinio Vilko g.",
+    "house": "4",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.4077776,
+    "lng": 24.0852189,
+    "name": "Stateta",
+    "brand": "Stateta",
+    "street": "Takniškių g.",
+    "house": "2",
+    "city": "Alytus"
+  },
+  {
+    "lat": 54.7032035,
+    "lng": 25.2574478,
+    "name": "Ecoil",
+    "brand": "Ecoil",
+    "street": "Ukmergės g.",
+    "house": "130",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6306292,
+    "lng": 24.9221499,
+    "name": "Degalinė",
+    "brand": "UAB \"Kriketas\"",
+    "street": "Senkelio g.",
+    "house": "13",
+    "city": "Trakai"
+  },
+  {
+    "lat": 54.7067331,
+    "lng": 25.304138,
+    "name": "Neste Minties",
+    "brand": "Neste",
+    "street": "Žirmūnų g.",
+    "house": "54C",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.3179455,
+    "lng": 25.381581,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Vilniaus g.",
+    "house": "5A",
+    "city": "Šalčininkai"
+  },
+  {
+    "lat": 55.9522544,
+    "lng": 25.5897676,
+    "name": "Circle K „Rokiškis“",
+    "brand": "Circle K",
+    "street": "Respublikos g.",
+    "house": "111A",
+    "city": "Rokiškis"
+  },
+  {
+    "lat": 54.6410403,
+    "lng": 25.1841354,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "Savanorių pr.",
+    "house": "225",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.8809124,
+    "lng": 24.0097867,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "T. Masiulio g.",
+    "house": "22B",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.9287546,
+    "lng": 23.2975956,
+    "name": "Circle K „Dubijos“",
+    "brand": "Circle K",
+    "street": "Dubijos g.",
+    "house": "20A",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.9341832,
+    "lng": 25.5856994,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Žemaitės g.",
+    "house": "2C",
+    "city": "Rokiškis"
+  },
+  {
+    "lat": 55.9744609,
+    "lng": 23.8689349,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Statybininkų g.",
+    "house": "28",
+    "city": "Pakruojis"
+  },
+  {
+    "lat": 54.6673528,
+    "lng": 25.1738433,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Gariūnų g.",
+    "house": "16A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 53.9998932,
+    "lng": 23.9879595,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "Gardino g.",
+    "house": "79",
+    "city": "Druskininkai"
+  },
+  {
+    "lat": 54.7514091,
+    "lng": 25.2663978,
+    "name": "Circle K",
+    "brand": null,
+    "street": "Geležinio Vilko g.",
+    "house": "24",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7041729,
+    "lng": 25.2670837,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "Geležinio Vilko g.",
+    "house": "41",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.8959396,
+    "lng": 21.2213978,
+    "name": null,
+    "brand": "Viada",
+    "street": "Sodžiaus g.",
+    "house": null,
+    "city": "Kretingsodis"
+  },
+  {
+    "lat": 54.7361439,
+    "lng": 25.2311249,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "Ukmergės g.",
+    "house": "296",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.578844,
+    "lng": 24.1706387,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Alytaus g.",
+    "house": "2",
+    "city": "Verbyliškės"
+  },
+  {
+    "lat": 54.411314,
+    "lng": 24.0676501,
+    "name": null,
+    "brand": "Saurida",
+    "street": "Miškininkų g.",
+    "house": "7",
+    "city": "Alytus"
+  },
+  {
+    "lat": 54.3847534,
+    "lng": 24.0499915,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Ulonų g.",
+    "house": "33B",
+    "city": "Alytus"
+  },
+  {
+    "lat": 54.7101432,
+    "lng": 25.1620535,
+    "name": "EMSI, Pilaitė",
+    "brand": "EMSI",
+    "street": "Pajautos g.",
+    "house": "31",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.9804516,
+    "lng": 23.8579856,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vytauto Didžiojo g.",
+    "house": "98",
+    "city": "Pakruojis"
+  },
+  {
+    "lat": 55.2865785,
+    "lng": 23.9721863,
+    "name": "Circle K „Kėdainiai“",
+    "brand": "Circle K",
+    "street": "J. Basanavičiaus g.",
+    "house": "40A",
+    "city": "Kėdainiai"
+  },
+  {
+    "lat": 54.5928045,
+    "lng": 23.3895326,
+    "name": "EMSI - Olerex",
+    "brand": "EMSI",
+    "street": "Kauno g.",
+    "house": "165",
+    "city": "Pietariai"
+  },
+  {
+    "lat": 54.8169782,
+    "lng": 24.436628,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Kauno pl.",
+    "house": "5",
+    "city": "Triliškės"
+  },
+  {
+    "lat": 54.9284023,
+    "lng": 23.9289703,
+    "name": "Circle K „Sukilėlių“",
+    "brand": "Circle K",
+    "street": "Sukilėlių pr.",
+    "house": "120",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.932337,
+    "lng": 23.9954521,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9031684,
+    "lng": 21.1058142,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9158049,
+    "lng": 23.9842047,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Pramonės pr.",
+    "house": "37",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9162307,
+    "lng": 23.9866749,
+    "name": "Circle K „Dainava“",
+    "brand": "Circle K",
+    "street": "Pramonės pr.",
+    "house": "18",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.883335,
+    "lng": 23.8936433,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Veiverių g.",
+    "house": "124B",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.8809074,
+    "lng": 23.8942285,
+    "name": "Circle K „Aleksotas“",
+    "brand": "Circle K",
+    "street": "Veiverių g.",
+    "house": "49A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9012611,
+    "lng": 23.8544346,
+    "name": "Skulas",
+    "brand": "Skulas",
+    "street": "Marvelės g.",
+    "house": "106D",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.8787413,
+    "lng": 23.9343057,
+    "name": "Viada",
+    "brand": "UAB „Viada Lt“",
+    "street": "A. Juozapavičiaus pr.",
+    "house": "92",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.8941634,
+    "lng": 23.9142006,
+    "name": "Circle K Karaliaus Mindaugo pr.",
+    "brand": "Circle K",
+    "street": "Karaliaus Mindaugo pr.",
+    "house": "34A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9201429,
+    "lng": 23.9528364,
+    "name": "Circle K „Savanorių“",
+    "brand": "Circle K",
+    "street": "Savanorių pr.",
+    "house": "321B",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.7044393,
+    "lng": 21.2216132,
+    "name": "Viada",
+    "brand": "Lukoil",
+    "street": "Vilniaus pl.",
+    "house": "6",
+    "city": "Sudmantai"
+  },
+  {
+    "lat": 55.6927888,
+    "lng": 21.179784,
+    "name": "Circle K „Žiedas“",
+    "brand": "Circle K",
+    "street": "Vilniaus pl.",
+    "house": "1A",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.7049578,
+    "lng": 21.1635571,
+    "name": "Baltic Petroleum",
+    "brand": "UAB Baltic Petroleum",
+    "street": "Šilutės pl.",
+    "house": "1",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.924924,
+    "lng": 23.9423227,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "P. Lukšio g.",
+    "house": "66A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9334544,
+    "lng": 23.9683722,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Islandijos pl.",
+    "house": "61",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.6529527,
+    "lng": 25.2722041,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Dariaus ir Girėno g.",
+    "house": "30A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.8116756,
+    "lng": 23.550089,
+    "name": "Circle K „Radviliškis“",
+    "brand": "Circle K",
+    "street": "Gedimino g.",
+    "house": "42B",
+    "city": "Radviliškis"
+  },
+  {
+    "lat": 55.8006687,
+    "lng": 23.5654282,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.8154505,
+    "lng": 23.5436826,
+    "name": null,
+    "brand": "Apsaga",
+    "street": "Šiaulių g.",
+    "house": "12",
+    "city": "Radviliškis"
+  },
+  {
+    "lat": 55.8146018,
+    "lng": 23.553195,
+    "name": null,
+    "brand": "Saurida",
+    "street": "Gedimino g.",
+    "house": "50C",
+    "city": "Radviliškis"
+  },
+  {
+    "lat": 54.8357457,
+    "lng": 25.4601235,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Taikos g.",
+    "house": "1",
+    "city": "Kreivalaužiai"
+  },
+  {
+    "lat": 55.7731851,
+    "lng": 23.6561664,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": "Radviliškio pl.",
+    "house": "2",
+    "city": "Velžiai"
+  },
+  {
+    "lat": 54.771033,
+    "lng": 23.7654659,
+    "name": "Skulas",
+    "brand": null,
+    "street": "Liepų g.",
+    "house": "20",
+    "city": "Mauručiai"
+  },
+  {
+    "lat": 54.692177,
+    "lng": 25.3466702,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Stepono Batoro g.",
+    "house": "15",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.5578235,
+    "lng": 23.6562921,
+    "name": null,
+    "brand": "Valdegra",
+    "street": "Prienų g.",
+    "house": "7",
+    "city": "Igliauka"
+  },
+  {
+    "lat": 55.6757921,
+    "lng": 25.3586266,
+    "name": "Narjanta",
+    "brand": "Narjanta",
+    "street": null,
+    "house": "2",
+    "city": "Sausalaukė"
+  },
+  {
+    "lat": 54.3791164,
+    "lng": 23.5285825,
+    "name": "Kvistija",
+    "brand": null,
+    "street": "Alytaus g.",
+    "house": "59",
+    "city": "Krosna"
+  },
+  {
+    "lat": 54.2395118,
+    "lng": 23.8230697,
+    "name": "Melkasta",
+    "brand": "Melkasta",
+    "street": "Algirdo g.",
+    "house": "35A",
+    "city": "Seirijai"
+  },
+  {
+    "lat": 54.2267856,
+    "lng": 23.5253543,
+    "name": "Circle K „Lazdijai“",
+    "brand": "Circle K",
+    "street": null,
+    "house": "1",
+    "city": "Nekrūnai"
+  },
+  {
+    "lat": 54.2334373,
+    "lng": 23.5401948,
+    "name": null,
+    "brand": "Martas",
+    "street": "Panarvės g.",
+    "house": "1",
+    "city": "Panarvė"
+  },
+  {
+    "lat": 54.2288661,
+    "lng": 23.5282733,
+    "name": null,
+    "brand": "Dujotra",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.6566546,
+    "lng": 21.1824418,
+    "name": "Circle K „Jūrininkai“",
+    "brand": "Circle K",
+    "street": "Jūrininkų pr.",
+    "house": "31",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.6568367,
+    "lng": 21.1837589,
+    "name": "Saurida",
+    "brand": null,
+    "street": "Jūrininkų pr.",
+    "house": "29",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.768622,
+    "lng": 25.1959969,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Senasis Ukmergės kel.",
+    "house": "4A",
+    "city": "Užubaliai"
+  },
+  {
+    "lat": 54.6284881,
+    "lng": 23.9586526,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Vilniaus g.",
+    "house": "3A",
+    "city": "Prienai"
+  },
+  {
+    "lat": 55.4957997,
+    "lng": 25.5830461,
+    "name": "Circle K „Utena“ II",
+    "brand": "Circle K",
+    "street": "J. Basanavičiaus g.",
+    "house": "3A",
+    "city": "Utena"
+  },
+  {
+    "lat": 55.4953208,
+    "lng": 25.5748447,
+    "name": "Baltic Petroleum",
+    "brand": null,
+    "street": "J. Basanavičiaus g.",
+    "house": "1B",
+    "city": "Utena"
+  },
+  {
+    "lat": 55.5050028,
+    "lng": 25.6209441,
+    "name": "Circle K „Utena“ I",
+    "brand": "Circle K",
+    "street": "J. Basanavičiaus g.",
+    "house": "108A",
+    "city": "Utena"
+  },
+  {
+    "lat": 55.9235475,
+    "lng": 23.3500984,
+    "name": "Apsaga",
+    "brand": "Apsaga",
+    "street": "Vilniaus g.",
+    "house": "16",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.0458393,
+    "lng": 24.9427315,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Plento g.",
+    "house": "4",
+    "city": "Širvintos"
+  },
+  {
+    "lat": 55.0322619,
+    "lng": 24.9671254,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Musninkų g.",
+    "house": "21",
+    "city": "Širvintos"
+  },
+  {
+    "lat": 55.3709617,
+    "lng": 23.1331381,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Vilniaus g.",
+    "house": "30",
+    "city": "Raseiniai"
+  },
+  {
+    "lat": 55.3706565,
+    "lng": 23.1192973,
+    "name": "Milda",
+    "brand": "Milda",
+    "street": "Jurbarko g.",
+    "house": "34",
+    "city": "Raseiniai"
+  },
+  {
+    "lat": 55.9480818,
+    "lng": 23.320396,
+    "name": "Janasa",
+    "brand": null,
+    "street": "Žemaitės g.",
+    "house": "131C",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.8522337,
+    "lng": 23.1769432,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Antano Skelčio g.",
+    "house": "4",
+    "city": "Griškabūdis"
+  },
+  {
+    "lat": 54.9453642,
+    "lng": 23.0457682,
+    "name": "Baltic Petroleum",
+    "brand": null,
+    "street": "Sodų g.",
+    "house": "1",
+    "city": "Šakiai"
+  },
+  {
+    "lat": 55.6985727,
+    "lng": 21.1673283,
+    "name": "Orlen - Lietuva",
+    "brand": "AB „Ventus-Nafta“",
+    "street": "Šilutės pl.",
+    "house": "26A",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.8844556,
+    "lng": 21.2215303,
+    "name": "Milda",
+    "brand": null,
+    "street": "Tiekėjų g.",
+    "house": "34A",
+    "city": "Kretinga"
+  },
+  {
+    "lat": 55.8635199,
+    "lng": 21.2177356,
+    "name": "Circle K „Kretinga“",
+    "brand": "Circle K",
+    "street": "Klaipėdos g.",
+    "house": "155",
+    "city": "Kretinga"
+  },
+  {
+    "lat": 55.8905707,
+    "lng": 21.2782712,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vytauto g.",
+    "house": "163",
+    "city": "Kretinga"
+  },
+  {
+    "lat": 55.7304558,
+    "lng": 22.3767964,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Dariaus ir Girėno g.",
+    "house": "77",
+    "city": "Ožtakiai"
+  },
+  {
+    "lat": 54.5780863,
+    "lng": 24.5215204,
+    "name": "Borusta",
+    "brand": null,
+    "street": "Vilniaus g.",
+    "house": "2A",
+    "city": "Aukštadvaris"
+  },
+  {
+    "lat": 55.2665027,
+    "lng": 22.3115465,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Dariaus ir Girėno g.",
+    "house": "138",
+    "city": "Tauragė"
+  },
+  {
+    "lat": 55.706468,
+    "lng": 21.3635213,
+    "name": "Jozita",
+    "brand": null,
+    "street": "Gamyklos g.",
+    "house": "1",
+    "city": "Gargždai"
+  },
+  {
+    "lat": 54.86734,
+    "lng": 23.8872981,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Veiverių g.",
+    "house": "148B",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.6526604,
+    "lng": 25.3057008,
+    "name": "Emsi",
+    "brand": "Ervin",
+    "street": "Liepkalnio g.",
+    "house": "112A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.9707468,
+    "lng": 23.5873483,
+    "name": "Naftrus",
+    "brand": null,
+    "street": "Topolių g.",
+    "house": "1",
+    "city": "Degučiai"
+  },
+  {
+    "lat": 55.9406196,
+    "lng": 23.3262751,
+    "name": "Apsaga",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9657978,
+    "lng": 23.8797092,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": null,
+    "house": "4",
+    "city": "Kuosiškiai"
+  },
+  {
+    "lat": 55.5187284,
+    "lng": 23.7735852,
+    "name": null,
+    "brand": null,
+    "street": "Baisogalos g.",
+    "house": "5",
+    "city": "Gudžiūnai"
+  },
+  {
+    "lat": 55.4985522,
+    "lng": 25.5839697,
+    "name": "Narjanta",
+    "brand": "Narjanta",
+    "street": "Palangos g.",
+    "house": "66",
+    "city": "Utena"
+  },
+  {
+    "lat": 55.9563506,
+    "lng": 23.3084283,
+    "name": null,
+    "brand": "Apsaga",
+    "street": "V. Bielskio g.",
+    "house": "47A",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.3899925,
+    "lng": 23.1307633,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Maironio g.",
+    "house": "78B",
+    "city": "Raseiniai"
+  },
+  {
+    "lat": 54.9591245,
+    "lng": 23.8668279,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Verslo g.",
+    "house": "13A",
+    "city": "Kumpiai"
+  },
+  {
+    "lat": 55.2173358,
+    "lng": 25.4033091,
+    "name": "Baltic petroleum",
+    "brand": "Baltic petroleum",
+    "street": "Vilniaus g.",
+    "house": "104",
+    "city": "Molėtai"
+  },
+  {
+    "lat": 55.2239273,
+    "lng": 25.4052818,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.5939906,
+    "lng": 25.8334503,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Plento g.",
+    "house": "17",
+    "city": "Daugailiai"
+  },
+  {
+    "lat": 56.2981023,
+    "lng": 22.8850986,
+    "name": null,
+    "brand": null,
+    "street": "Pašakarnių g.",
+    "house": "1",
+    "city": "Pašakarniai"
+  },
+  {
+    "lat": 55.9998788,
+    "lng": 22.9476559,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vilniaus g.",
+    "house": "38A",
+    "city": "Kuršėnai"
+  },
+  {
+    "lat": 55.5118495,
+    "lng": 25.6000105,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Palijoniškio g.",
+    "house": "1",
+    "city": "Utena"
+  },
+  {
+    "lat": 56.0148116,
+    "lng": 22.9514347,
+    "name": "Atsiauta",
+    "brand": null,
+    "street": "Vytauto g.",
+    "house": "80",
+    "city": "Kuršėnai"
+  },
+  {
+    "lat": 55.7295323,
+    "lng": 24.3184635,
+    "name": "Kovaras",
+    "brand": null,
+    "street": "Klaipėdos g.",
+    "house": "111",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.7482114,
+    "lng": 24.3908576,
+    "name": null,
+    "brand": "Orlen",
+    "street": "Senamiesčio g.",
+    "house": "115",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.7317369,
+    "lng": 24.3424294,
+    "name": "Circle K „Parkas“",
+    "brand": "Circle K",
+    "street": "Parko g.",
+    "house": "7A",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.7902116,
+    "lng": 21.1416273,
+    "name": "Emsi",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.7372264,
+    "lng": 26.2729486,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Vytauto g.",
+    "house": "61",
+    "city": "Sarakiškės"
+  },
+  {
+    "lat": 55.9441116,
+    "lng": 23.3314036,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Tilžės g.",
+    "house": "274",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.3287083,
+    "lng": 23.1475358,
+    "name": "RV station",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.3769391,
+    "lng": 21.4704514,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Klaipėdos g.",
+    "house": "60",
+    "city": "Traksėdžiai"
+  },
+  {
+    "lat": 54.6819317,
+    "lng": 25.3140071,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Olandų g.",
+    "house": "57",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.549682,
+    "lng": 25.6800403,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Pasieniečių g.",
+    "house": "10",
+    "city": "Medininkai"
+  },
+  {
+    "lat": 56.3144578,
+    "lng": 22.3110051,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Skuodo g.",
+    "house": "14",
+    "city": "Mažeikiai"
+  },
+  {
+    "lat": 55.6850161,
+    "lng": 25.3528635,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9180087,
+    "lng": 23.8736664,
+    "name": "Viada",
+    "brand": "UAB „Viada LT“",
+    "street": "Baltijos g.",
+    "house": "90B",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.935091,
+    "lng": 23.9662932,
+    "name": "Circle K „Greitkelis I“",
+    "brand": "Circle K",
+    "street": "Briedžių tak.",
+    "house": "6C",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.6434337,
+    "lng": 22.9255804,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "V. Putvinskio g.",
+    "house": "37",
+    "city": "Kelmė"
+  },
+  {
+    "lat": 55.70908,
+    "lng": 24.3733592,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Ramygalos g.",
+    "house": "186G",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.9201683,
+    "lng": 23.4259981,
+    "name": null,
+    "brand": "Alauša",
+    "street": "Plento g.",
+    "house": "2B",
+    "city": "Kairiai"
+  },
+  {
+    "lat": 55.9225032,
+    "lng": 23.3579554,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Užmiesčio g.",
+    "house": "2",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.9228671,
+    "lng": 23.8698791,
+    "name": "Jozita",
+    "brand": null,
+    "street": "Baltų pr.",
+    "house": "141A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 56.0991989,
+    "lng": 23.2658301,
+    "name": null,
+    "brand": null,
+    "street": "M. Katiliškio g.",
+    "house": "50",
+    "city": "Gruzdžiai"
+  },
+  {
+    "lat": 56.2700097,
+    "lng": 21.5471475,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vilniaus g.",
+    "house": "50",
+    "city": "Skuodas"
+  },
+  {
+    "lat": 55.9064008,
+    "lng": 24.3387571,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": null,
+    "house": "10",
+    "city": "Sereikoniai"
+  },
+  {
+    "lat": 55.9771178,
+    "lng": 22.26512,
+    "name": "Circle K „Telšiai“",
+    "brand": "Circle K",
+    "street": "Luokės g.",
+    "house": "70",
+    "city": "Telšiai"
+  },
+  {
+    "lat": 56.3052828,
+    "lng": 22.3424876,
+    "name": "Tripletas",
+    "brand": null,
+    "street": "Sedos g.",
+    "house": "16",
+    "city": "Mažeikiai"
+  },
+  {
+    "lat": 54.439594,
+    "lng": 25.3273439,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Lydos g.",
+    "house": "13",
+    "city": "Jašiūnai"
+  },
+  {
+    "lat": 55.5848609,
+    "lng": 24.8784603,
+    "name": null,
+    "brand": "Link geležinkelio",
+    "street": "Vilniaus g.",
+    "house": "32",
+    "city": "Troškūnai"
+  },
+  {
+    "lat": 55.3320148,
+    "lng": 26.1671422,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Švenčionių g.",
+    "house": "29A",
+    "city": "Ignalina"
+  },
+  {
+    "lat": 54.5264492,
+    "lng": 24.8350464,
+    "name": "Livena",
+    "brand": "Livena",
+    "street": "Trakų g.",
+    "house": "1A",
+    "city": "Rūdiškės"
+  },
+  {
+    "lat": 54.7677118,
+    "lng": 25.2725284,
+    "name": "Baltic Petroleum",
+    "brand": "UAB Baltic Petroleum",
+    "street": "Molėtų pl.",
+    "house": "27A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6404827,
+    "lng": 25.26748,
+    "name": "Baltic Petroleum",
+    "brand": "UAB Baltic Petroleum",
+    "street": "Metalo g.",
+    "house": "4B",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.3183227,
+    "lng": 23.2108121,
+    "name": "Girkantas",
+    "brand": "Girkantas",
+    "street": "Žemaičių g.",
+    "house": "39",
+    "city": "Girkalnis"
+  },
+  {
+    "lat": 56.003941,
+    "lng": 22.2447459,
+    "name": "Baltic Petroleum",
+    "brand": "UAB Baltic Petroleum",
+    "street": "Šiaulių pl.",
+    "house": "12",
+    "city": "Telšiai"
+  },
+  {
+    "lat": 55.7531721,
+    "lng": 24.312038,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "Pušaloto g.",
+    "house": "193A",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.5085163,
+    "lng": 25.0961825,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "Mindaugo g.",
+    "house": "23C",
+    "city": "Anykščiai"
+  },
+  {
+    "lat": 55.0581348,
+    "lng": 24.2634653,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "Plento g.",
+    "house": "46",
+    "city": "Spanėnai"
+  },
+  {
+    "lat": 54.6364068,
+    "lng": 23.0747794,
+    "name": "Circle K „Vilkaviškis“",
+    "brand": "Circle K",
+    "street": "Vilkaviškio g.",
+    "house": "10",
+    "city": "Serdokai"
+  },
+  {
+    "lat": 54.8551053,
+    "lng": 24.0131235,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Didžioji g.",
+    "house": "84",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.8856955,
+    "lng": 23.9119635,
+    "name": "Baltic Petroleum",
+    "brand": "UAB Baltic Petroleum",
+    "street": "H. ir O. Minkovskių g.",
+    "house": "132",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.7208155,
+    "lng": 21.1524956,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Liepų g.",
+    "house": "79A",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.7215435,
+    "lng": 25.2949823,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Verkių g.",
+    "house": "52",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.0946203,
+    "lng": 23.8714383,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "Merkinės g.",
+    "house": "37",
+    "city": "Leipalingis"
+  },
+  {
+    "lat": 54.533804,
+    "lng": 23.353361,
+    "name": "Baltic Petroleum",
+    "brand": "UAB Baltic Petroleum",
+    "street": "P. Armino g.",
+    "house": "69",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 55.3867046,
+    "lng": 22.9013435,
+    "name": "Viada",
+    "brand": null,
+    "street": null,
+    "house": "5",
+    "city": "Vejukai"
+  },
+  {
+    "lat": 55.5702272,
+    "lng": 22.1763663,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9992648,
+    "lng": 22.9897115,
+    "name": "Circle K „Kuršėnai“",
+    "brand": "Circle K",
+    "street": "Plento g.",
+    "house": "1",
+    "city": "Kuršėnai"
+  },
+  {
+    "lat": 55.6195032,
+    "lng": 22.2461651,
+    "name": "Degalinė",
+    "brand": null,
+    "street": "Paršežerio g.",
+    "house": "1",
+    "city": "Vabalai"
+  },
+  {
+    "lat": 54.6590738,
+    "lng": 23.0306273,
+    "name": null,
+    "brand": null,
+    "street": "Nepriklausomybės g.",
+    "house": "65A",
+    "city": "Vilkaviškis"
+  },
+  {
+    "lat": 55.7189002,
+    "lng": 21.2934967,
+    "name": "Vlantana",
+    "brand": null,
+    "street": "Dvaro g.",
+    "house": "1A",
+    "city": "Gobergiškė"
+  },
+  {
+    "lat": 54.703385,
+    "lng": 25.4159381,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Šiaurės g.",
+    "house": "39",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.0703708,
+    "lng": 24.2635502,
+    "name": "Circle K Jonava",
+    "brand": "Circle K",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.0823622,
+    "lng": 24.2709386,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "Žemaitės g.",
+    "house": "1",
+    "city": "Jonava"
+  },
+  {
+    "lat": 54.6581148,
+    "lng": 23.0332434,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "S. Nėries g.",
+    "house": "38",
+    "city": "Vilkaviškis"
+  },
+  {
+    "lat": 56.2073843,
+    "lng": 23.5804897,
+    "name": "Apsaga",
+    "brand": "Apsaga",
+    "street": null,
+    "house": "13",
+    "city": "Radikiai"
+  },
+  {
+    "lat": 55.0720681,
+    "lng": 24.2948418,
+    "name": "Žibalas",
+    "brand": null,
+    "street": "Taurostos g.",
+    "house": "60",
+    "city": "Jonava"
+  },
+  {
+    "lat": 55.4970016,
+    "lng": 25.6307779,
+    "name": "Viada",
+    "brand": null,
+    "street": "Metalo g.",
+    "house": "8",
+    "city": "Utena"
+  },
+  {
+    "lat": 54.6433403,
+    "lng": 23.0530856,
+    "name": "Vildega",
+    "brand": "Vildega",
+    "street": "Vytauto g.",
+    "house": "2D",
+    "city": "Vilkaviškis"
+  },
+  {
+    "lat": 54.9176848,
+    "lng": 23.8630657,
+    "name": "Viada",
+    "brand": "UAB „Viada LT“",
+    "street": "Miežėnų g.",
+    "house": "18",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 56.2246233,
+    "lng": 23.6010978,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vilniaus g.",
+    "house": "51",
+    "city": "Joniškis"
+  },
+  {
+    "lat": 55.7317427,
+    "lng": 24.3406939,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Nemuno g.",
+    "house": "79A",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.7865546,
+    "lng": 24.7141268,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.1648783,
+    "lng": 24.5157638,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.2076706,
+    "lng": 24.7708028,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "Jaunimo g.",
+    "house": "2A",
+    "city": "Biržai"
+  },
+  {
+    "lat": 54.7030388,
+    "lng": 25.2041324,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Pilaitės pr.",
+    "house": "13",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.0708628,
+    "lng": 24.2588541,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Vasario 16-osios g.",
+    "house": "70",
+    "city": "Jonava"
+  },
+  {
+    "lat": 56.1887612,
+    "lng": 24.7384429,
+    "name": "Viada",
+    "brand": null,
+    "street": "Plento g.",
+    "house": "37",
+    "city": "Biržai"
+  },
+  {
+    "lat": 55.5941816,
+    "lng": 23.1794982,
+    "name": "Antivis",
+    "brand": "Antivis",
+    "street": "Žemaitės g.",
+    "house": "14",
+    "city": "Tytuvėnai"
+  },
+  {
+    "lat": 54.933611,
+    "lng": 23.9657729,
+    "name": "Circle K „Greitkelis II“",
+    "brand": "Circle K",
+    "street": "Islandijos pl.",
+    "house": "61C",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.2382569,
+    "lng": 22.297783,
+    "name": "Littaura",
+    "brand": "Littaura",
+    "street": "Pramonės g.",
+    "house": "6",
+    "city": "Tauragė"
+  },
+  {
+    "lat": 55.2408127,
+    "lng": 22.3053303,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Pramonės g.",
+    "house": "1",
+    "city": "Tauragė"
+  },
+  {
+    "lat": 54.6019422,
+    "lng": 23.19496,
+    "name": "Olerex",
+    "brand": null,
+    "street": "Marijampolės g.",
+    "house": "8",
+    "city": "Rūda"
+  },
+  {
+    "lat": 56.3104892,
+    "lng": 23.3807815,
+    "name": null,
+    "brand": null,
+    "street": "Liepų g.",
+    "house": "22",
+    "city": "Skaistgirys"
+  },
+  {
+    "lat": 55.7486734,
+    "lng": 24.1459104,
+    "name": null,
+    "brand": "Veeko",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9198842,
+    "lng": 21.8570738,
+    "name": "Milda",
+    "brand": null,
+    "street": "Dariaus ir Girėno g.",
+    "house": "31",
+    "city": "Plungė"
+  },
+  {
+    "lat": 55.9030779,
+    "lng": 21.8301663,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "J. Tumo-Vaižganto g.",
+    "house": "102",
+    "city": "Plungė"
+  },
+  {
+    "lat": 55.8982917,
+    "lng": 21.8398639,
+    "name": "Viada",
+    "brand": null,
+    "street": "Žaltakalnio g.",
+    "house": "10",
+    "city": "Plungė"
+  },
+  {
+    "lat": 55.7007719,
+    "lng": 21.2004995,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.3646438,
+    "lng": 24.8372727,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vilniaus g.",
+    "house": "6",
+    "city": "Valkininkai"
+  },
+  {
+    "lat": 55.94306,
+    "lng": 25.5856573,
+    "name": "Reksvalis",
+    "brand": "UAB „Reksvalis“",
+    "street": "Panevėžio g.",
+    "house": "7C",
+    "city": "Rokiškis"
+  },
+  {
+    "lat": 55.9931965,
+    "lng": 22.2402447,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9997725,
+    "lng": 22.2413758,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.2207786,
+    "lng": 23.5089372,
+    "name": null,
+    "brand": "Baltic Petroleum",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.582934,
+    "lng": 23.3709915,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": null,
+    "house": null,
+    "city": "Aleksandravas"
+  },
+  {
+    "lat": 55.6412612,
+    "lng": 22.9268833,
+    "name": "Milda",
+    "brand": null,
+    "street": "V. Putvinskio g.",
+    "house": "29",
+    "city": "Kelmė"
+  },
+  {
+    "lat": 55.6871362,
+    "lng": 21.693441,
+    "name": "Trevena",
+    "brand": "Treventa",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.956265,
+    "lng": 23.3428393,
+    "name": "Abromika",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.2423862,
+    "lng": 22.2496788,
+    "name": "Bonsa",
+    "brand": null,
+    "street": "Tilžės pl.",
+    "house": "46",
+    "city": "Taurai"
+  },
+  {
+    "lat": 55.2432846,
+    "lng": 22.2530248,
+    "name": "Naftos dujos",
+    "brand": null,
+    "street": "Tilžės pl.",
+    "house": "36",
+    "city": "Taurai"
+  },
+  {
+    "lat": 55.9288944,
+    "lng": 21.6199101,
+    "name": "Naftos dujos",
+    "brand": null,
+    "street": "Minijos g.",
+    "house": "1",
+    "city": "Aleksandravas"
+  },
+  {
+    "lat": 55.6181537,
+    "lng": 22.9016969,
+    "name": "Viada",
+    "brand": null,
+    "street": null,
+    "house": "1",
+    "city": "Kuršukai"
+  },
+  {
+    "lat": 54.7222129,
+    "lng": 25.3171415,
+    "name": "Baltic petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Antakalnio g.",
+    "house": "128",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7609694,
+    "lng": 23.7132251,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Kauno g.",
+    "house": null,
+    "city": "Veiveriai"
+  },
+  {
+    "lat": 55.0245748,
+    "lng": 24.9855381,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Paširvio g.",
+    "house": "1",
+    "city": "Paširvintis"
+  },
+  {
+    "lat": 55.7514506,
+    "lng": 21.1732375,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Šilelių g.",
+    "house": "1",
+    "city": "Slengiai"
+  },
+  {
+    "lat": 54.2183435,
+    "lng": 24.565626,
+    "name": "Baltic Petroleum",
+    "brand": null,
+    "street": "M. K. Čiurlionio g.",
+    "house": "63",
+    "city": "Varėna"
+  },
+  {
+    "lat": 54.2564367,
+    "lng": 24.5470864,
+    "name": "Baltic Petroleum",
+    "brand": "Lariteksas",
+    "street": "Vilniaus g.",
+    "house": "6A",
+    "city": "Senoji Varėna"
+  },
+  {
+    "lat": 55.3040172,
+    "lng": 22.041082,
+    "name": "Žygtaura",
+    "brand": "Žygtaura",
+    "street": "Žygaičių g.",
+    "house": "2",
+    "city": "Žygaičiai"
+  },
+  {
+    "lat": 55.083091,
+    "lng": 22.7886776,
+    "name": "Suskystintos dujos",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.692421,
+    "lng": 21.153759,
+    "name": "Circle K 1-2-3 „Taika“",
+    "brand": "Circle K",
+    "street": "Taikos pr.",
+    "house": "61B",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.9515318,
+    "lng": 23.8936352,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "Vandžiogalos pl.",
+    "house": "86A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.2405432,
+    "lng": 24.7875661,
+    "name": "Bemija",
+    "brand": "Bemija",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.6586666,
+    "lng": 25.2666141,
+    "name": "Circle K „Tūkstantmetis“",
+    "brand": "Circle K",
+    "street": "Prūsų g.",
+    "house": "26A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.2442624,
+    "lng": 22.303731,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Gedimino g.",
+    "house": "46",
+    "city": "Tauragė"
+  },
+  {
+    "lat": 55.2482941,
+    "lng": 22.3030291,
+    "name": "Circle K „Tauragė“",
+    "brand": "Circle K",
+    "street": "Gedimino g.",
+    "house": "47",
+    "city": "Tauragė"
+  },
+  {
+    "lat": 54.3398509,
+    "lng": 23.1630629,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Muitinės g.",
+    "house": "35",
+    "city": "Pelucmurgiai"
+  },
+  {
+    "lat": 54.2954796,
+    "lng": 25.3598364,
+    "name": "Tomega",
+    "brand": "Tomega",
+    "street": "Solidarumo pl.",
+    "house": "8",
+    "city": "Tartokas"
+  },
+  {
+    "lat": 54.8550869,
+    "lng": 24.4417262,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Gedimino g.",
+    "house": "135",
+    "city": "Kaišiadorys"
+  },
+  {
+    "lat": 54.9527529,
+    "lng": 23.0803095,
+    "name": "Olerex",
+    "brand": "Olerex",
+    "street": "Kauno g.",
+    "house": "50",
+    "city": "Girėnai"
+  },
+  {
+    "lat": 54.9541393,
+    "lng": 23.0246367,
+    "name": "Olerex",
+    "brand": null,
+    "street": "V. Kudirkos g.",
+    "house": "11D",
+    "city": "Šakiai"
+  },
+  {
+    "lat": 54.8495193,
+    "lng": 23.9670945,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Marijampolės pl.",
+    "house": "29",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.8501921,
+    "lng": 23.9657453,
+    "name": "Regusa",
+    "brand": null,
+    "street": "Marijampolės pl.",
+    "house": "20",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 56.1152757,
+    "lng": 24.4706809,
+    "name": "Neste „Pasvalio r.“",
+    "brand": "Neste",
+    "street": "Ąžuolpamūšio g.",
+    "house": "1A",
+    "city": "Raubonys"
+  },
+  {
+    "lat": 54.3818622,
+    "lng": 23.9930898,
+    "name": "Skulas",
+    "brand": "Skulas",
+    "street": "Kalninės g.",
+    "house": "5",
+    "city": "Likiškėliai"
+  },
+  {
+    "lat": 54.6442732,
+    "lng": 25.3367099,
+    "name": null,
+    "brand": null,
+    "street": "Topolių g.",
+    "house": "3",
+    "city": "Nemėžis"
+  },
+  {
+    "lat": 54.5972045,
+    "lng": 25.3151569,
+    "name": "Jozita",
+    "brand": null,
+    "street": "Jašiūnų g.",
+    "house": "2",
+    "city": "Kineliai"
+  },
+  {
+    "lat": 54.6271882,
+    "lng": 25.1488989,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.2239845,
+    "lng": 25.3954842,
+    "name": "Suskystintos dujos",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.7359499,
+    "lng": 25.2654451,
+    "name": "Circle K „Baltupiai“",
+    "brand": "Circle K",
+    "street": "Baltupio g.",
+    "house": "10",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6566467,
+    "lng": 25.2920381,
+    "name": "Neste „Žirnių“",
+    "brand": "Neste",
+    "street": "Žirnių g.",
+    "house": "17",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.5226029,
+    "lng": 25.0879999,
+    "name": "Baltic Petroleum",
+    "brand": null,
+    "street": "A. Vienuolio g.",
+    "house": "34A",
+    "city": "Anykščiai"
+  },
+  {
+    "lat": 55.522041,
+    "lng": 25.0863648,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "A. Vienuolio g.",
+    "house": "34",
+    "city": "Anykščiai"
+  },
+  {
+    "lat": 55.1200151,
+    "lng": 26.131442,
+    "name": "Pb",
+    "brand": null,
+    "street": "Aukštaičių g.",
+    "house": "2A",
+    "city": "Cirkliškis"
+  },
+  {
+    "lat": 55.1254446,
+    "lng": 26.1453349,
+    "name": "Viada",
+    "brand": null,
+    "street": "Vilniaus g.",
+    "house": "50A",
+    "city": "Švenčionys"
+  },
+  {
+    "lat": 54.8851506,
+    "lng": 24.0060133,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "T. Masiulio g.",
+    "house": "16C",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.1685043,
+    "lng": 26.0151652,
+    "name": null,
+    "brand": null,
+    "street": "Žemutinė g.",
+    "house": "51A",
+    "city": "Švenčionėliai"
+  },
+  {
+    "lat": 55.7431842,
+    "lng": 24.3424992,
+    "name": "Deliuvis",
+    "brand": "Deliuvis",
+    "street": "S. Kerbedžio g.",
+    "house": "2",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.7368508,
+    "lng": 24.3871858,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Venslaviškio g.",
+    "house": "16",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.7153855,
+    "lng": 24.3571804,
+    "name": null,
+    "brand": null,
+    "street": "Beržų g.",
+    "house": "2",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.7733399,
+    "lng": 24.7543979,
+    "name": "Narjanta",
+    "brand": null,
+    "street": null,
+    "house": "2",
+    "city": "Dvariškiai"
+  },
+  {
+    "lat": 55.4015696,
+    "lng": 22.5977642,
+    "name": "Milda",
+    "brand": null,
+    "street": "Adakavo g.",
+    "house": "1",
+    "city": "Skaudvilė"
+  },
+  {
+    "lat": 55.7100921,
+    "lng": 24.3723102,
+    "name": "EMSI",
+    "brand": "UAB EMSI",
+    "street": "Ramygalos g.",
+    "house": "186A",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.8260509,
+    "lng": 24.9799373,
+    "name": "Statena",
+    "brand": null,
+    "street": "Panevėžio g.",
+    "house": "9",
+    "city": "Kupiškis"
+  },
+  {
+    "lat": 55.8245155,
+    "lng": 25.0010783,
+    "name": "Circle K „Kupiškis“",
+    "brand": "Circle K",
+    "street": "Kikonių g.",
+    "house": "10",
+    "city": "Aleksandrija"
+  },
+  {
+    "lat": 55.8313675,
+    "lng": 25.0199747,
+    "name": null,
+    "brand": null,
+    "street": "Slavinčiškio g.",
+    "house": "28",
+    "city": "Slavinčiškis"
+  },
+  {
+    "lat": 55.8445728,
+    "lng": 24.9789866,
+    "name": "Viada",
+    "brand": "Viada, UAB",
+    "street": "Pergalės g.",
+    "house": "15",
+    "city": "Kupiškis"
+  },
+  {
+    "lat": 54.4108215,
+    "lng": 23.2069089,
+    "name": "Stateta",
+    "brand": "UAB „Stateta\"",
+    "street": "Turgaus g.",
+    "house": "4",
+    "city": "Kreivukė"
+  },
+  {
+    "lat": 54.4244522,
+    "lng": 23.2319501,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Dariaus ir Girėno g.",
+    "house": "81",
+    "city": "Kalvarija"
+  },
+  {
+    "lat": 54.9119336,
+    "lng": 23.956739,
+    "name": "Circle K „Taika“",
+    "brand": "Circle K",
+    "street": "Taikos pr.",
+    "house": "52A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 56.3172105,
+    "lng": 22.8848297,
+    "name": "Saurida",
+    "brand": null,
+    "street": "V. Kudirkos g.",
+    "house": "18A",
+    "city": "Naujoji Akmenė"
+  },
+  {
+    "lat": 56.3184686,
+    "lng": 22.8855297,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.8565394,
+    "lng": 25.1735326,
+    "name": "Viada",
+    "brand": null,
+    "street": null,
+    "house": "1A",
+    "city": "Kereliai"
+  },
+  {
+    "lat": 56.0192095,
+    "lng": 25.2221729,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Elektrinės g.",
+    "house": "1",
+    "city": "Pandėlys"
+  },
+  {
+    "lat": 54.4246479,
+    "lng": 24.0035004,
+    "name": "Circle K „Alytus II“",
+    "brand": "Circle K",
+    "street": "Naujoji g.",
+    "house": "120",
+    "city": "Alytus"
+  },
+  {
+    "lat": 54.4231105,
+    "lng": 24.018735,
+    "name": "Saurida",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.897885,
+    "lng": 23.3517056,
+    "name": "Junasa",
+    "brand": "Junasa",
+    "street": "Bačiūnų g.",
+    "house": "12A",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.9049516,
+    "lng": 23.3280682,
+    "name": "Apsaga",
+    "brand": "Apsaga",
+    "street": "Pramonės g.",
+    "house": "28",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.6981109,
+    "lng": 23.5173562,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Marijampolės g.",
+    "house": "53",
+    "city": "Ąžuolų Būda"
+  },
+  {
+    "lat": 54.3223462,
+    "lng": 23.1451986,
+    "name": "Baltic petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Europos g.",
+    "house": "12",
+    "city": "Pasiekos"
+  },
+  {
+    "lat": 54.210663,
+    "lng": 24.5779996,
+    "name": null,
+    "brand": null,
+    "street": "Savanorių g.",
+    "house": "5B",
+    "city": "Varėna"
+  },
+  {
+    "lat": 54.9252655,
+    "lng": 23.8904885,
+    "name": "Circle K „Šilainiai“",
+    "brand": "Circle K",
+    "street": "Žemaičių pl.",
+    "house": "19",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.5651422,
+    "lng": 23.3685519,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "Stoties g.",
+    "house": "6B",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 54.5621237,
+    "lng": 23.3661904,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Stoties g.",
+    "house": null,
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 54.8990483,
+    "lng": 23.9599257,
+    "name": "Circle K „Baršausko“",
+    "brand": "Circle K",
+    "street": "K. Baršausko g.",
+    "house": "57",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.5677565,
+    "lng": 23.3393284,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "J. Ambrazevičiaus-Brazaičio g.",
+    "house": "2",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 54.6589893,
+    "lng": 23.9470417,
+    "name": "Viada",
+    "brand": null,
+    "street": "Kauno pl.",
+    "house": "40",
+    "city": "Mačiūnai"
+  },
+  {
+    "lat": 54.658914,
+    "lng": 25.161129,
+    "name": "Circle K „Gariūnai“",
+    "brand": "Circle K",
+    "street": "Gariūnų g.",
+    "house": "45",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.7194009,
+    "lng": 21.9285021,
+    "name": "Baltic Petroleum",
+    "brand": null,
+    "street": "Dariaus ir Girėno g.",
+    "house": "19",
+    "city": "Rietavas"
+  },
+  {
+    "lat": 55.7349773,
+    "lng": 21.9240716,
+    "name": "Circle K",
+    "brand": "Plungės Lagūna",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9543467,
+    "lng": 23.2559557,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Plento g.",
+    "house": "2B",
+    "city": "Toliočiai"
+  },
+  {
+    "lat": 55.9388039,
+    "lng": 21.8801458,
+    "name": "Circle K „Plungė“",
+    "brand": "Circle K",
+    "street": "Pramogų g.",
+    "house": "4",
+    "city": "Truikiai"
+  },
+  {
+    "lat": 54.7752191,
+    "lng": 24.8104952,
+    "name": "Viada",
+    "brand": null,
+    "street": "Kauno g.",
+    "house": "55A",
+    "city": "Vievis"
+  },
+  {
+    "lat": 55.374734,
+    "lng": 23.8808049,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Tilto g.",
+    "house": "2A",
+    "city": "Dotnuva"
+  },
+  {
+    "lat": 55.6681613,
+    "lng": 21.2086485,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Šilutės pl.",
+    "house": "94",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.666436,
+    "lng": 21.172644,
+    "name": "Circle K „Smiltelė“",
+    "brand": "Circle K",
+    "street": "Taikos pr.",
+    "house": "112A",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 56.1973494,
+    "lng": 24.7096417,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": null,
+    "house": "1",
+    "city": "Valantiškis"
+  },
+  {
+    "lat": 54.73986,
+    "lng": 25.276171,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "Jeruzalės g.",
+    "house": "2",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 56.0421867,
+    "lng": 24.3781981,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": "1",
+    "city": "Brazdigala"
+  },
+  {
+    "lat": 55.9577337,
+    "lng": 23.3160855,
+    "name": "Naftos dujos",
+    "brand": "Naftos dujos",
+    "street": "Kupiškio g.",
+    "house": "4",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.6460694,
+    "lng": 25.6251384,
+    "name": "Autoerdvė LT",
+    "brand": "Autoerdvė LT",
+    "street": "Miško g.",
+    "house": "6",
+    "city": "Kena"
+  },
+  {
+    "lat": 55.6751972,
+    "lng": 21.1530337,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Nemuno g.",
+    "house": "139",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.6696651,
+    "lng": 21.1586138,
+    "name": "Trevena",
+    "brand": null,
+    "street": "Minijos g.",
+    "house": "152A",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.581651,
+    "lng": 21.2853356,
+    "name": "Trevena",
+    "brand": "Treverna",
+    "street": "Šv. Kristoforo g.",
+    "house": "4",
+    "city": "Dituva"
+  },
+  {
+    "lat": 55.0821829,
+    "lng": 22.6109358,
+    "name": "Saurida",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.634821,
+    "lng": 22.9454316,
+    "name": "Abromika",
+    "brand": "Abromika",
+    "street": "Kęstučio g.",
+    "house": "1B",
+    "city": "Kelmė"
+  },
+  {
+    "lat": 54.9081668,
+    "lng": 23.9929678,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Draugystės g.",
+    "house": "8B",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 56.0248447,
+    "lng": 21.2649886,
+    "name": "Trevena",
+    "brand": null,
+    "street": "Maloniškių g.",
+    "house": "13",
+    "city": "Darbėnai"
+  },
+  {
+    "lat": 56.2838742,
+    "lng": 21.8330597,
+    "name": "Kvistija",
+    "brand": null,
+    "street": "Skuodo g.",
+    "house": "7",
+    "city": "Stripiniai"
+  },
+  {
+    "lat": 55.3559499,
+    "lng": 21.46861,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Pramonės g.",
+    "house": "8",
+    "city": "Šilutė"
+  },
+  {
+    "lat": 55.3525367,
+    "lng": 21.4917424,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Nemuno g.",
+    "house": "26A",
+    "city": "Šilutė"
+  },
+  {
+    "lat": 55.4853314,
+    "lng": 22.1705378,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Pietinio Kelio g.",
+    "house": "9",
+    "city": "Šoliai"
+  },
+  {
+    "lat": 55.4918813,
+    "lng": 22.1992831,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": "Rytinio Kelio g.",
+    "house": "19",
+    "city": "Šilalė"
+  },
+  {
+    "lat": 55.4930304,
+    "lng": 22.1983469,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.6137046,
+    "lng": 25.1840412,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.5659313,
+    "lng": 21.995579,
+    "name": "Pynauja",
+    "brand": "Pynauja, agroserviso kooperatyvas",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.5624088,
+    "lng": 21.9814433,
+    "name": "Kvėdarsta",
+    "brand": "Kvėdarsta",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.5620634,
+    "lng": 21.9815154,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.774143,
+    "lng": 23.8896161,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Prienų g.",
+    "house": "22",
+    "city": "Ilgakiemis"
+  },
+  {
+    "lat": 55.4778277,
+    "lng": 25.581565,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vyturio g.",
+    "house": "2",
+    "city": "Gediminas"
+  },
+  {
+    "lat": 55.4900614,
+    "lng": 25.6509863,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Pramonės g.",
+    "house": "25",
+    "city": "Utena"
+  },
+  {
+    "lat": 56.0630907,
+    "lng": 21.5819805,
+    "name": null,
+    "brand": "Milda",
+    "street": "Platelių g.",
+    "house": "1A",
+    "city": "Laiviai"
+  },
+  {
+    "lat": 55.24422,
+    "lng": 24.7497439,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.5619026,
+    "lng": 21.3087374,
+    "name": "Baltic petroleum",
+    "brand": "Baltic petroleum",
+    "street": "Klaipėdos g.",
+    "house": "61",
+    "city": "Priekulė"
+  },
+  {
+    "lat": 54.6481009,
+    "lng": 25.2124757,
+    "name": "Neste „Savanorių 2“",
+    "brand": "Neste",
+    "street": "Savanorių pr.",
+    "house": "187D",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.9339195,
+    "lng": 23.9175793,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Jonavos g.",
+    "house": "51",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9361177,
+    "lng": 23.8959415,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Kuršių g.",
+    "house": "13A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.8875335,
+    "lng": 23.9211443,
+    "name": "Viada",
+    "brand": "Lukoil",
+    "street": "Karaliaus Mindaugo pr.",
+    "house": "54",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.75485,
+    "lng": 25.271346,
+    "name": "Neste „Santariškių“",
+    "brand": "Neste",
+    "street": "Molėtų pl.",
+    "house": "8",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.9546417,
+    "lng": 23.3162034,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "J. Basanavičiaus g.",
+    "house": "122A",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.9428194,
+    "lng": 23.281624,
+    "name": "Saurida",
+    "brand": null,
+    "street": "Vilniaus g.",
+    "house": "373A",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.908154,
+    "lng": 23.8652669,
+    "name": "Circle K",
+    "brand": "Circle K",
+    "street": "Raudondvario pl.",
+    "house": "107A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9050259,
+    "lng": 23.899559,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "Jonavos g.",
+    "house": "60A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 56.0438587,
+    "lng": 21.8156963,
+    "name": null,
+    "brand": null,
+    "street": "Žemaičių Kalvarijos g.",
+    "house": "1A",
+    "city": "Plateliai"
+  },
+  {
+    "lat": 54.7236625,
+    "lng": 25.1911245,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": "Buivydiškių g.",
+    "house": "1",
+    "city": "Zujūnai"
+  },
+  {
+    "lat": 54.9333893,
+    "lng": 23.9435327,
+    "name": "Skulas",
+    "brand": null,
+    "street": "Ašigalio g.",
+    "house": "1A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.6364947,
+    "lng": 23.0065222,
+    "name": "Dujų Degalinė, A. Austinsko IĮ",
+    "brand": "Dujų Degalinė",
+    "street": "Pamiškės g.",
+    "house": "1",
+    "city": "Osija"
+  },
+  {
+    "lat": 54.7891685,
+    "lng": 24.6760563,
+    "name": "Circle K „Elektrėnai“",
+    "brand": "Circle K",
+    "street": "Sabališkių g.",
+    "house": "1F",
+    "city": "Elektrėnai"
+  },
+  {
+    "lat": 54.9774137,
+    "lng": 23.4836691,
+    "name": "Rūdšilis",
+    "brand": "Rūdšilis",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9440508,
+    "lng": 24.036087,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.8613556,
+    "lng": 23.9588064,
+    "name": "Baltic petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Vaidoto g.",
+    "house": "153",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9751047,
+    "lng": 25.7448834,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vilniaus g.",
+    "house": "116B",
+    "city": "Pabradė"
+  },
+  {
+    "lat": 56.2607291,
+    "lng": 21.5298225,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": "Vytauto g.",
+    "house": "20F",
+    "city": "Skuodas"
+  },
+  {
+    "lat": 56.0620095,
+    "lng": 22.5824343,
+    "name": "Kvistija",
+    "brand": null,
+    "street": "Beržų g.",
+    "house": "24",
+    "city": "Tryškiai"
+  },
+  {
+    "lat": 54.9446234,
+    "lng": 25.3441702,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.1404261,
+    "lng": 21.9034041,
+    "name": "milda",
+    "brand": null,
+    "street": "Klaipėdos g.",
+    "house": "6B",
+    "city": "Pagėgiai"
+  },
+  {
+    "lat": 56.2385775,
+    "lng": 22.7507221,
+    "name": null,
+    "brand": "Saurida",
+    "street": "Plento g.",
+    "house": "1",
+    "city": "Akmenė I"
+  },
+  {
+    "lat": 55.6938667,
+    "lng": 21.1402705,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Minijos g.",
+    "house": "44",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.687592,
+    "lng": 21.1448579,
+    "name": "Circle K „Perkėla“",
+    "brand": "Circle K",
+    "street": "Minijos g.",
+    "house": "90",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.8146128,
+    "lng": 23.8725798,
+    "name": null,
+    "brand": "Baltic Petroleum",
+    "street": "Marijampolės g.",
+    "house": "1",
+    "city": "Pagiriai"
+  },
+  {
+    "lat": 54.43621,
+    "lng": 23.2050045,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": "Suvalkijos g.",
+    "house": "15",
+    "city": "Kušliškiai"
+  },
+  {
+    "lat": 55.8017768,
+    "lng": 23.5637799,
+    "name": "EMSI Radviliškis",
+    "brand": "EMSI",
+    "street": "Miško g.",
+    "house": "62",
+    "city": "Radviliškis"
+  },
+  {
+    "lat": 56.3184387,
+    "lng": 22.3189169,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.359405,
+    "lng": 23.1840879,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Muitinės g.",
+    "house": "22",
+    "city": "Trakėnai"
+  },
+  {
+    "lat": 55.7117951,
+    "lng": 21.2650466,
+    "name": "EMSI",
+    "brand": null,
+    "street": "Durpyno g.",
+    "house": "63",
+    "city": "Jonušai"
+  },
+  {
+    "lat": 55.077173,
+    "lng": 22.7510003,
+    "name": "Ventus",
+    "brand": "Dujos",
+    "street": "Muitinės g.",
+    "house": "32",
+    "city": "Jurbarkas"
+  },
+  {
+    "lat": 54.6691776,
+    "lng": 25.1048685,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Kovo 11-osios g.",
+    "house": "75",
+    "city": "Grigiškės"
+  },
+  {
+    "lat": 56.0636616,
+    "lng": 24.4257676,
+    "name": "EMSI",
+    "brand": "EMSI",
+    "street": "Taikos g.",
+    "house": "24",
+    "city": "Pasvalys"
+  },
+  {
+    "lat": 54.8282095,
+    "lng": 23.8730854,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Vytauto g.",
+    "house": "111A",
+    "city": "Garliava"
+  },
+  {
+    "lat": 54.366192,
+    "lng": 24.1218413,
+    "name": "Stateta",
+    "brand": "Stateta",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.7837302,
+    "lng": 23.8764069,
+    "name": "Emsi",
+    "brand": null,
+    "street": "Kauno g.",
+    "house": "25",
+    "city": "Ilgakiemis"
+  },
+  {
+    "lat": 55.2691205,
+    "lng": 24.8101186,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vytauto g.",
+    "house": "131",
+    "city": "Dukstyna"
+  },
+  {
+    "lat": 55.3860969,
+    "lng": 23.0430902,
+    "name": "Naftrus",
+    "brand": null,
+    "street": "Pievų g.",
+    "house": "19",
+    "city": "Slabada"
+  },
+  {
+    "lat": 54.9304367,
+    "lng": 23.9246733,
+    "name": "SGdujos",
+    "brand": "SGdujos",
+    "street": "Ašigalio g.",
+    "house": "6P",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9356046,
+    "lng": 23.8701462,
+    "name": "Circle K „IX Fortas“",
+    "brand": "Circle K",
+    "street": "Vakarinis aplinkl.",
+    "house": "10",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9138215,
+    "lng": 23.9068411,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Varnių g.",
+    "house": "50",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9131489,
+    "lng": 23.9260736,
+    "name": "Circle K „Tvirtovės“",
+    "brand": "Circle K",
+    "street": "Tvirtovės al.",
+    "house": "33A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.7692665,
+    "lng": 23.4865622,
+    "name": "Regusa",
+    "brand": null,
+    "street": "Medelyno g.",
+    "house": "4A",
+    "city": "Jūrė"
+  },
+  {
+    "lat": 55.0767987,
+    "lng": 22.7518842,
+    "name": "Circle K „Jurbarkas“",
+    "brand": "Circle K",
+    "street": "Muitinės g.",
+    "house": "34A",
+    "city": "Jurbarkas"
+  },
+  {
+    "lat": 55.0638431,
+    "lng": 22.7807369,
+    "name": "Olerex",
+    "brand": "Olerex",
+    "street": "Sūduvos g.",
+    "house": "3",
+    "city": "Kiduliai"
+  },
+  {
+    "lat": 54.63865,
+    "lng": 22.76322,
+    "name": "Regusa",
+    "brand": null,
+    "street": "J. Basanavičiaus g.",
+    "house": "45A",
+    "city": "Kybartai"
+  },
+  {
+    "lat": 55.9467247,
+    "lng": 25.591046,
+    "name": "Baltic Petroleum",
+    "brand": null,
+    "street": "Respublikos g.",
+    "house": "113B",
+    "city": "Rokiškis"
+  },
+  {
+    "lat": 55.9444282,
+    "lng": 25.5855631,
+    "name": "Viada",
+    "brand": null,
+    "street": "Panevėžio g.",
+    "house": "5",
+    "city": "Rokiškis"
+  },
+  {
+    "lat": 55.9492638,
+    "lng": 25.5946045,
+    "name": "Rokiškio Sūris",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.4869224,
+    "lng": 22.2014163,
+    "name": "Gazimpeksas",
+    "brand": "Gazimpeksas",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.7184422,
+    "lng": 21.9323751,
+    "name": "Trevena",
+    "brand": "Trevena",
+    "street": "Kvėdarnos g.",
+    "house": "2",
+    "city": "Vatušiai"
+  },
+  {
+    "lat": 55.312027,
+    "lng": 24.7866246,
+    "name": "Circle K „Kurėnai“",
+    "brand": "Circle K",
+    "street": "Ežero g.",
+    "house": "7",
+    "city": "Kurėnai"
+  },
+  {
+    "lat": 53.9976948,
+    "lng": 23.9888448,
+    "name": "Panemunės dujos",
+    "brand": null,
+    "street": "Pramonės g.",
+    "house": null,
+    "city": "Druskininkai"
+  },
+  {
+    "lat": 54.0302435,
+    "lng": 23.9832836,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Leipalingio g.",
+    "house": "26",
+    "city": "Druskininkai"
+  },
+  {
+    "lat": 55.9052551,
+    "lng": 23.260333,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9182237,
+    "lng": 24.0396678,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Ateities pl.",
+    "house": "37A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.6991552,
+    "lng": 21.1701573,
+    "name": "Saurida",
+    "brand": null,
+    "street": "Šilutės pl.",
+    "house": null,
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 55.7485823,
+    "lng": 24.3932637,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Senamiesčio g.",
+    "house": "116A",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.7877541,
+    "lng": 24.4394187,
+    "name": "Stateta",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.4645042,
+    "lng": 22.6846516,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": null,
+    "house": "2",
+    "city": "Kryžkalnis"
+  },
+  {
+    "lat": 55.7321688,
+    "lng": 21.3761952,
+    "name": "Viada",
+    "brand": null,
+    "street": "Vilniaus pl.",
+    "house": "65",
+    "city": "Gargždai"
+  },
+  {
+    "lat": 55.7078112,
+    "lng": 21.2457385,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Vilniaus pl.",
+    "house": "13",
+    "city": "Jakai"
+  },
+  {
+    "lat": 55.1975317,
+    "lng": 23.6259663,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": null,
+    "house": "1",
+    "city": "Juodgiris"
+  },
+  {
+    "lat": 55.0985266,
+    "lng": 22.7727657,
+    "name": "Kvistija",
+    "brand": null,
+    "street": "Pievų g.",
+    "house": "2",
+    "city": "Klišiai"
+  },
+  {
+    "lat": 55.7224171,
+    "lng": 24.3421859,
+    "name": "Deliuvis",
+    "brand": "Deliuvis",
+    "street": "G. Petkevičaitės-Bitės g.",
+    "house": "35C",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.7218721,
+    "lng": 24.3914527,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Velžio kel.",
+    "house": "74",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.7013389,
+    "lng": 25.2039536,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.7267633,
+    "lng": 24.3243673,
+    "name": "Blizgantis dramblys",
+    "brand": null,
+    "street": "Projektuotojų g.",
+    "house": "8",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.2461892,
+    "lng": 24.7431883,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Žiedo g.",
+    "house": "15",
+    "city": "Ukmergė"
+  },
+  {
+    "lat": 55.3360158,
+    "lng": 23.9146682,
+    "name": "Kvistija",
+    "brand": "Kvistija",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9015799,
+    "lng": 23.8950211,
+    "name": "Circle K „Jonavos“",
+    "brand": "Circle K",
+    "street": "Jonavos g.",
+    "house": "38",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.2742329,
+    "lng": 23.9449674,
+    "name": null,
+    "brand": null,
+    "street": "J. Basanavičiaus g.",
+    "house": "103",
+    "city": "Kėdainiai"
+  },
+  {
+    "lat": 54.9213912,
+    "lng": 23.8105362,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Raudondvario pl.",
+    "house": "288",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.4691339,
+    "lng": 22.6785136,
+    "name": "Bonsa",
+    "brand": "Bonsa",
+    "street": null,
+    "house": "1",
+    "city": "Vaidatoniai"
+  },
+  {
+    "lat": 55.4616207,
+    "lng": 22.6957891,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": null,
+    "house": "8",
+    "city": "Pikeliai"
+  },
+  {
+    "lat": 55.4612867,
+    "lng": 22.693182,
+    "name": "Circle K „Kryžkalnis“",
+    "brand": "Circle K",
+    "street": null,
+    "house": "5",
+    "city": "Pikeliai"
+  },
+  {
+    "lat": 55.8839705,
+    "lng": 23.355007,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.7845492,
+    "lng": 24.654228,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Elektrinės g.",
+    "house": "6",
+    "city": "Elektrėnai"
+  },
+  {
+    "lat": 55.857548,
+    "lng": 25.7336115,
+    "name": "Lašų duona",
+    "brand": "UAB Lašų duona",
+    "street": null,
+    "house": "9",
+    "city": "Vytėnai"
+  },
+  {
+    "lat": 54.7807411,
+    "lng": 25.2739087,
+    "name": "Circle K 1-2-3",
+    "brand": "Circle K",
+    "street": "Molėtų g.",
+    "house": "15",
+    "city": "Didžioji Riešė"
+  },
+  {
+    "lat": 55.0937252,
+    "lng": 24.2827556,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Darbininkų g.",
+    "house": "4D",
+    "city": "Jonava"
+  },
+  {
+    "lat": 55.7174868,
+    "lng": 24.3712384,
+    "name": "Circle K „Basanavičiaus“",
+    "brand": "Circle K",
+    "street": "J. Basanavičiaus g.",
+    "house": "63",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.7305638,
+    "lng": 25.2390191,
+    "name": "Circle K „Ukmergės“",
+    "brand": "Circle K",
+    "street": "P. Žadeikos g.",
+    "house": "1A",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.814546,
+    "lng": 21.6925187,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.5087074,
+    "lng": 23.9098604,
+    "name": "Milda",
+    "brand": null,
+    "street": "Alytaus pl.",
+    "house": "2",
+    "city": "Mardosai"
+  },
+  {
+    "lat": 54.6465119,
+    "lng": 23.9300755,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": "Kauno pl.",
+    "house": null,
+    "city": "Ignacava"
+  },
+  {
+    "lat": 54.7373567,
+    "lng": 25.0798258,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9790907,
+    "lng": 23.1362261,
+    "name": "Viada",
+    "brand": null,
+    "street": "Draugystės g.",
+    "house": "2",
+    "city": "Kužiai"
+  },
+  {
+    "lat": 55.7388587,
+    "lng": 24.3101356,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "J. Janonio g.",
+    "house": "28A",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.7118477,
+    "lng": 23.2077924,
+    "name": "Melkasta",
+    "brand": null,
+    "street": null,
+    "house": "7",
+    "city": "Gulbiniškiai"
+  },
+  {
+    "lat": 55.2905512,
+    "lng": 24.2525696,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.5123208,
+    "lng": 25.6439373,
+    "name": "Abromika",
+    "brand": "Abromika",
+    "street": "Zarasų g.",
+    "house": "9",
+    "city": "Utena"
+  },
+  {
+    "lat": 55.9565382,
+    "lng": 22.3011531,
+    "name": null,
+    "brand": null,
+    "street": "Telšių g.",
+    "house": "2B",
+    "city": "Rainiai"
+  },
+  {
+    "lat": 56.3159021,
+    "lng": 22.302462,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Montuotojų g.",
+    "house": "2A",
+    "city": "Mažeikiai"
+  },
+  {
+    "lat": 54.6273051,
+    "lng": 24.9485485,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Vilniaus g.",
+    "house": "33",
+    "city": "Trakai"
+  },
+  {
+    "lat": 55.9821571,
+    "lng": 22.919193,
+    "name": "Dujų degalinė",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.7575904,
+    "lng": 24.3677123,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Smėlynės g.",
+    "house": "169",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.8592596,
+    "lng": 23.8371183,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Liuksemburgo aklg.",
+    "house": "27",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.2525052,
+    "lng": 23.9679807,
+    "name": "SR",
+    "brand": "SR",
+    "street": "Miškininkų g.",
+    "house": "14",
+    "city": "Pelėdnagiai"
+  },
+  {
+    "lat": 54.8886275,
+    "lng": 23.8185164,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Beržų g.",
+    "house": "2M",
+    "city": "Ringaudai"
+  },
+  {
+    "lat": 56.2671627,
+    "lng": 24.3706586,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.2721092,
+    "lng": 24.3680347,
+    "name": null,
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.695952,
+    "lng": 25.4320796,
+    "name": "Jozita",
+    "brand": "Jozita",
+    "street": "Pramonės g.",
+    "house": "18",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.8104729,
+    "lng": 24.3688142,
+    "name": "Circle K „Aplinkkelis“",
+    "brand": "Circle K",
+    "street": "Baltijos Kelio g.",
+    "house": "33",
+    "city": "Ūta"
+  },
+  {
+    "lat": 55.7964672,
+    "lng": 24.8888414,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Parko g.",
+    "house": "3A",
+    "city": "Noriūnai"
+  },
+  {
+    "lat": 54.3281858,
+    "lng": 23.1507797,
+    "name": "Neste „Kalvarijos 2“",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.2408614,
+    "lng": 24.739606,
+    "name": "Baltic Petroleum",
+    "brand": "UAB Baltic Petroleum",
+    "street": "Kauno g.",
+    "house": "49",
+    "city": "Ukmergė"
+  },
+  {
+    "lat": 55.7286927,
+    "lng": 24.3389325,
+    "name": "Circle K „Nemuno“",
+    "brand": "Circle K",
+    "street": "Klaipėdos g.",
+    "house": "92A",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 56.3012334,
+    "lng": 22.3498409,
+    "name": "Neste „Mažeikiai“",
+    "brand": "Neste",
+    "street": "M. Daukšos g.",
+    "house": "29",
+    "city": "Mažeikiai"
+  },
+  {
+    "lat": 56.302047,
+    "lng": 22.3424428,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Žemaitijos g.",
+    "house": "42",
+    "city": "Mažeikiai"
+  },
+  {
+    "lat": 55.9156224,
+    "lng": 21.0783791,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Klaipėdos pl.",
+    "house": "44",
+    "city": "Palanga"
+  },
+  {
+    "lat": 54.9271996,
+    "lng": 24.0430425,
+    "name": "Viada",
+    "brand": "UAB „Viada Lt“",
+    "street": "Ateities pl.",
+    "house": "105",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.903137,
+    "lng": 23.9827343,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "Chemijos g.",
+    "house": "6",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.7284458,
+    "lng": 21.1325877,
+    "name": "Trevena",
+    "brand": null,
+    "street": "Kretingos g.",
+    "house": "28A",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 56.1948281,
+    "lng": 24.7721504,
+    "name": "Circle K „Biržai“",
+    "brand": "Circle K",
+    "street": "Kilučių g.",
+    "house": "93",
+    "city": "Biržai"
+  },
+  {
+    "lat": 56.2013303,
+    "lng": 24.7490217,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Parodos g.",
+    "house": "2",
+    "city": "Biržai"
+  },
+  {
+    "lat": 55.7143963,
+    "lng": 24.3354086,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Navadolio g.",
+    "house": "29",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.8975525,
+    "lng": 23.95835,
+    "name": "Viada",
+    "brand": null,
+    "street": "K. Baršausko g.",
+    "house": "64",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.6347521,
+    "lng": 23.7334602,
+    "name": "Apsaga",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.5686092,
+    "lng": 22.1774596,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": "6",
+    "city": "Kuodaičiai"
+  },
+  {
+    "lat": 55.6267875,
+    "lng": 21.971271,
+    "name": "Trevena",
+    "brand": null,
+    "street": null,
+    "house": "1",
+    "city": "Lėgai"
+  },
+  {
+    "lat": 55.4900641,
+    "lng": 22.20019,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Rytinio Kelio g.",
+    "house": "2",
+    "city": "Šilalė"
+  },
+  {
+    "lat": 55.7861028,
+    "lng": 22.6709028,
+    "name": "Kvistija",
+    "brand": "Kvistija",
+    "street": "Žemaitės g.",
+    "house": "52",
+    "city": "Užventis"
+  },
+  {
+    "lat": 54.9595759,
+    "lng": 24.0390846,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.6667656,
+    "lng": 25.2507961,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Gerosios Vilties g.",
+    "house": "33",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.6864295,
+    "lng": 25.0540297,
+    "name": "Circle K Grigiškės",
+    "brand": "Circle K",
+    "street": "Didžiulio g.",
+    "house": "5",
+    "city": "Dėdeliškės"
+  },
+  {
+    "lat": 54.8940448,
+    "lng": 24.0065985,
+    "name": "Circle K „Petrašiūnai“",
+    "brand": "Circle K",
+    "street": "R. Kalantos g.",
+    "house": "159",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.92009,
+    "lng": 23.94876,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Statybininkų g.",
+    "house": "3A",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9273436,
+    "lng": 23.9992055,
+    "name": "Jozita",
+    "brand": null,
+    "street": "Partizanų g.",
+    "house": "87G",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 56.3004071,
+    "lng": 22.3606699,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Žemaitijos g.",
+    "house": "75",
+    "city": "Mažeikiai"
+  },
+  {
+    "lat": 54.9498773,
+    "lng": 23.8738224,
+    "name": "Neste „Domeikavos“",
+    "brand": "Neste",
+    "street": "Vakarų g.",
+    "house": "14",
+    "city": "Kumpiai"
+  },
+  {
+    "lat": 55.2335459,
+    "lng": 24.7812573,
+    "name": "Saurida",
+    "brand": null,
+    "street": "Vilniaus g.",
+    "house": "122",
+    "city": "Ukmergė"
+  },
+  {
+    "lat": 55.5974251,
+    "lng": 26.403398,
+    "name": "Saitema",
+    "brand": "Saitema",
+    "street": "Kosmoso g.",
+    "house": "1",
+    "city": "Visaginas"
+  },
+  {
+    "lat": 55.0969664,
+    "lng": 23.8062494,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": "Vandžiogalos g.",
+    "house": "3",
+    "city": "Babtai"
+  },
+  {
+    "lat": 54.7841385,
+    "lng": 22.8733826,
+    "name": "Degalinė",
+    "brand": null,
+    "street": "Šakių g.",
+    "house": "51",
+    "city": "Kudirkos Naumiestis"
+  },
+  {
+    "lat": 55.6611111,
+    "lng": 21.1762174,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Taikos pr.",
+    "house": "124",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.7075175,
+    "lng": 24.9959791,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Sausių g.",
+    "house": "2",
+    "city": "Sausiai"
+  },
+  {
+    "lat": 54.9173759,
+    "lng": 24.0348002,
+    "name": "Baltic Petroleum",
+    "brand": "UAB Baltic Petroleum",
+    "street": "Taikos pr.",
+    "house": "120",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.2914719,
+    "lng": 23.9605568,
+    "name": null,
+    "brand": null,
+    "street": "Gedimino g.",
+    "house": "50",
+    "city": "Kėdainiai"
+  },
+  {
+    "lat": 54.9591082,
+    "lng": 23.8642584,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Automagistralės g.",
+    "house": "4",
+    "city": "Giraitė"
+  },
+  {
+    "lat": 54.8718427,
+    "lng": 24.2131867,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": "L. Lekavičiaus g.",
+    "house": "71",
+    "city": "Rumšiškės"
+  },
+  {
+    "lat": 55.0991092,
+    "lng": 24.3159523,
+    "name": "Baltic Petroleum",
+    "brand": "Viada",
+    "street": "Plento g.",
+    "house": "24",
+    "city": "Gudžioniai"
+  },
+  {
+    "lat": 55.7303183,
+    "lng": 21.1247329,
+    "name": "Circle K „Miškas“",
+    "brand": "Circle K",
+    "street": "H. Manto g.",
+    "house": "96",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.8643372,
+    "lng": 24.4365487,
+    "name": null,
+    "brand": null,
+    "street": "Paukštininkų g.",
+    "house": "4A",
+    "city": "Kaišiadorys"
+  },
+  {
+    "lat": 54.6774618,
+    "lng": 25.0786842,
+    "name": "Alauša",
+    "brand": "UAB \"Alauša\"",
+    "street": "Vilniaus g.",
+    "house": "8",
+    "city": "Grigiškės"
+  },
+  {
+    "lat": 55.7040506,
+    "lng": 24.3811618,
+    "name": "Kvistija",
+    "brand": "Kvistija",
+    "street": "Ramygalos g.",
+    "house": "155",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.8664488,
+    "lng": 23.8894647,
+    "name": "Viada",
+    "brand": "Lukoil",
+    "street": "Veiverių g.",
+    "house": "117",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.1691323,
+    "lng": 24.2077437,
+    "name": "Baltic Petroleum",
+    "brand": null,
+    "street": "Vilniaus g.",
+    "house": "87",
+    "city": "Merkinė"
+  },
+  {
+    "lat": 54.8094402,
+    "lng": 23.8536752,
+    "name": "Emsi",
+    "brand": null,
+    "street": "Marijampolės g.",
+    "house": "58",
+    "city": "Mastaičiai"
+  },
+  {
+    "lat": 56.1545675,
+    "lng": 23.5303482,
+    "name": "Sagera",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9077623,
+    "lng": 23.874128,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Raudondvario pl.",
+    "house": "82",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.7133564,
+    "lng": 25.2094364,
+    "name": "Circle K „Talino g.“",
+    "brand": "Circle K",
+    "street": "Talino g.",
+    "house": "2B",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.9270913,
+    "lng": 23.6619909,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Vytauto g.",
+    "house": "20A",
+    "city": "Zapyškis"
+  },
+  {
+    "lat": 56.2594066,
+    "lng": 21.530114,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Vytauto g.",
+    "house": "22",
+    "city": "Skuodas"
+  },
+  {
+    "lat": 56.3024538,
+    "lng": 22.3454238,
+    "name": "Circle K „Mažeikiai“",
+    "brand": "Circle K",
+    "street": "Žemaitijos g.",
+    "house": "57",
+    "city": "Mažeikiai"
+  },
+  {
+    "lat": 56.2582113,
+    "lng": 22.3094664,
+    "name": "Visvilas",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.9264011,
+    "lng": 23.3076316,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Dubijos g.",
+    "house": "1C",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.9527136,
+    "lng": 23.0832721,
+    "name": "Circle K „Šakiai“",
+    "brand": "Circle K",
+    "street": "Kauno g.",
+    "house": "68",
+    "city": "Girėnai"
+  },
+  {
+    "lat": 54.6658084,
+    "lng": 25.2740494,
+    "name": "Alauša",
+    "brand": "UAB \"Alauša\"",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.6687698,
+    "lng": 21.1593011,
+    "name": "Emsi",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.1599576,
+    "lng": 22.7609376,
+    "name": "Papilės degalinė",
+    "brand": "Kvistija",
+    "street": null,
+    "house": "4",
+    "city": "Skabeikiai"
+  },
+  {
+    "lat": 55.264312,
+    "lng": 25.4900648,
+    "name": "Abromika",
+    "brand": "UAB \"Abromika\"",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9143134,
+    "lng": 23.8877318,
+    "name": "Stateta",
+    "brand": "Stateta",
+    "street": "Linkuvos g.",
+    "house": "77",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.9563968,
+    "lng": 23.9049191,
+    "name": "Saurida",
+    "brand": null,
+    "street": "Muitinės g.",
+    "house": "2",
+    "city": "Domeikava"
+  },
+  {
+    "lat": 55.370315,
+    "lng": 23.1321196,
+    "name": "Žerminalis",
+    "brand": "Žerminalis",
+    "street": "Vilniaus g.",
+    "house": "3B",
+    "city": "Raseiniai"
+  },
+  {
+    "lat": 55.2274474,
+    "lng": 21.701841,
+    "name": "Travena",
+    "brand": null,
+    "street": "Liepų g.",
+    "house": "4",
+    "city": "Žemaitkiemis"
+  },
+  {
+    "lat": 56.22829,
+    "lng": 23.6136707,
+    "name": null,
+    "brand": null,
+    "street": "Turgaus g.",
+    "house": "7",
+    "city": "Joniškis"
+  },
+  {
+    "lat": 54.8188772,
+    "lng": 23.8581372,
+    "name": "Circle K „Garliava“",
+    "brand": "Circle K",
+    "street": "Baltijos g.",
+    "house": "1",
+    "city": "Mastaičiai"
+  },
+  {
+    "lat": 54.5953501,
+    "lng": 24.0267204,
+    "name": "Borusta",
+    "brand": "Borusta",
+    "street": "Prienų g.",
+    "house": "14",
+    "city": "Birštonas"
+  },
+  {
+    "lat": 54.6139256,
+    "lng": 25.3090003,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "B. Brazdžionio g.",
+    "house": "2",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.9283579,
+    "lng": 23.9739104,
+    "name": "Circle K „Murava 2“",
+    "brand": "Circle K",
+    "street": "Savanorių pr.",
+    "house": "404B",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.9126815,
+    "lng": 23.2740036,
+    "name": "Circle K „Tilžės“",
+    "brand": "Circle K",
+    "street": "Tilžės g.",
+    "house": "25",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 55.2551139,
+    "lng": 25.9905688,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Utenos g.",
+    "house": "1",
+    "city": "Kaltanėnai"
+  },
+  {
+    "lat": 55.3388935,
+    "lng": 26.1455125,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.4072957,
+    "lng": 23.2210108,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.8023132,
+    "lng": 24.5021109,
+    "name": "Kvistija",
+    "brand": "Kvistija",
+    "street": "Pastrėvio g.",
+    "house": "1A",
+    "city": "Bačkonys"
+  },
+  {
+    "lat": 54.8632642,
+    "lng": 25.490949,
+    "name": "BP",
+    "brand": "Baltic Patroleum",
+    "street": "Parčevskių g.",
+    "house": "4",
+    "city": "Vilkaraistis"
+  },
+  {
+    "lat": 55.7219886,
+    "lng": 24.3281822,
+    "name": "Stepdega",
+    "brand": null,
+    "street": "Projektuotojų g.",
+    "house": "49",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.9025695,
+    "lng": 23.7628337,
+    "name": "Skulas",
+    "brand": null,
+    "street": "Verslo g.",
+    "house": "2",
+    "city": "Virbališkiai"
+  },
+  {
+    "lat": 55.778835,
+    "lng": 24.3648,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Tičkūnų g.",
+    "house": "31",
+    "city": "Tičkūnai"
+  },
+  {
+    "lat": 54.38774,
+    "lng": 23.9958332,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Senojo Plento g.",
+    "house": "1G",
+    "city": "Likiškėliai"
+  },
+  {
+    "lat": 55.7338434,
+    "lng": 24.2635593,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Šiaulių g.",
+    "house": "50",
+    "city": "Nausodė"
+  },
+  {
+    "lat": 55.5211616,
+    "lng": 24.3126492,
+    "name": "Viada",
+    "brand": null,
+    "street": "Vienkiemio g.",
+    "house": "1B",
+    "city": "Ramygala"
+  },
+  {
+    "lat": 54.8159618,
+    "lng": 24.4334433,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Kauno pl.",
+    "house": "6",
+    "city": "Žiežmariai"
+  },
+  {
+    "lat": 54.9218403,
+    "lng": 24.047717,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Ateities pl.",
+    "house": "40B",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 55.7591833,
+    "lng": 24.3686859,
+    "name": "Link geležinkelio",
+    "brand": "Link geležinkelio",
+    "street": "Smėlynės g.",
+    "house": "210A",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 55.599178,
+    "lng": 26.4198459,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Kosmoso g.",
+    "house": "3",
+    "city": "Visaginas"
+  },
+  {
+    "lat": 55.594946,
+    "lng": 26.4563923,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Taikos pr.",
+    "house": "23B",
+    "city": "Visaginas"
+  },
+  {
+    "lat": 55.7020689,
+    "lng": 21.1380344,
+    "name": "Circle K „Pilies g.“",
+    "brand": "Circle K",
+    "street": "Sausio 15-osios g.",
+    "house": "2",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.7139071,
+    "lng": 23.6498047,
+    "name": "Viada",
+    "brand": null,
+    "street": null,
+    "house": "11",
+    "city": "Grigaliūnai"
+  },
+  {
+    "lat": 54.7381465,
+    "lng": 23.7104954,
+    "name": "Stateta",
+    "brand": "Stateta",
+    "street": null,
+    "house": "4",
+    "city": "Gustaičiai"
+  },
+  {
+    "lat": 55.9136087,
+    "lng": 23.3368761,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Serbentų g.",
+    "house": "82",
+    "city": "Šiauliai"
+  },
+  {
+    "lat": 54.695998,
+    "lng": 25.3001004,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Žirmūnų g.",
+    "house": "1T",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.8753379,
+    "lng": 23.911478,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.5543671,
+    "lng": 23.3623616,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Geležinkelio g.",
+    "house": "5",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 54.5556749,
+    "lng": 23.3754953,
+    "name": "Baltic Petroleum",
+    "brand": "UAB „Baltic Petroleum“",
+    "street": "Vasaros g.",
+    "house": "15",
+    "city": "Marijampolė"
+  },
+  {
+    "lat": 54.8894586,
+    "lng": 23.8046471,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Gėlių g.",
+    "house": "1A",
+    "city": "Ringaudai"
+  },
+  {
+    "lat": 54.5822273,
+    "lng": 24.3177801,
+    "name": "Borusta",
+    "brand": "Borusta",
+    "street": "Piliakalnio g.",
+    "house": "3",
+    "city": "Stakliškės"
+  },
+  {
+    "lat": 55.6697419,
+    "lng": 24.3462183,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Panevėžio aplinkl.",
+    "house": "12",
+    "city": "Šilagalys"
+  },
+  {
+    "lat": 54.753617,
+    "lng": 25.211747,
+    "name": "EMSI",
+    "brand": "UAB Emsi",
+    "street": "Ukmergės g.",
+    "house": "437",
+    "city": "Bukiškis"
+  },
+  {
+    "lat": 55.1669052,
+    "lng": 23.9948369,
+    "name": "Degalinė",
+    "brand": "S. Savicko įmonė",
+    "street": "Vandžiogalos g.",
+    "house": "29",
+    "city": "Saviečiai"
+  },
+  {
+    "lat": 54.8425457,
+    "lng": 23.8496814,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Baltijos g.",
+    "house": "41",
+    "city": "Kampiškiai"
+  },
+  {
+    "lat": 54.6629611,
+    "lng": 25.3423811,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Juodasis kel.",
+    "house": "32",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.5413264,
+    "lng": 25.1349412,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Piliakalnio g.",
+    "house": "9",
+    "city": "Anykščiai"
+  },
+  {
+    "lat": 56.3180854,
+    "lng": 22.3112259,
+    "name": "Saurida",
+    "brand": "Saurida",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 56.1943031,
+    "lng": 22.6779071,
+    "name": "Ventos degalinė",
+    "brand": "Kvistija",
+    "street": "Plento g.",
+    "house": "2",
+    "city": "Venta"
+  },
+  {
+    "lat": 55.3202883,
+    "lng": 24.8746585,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Beržų g.",
+    "house": "13",
+    "city": "Šventupė"
+  },
+  {
+    "lat": 55.7465678,
+    "lng": 24.3299817,
+    "name": null,
+    "brand": "Deliuvis",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.1378229,
+    "lng": 24.1933922,
+    "name": "Vimijula",
+    "brand": "Vimijula",
+    "street": "Kauno g.",
+    "house": "2A",
+    "city": "Ručiūnai"
+  },
+  {
+    "lat": 55.5411751,
+    "lng": 22.4909457,
+    "name": "Madalva",
+    "brand": "UAB \"Madalva\"",
+    "street": null,
+    "house": null,
+    "city": "Gineikiai"
+  },
+  {
+    "lat": 55.3355923,
+    "lng": 23.1023266,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": null,
+    "house": "1",
+    "city": "Kalnujai"
+  },
+  {
+    "lat": 54.3203932,
+    "lng": 23.1398683,
+    "name": "Alauša - AS24",
+    "brand": "Alauša",
+    "street": "Europos g.",
+    "house": "17",
+    "city": "Salaperaugis"
+  },
+  {
+    "lat": 55.7178081,
+    "lng": 26.2137463,
+    "name": "Viada",
+    "brand": "Luktarna",
+    "street": null,
+    "house": "2",
+    "city": "Juodalaukiai"
+  },
+  {
+    "lat": 55.4843351,
+    "lng": 22.5879147,
+    "name": "Circle K „Kryžkalnis 2“",
+    "brand": "Circle K",
+    "street": "Dvaro g.",
+    "house": "3",
+    "city": "Košiai II"
+  },
+  {
+    "lat": 55.7317633,
+    "lng": 24.3031779,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Klaipėdos g.",
+    "house": "162D",
+    "city": "Panevėžys"
+  },
+  {
+    "lat": 54.7017104,
+    "lng": 25.009811,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Logistikos g.",
+    "house": "9",
+    "city": "Aukštieji Semeniukai"
+  },
+  {
+    "lat": 54.7260901,
+    "lng": 24.236361,
+    "name": "AOIL",
+    "brand": "A. Praškevičiaus IĮ",
+    "street": "Kalvių g.",
+    "house": "4",
+    "city": "Šventininkai"
+  },
+  {
+    "lat": 54.329988,
+    "lng": 25.3768159,
+    "name": "Alauša",
+    "brand": null,
+    "street": "Jaunystės g.",
+    "house": "32",
+    "city": "Naujakiemis"
+  },
+  {
+    "lat": 54.3838454,
+    "lng": 23.659403,
+    "name": "Skulas",
+    "brand": "Skulas",
+    "street": "Alytaus g.",
+    "house": "48",
+    "city": "Simnas"
+  },
+  {
+    "lat": 54.7907147,
+    "lng": 24.6697012,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": "Žilvičių g.",
+    "house": "1A",
+    "city": "Kakliniškės"
+  },
+  {
+    "lat": 54.5582747,
+    "lng": 23.2753151,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": "Europos g.",
+    "house": "11",
+    "city": "Skaisčiūnai"
+  },
+  {
+    "lat": 54.6810057,
+    "lng": 25.4119923,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Pavilnės g.",
+    "house": "1",
+    "city": "Grigaičiai"
+  },
+  {
+    "lat": 54.9324268,
+    "lng": 23.9180391,
+    "name": "Emsi",
+    "brand": null,
+    "street": "Jonavos g.",
+    "house": "292B",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.6420234,
+    "lng": 25.3526443,
+    "name": "A. Lingės įmonės degalinė",
+    "brand": null,
+    "street": "Minsko pl.",
+    "house": "40",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.7640463,
+    "lng": 25.1966902,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.6724543,
+    "lng": 24.3365033,
+    "name": "Circle K „Aplinkkelis II“",
+    "brand": "Circle K",
+    "street": "Panevėžio aplinkl.",
+    "house": "20",
+    "city": "Šilagalys"
+  },
+  {
+    "lat": 55.6851005,
+    "lng": 21.147092,
+    "name": "Stateta",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.7398454,
+    "lng": 25.8521638,
+    "name": "Baltic Petroleum",
+    "brand": "Baltic Petroleum",
+    "street": "Vytauto Striogos g.",
+    "house": "4A",
+    "city": "Padustėlis"
+  },
+  {
+    "lat": 56.2019312,
+    "lng": 24.7377964,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Pasvalio g.",
+    "house": "1B",
+    "city": "Biržai"
+  },
+  {
+    "lat": 55.6935027,
+    "lng": 21.4137519,
+    "name": "Adukesta",
+    "brand": null,
+    "street": "Laisvės g.",
+    "house": "50",
+    "city": "Maciuičiai"
+  },
+  {
+    "lat": 55.5415229,
+    "lng": 24.1080011,
+    "name": "Viada",
+    "brand": "Viada LT, UAB",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.6608743,
+    "lng": 21.1781231,
+    "name": "Jozita",
+    "brand": null,
+    "street": "Taikos pr.",
+    "house": "157",
+    "city": "Klaipėda"
+  },
+  {
+    "lat": 54.7138819,
+    "lng": 25.2090029,
+    "name": "Neste Talino",
+    "brand": "Neste",
+    "street": "Talino g.",
+    "house": "2C",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 55.4243052,
+    "lng": 24.9204947,
+    "name": "Circle K „Kavarskas“",
+    "brand": "Circle K",
+    "street": "Pumpučių g.",
+    "house": "25",
+    "city": "Pumpučiai"
+  },
+  {
+    "lat": 55.7113503,
+    "lng": 21.2630646,
+    "name": "Circle K „Jonušai“",
+    "brand": "Circle K",
+    "street": "Vilniaus pl.",
+    "house": "21",
+    "city": "Jakai"
+  },
+  {
+    "lat": 54.9788205,
+    "lng": 25.756225,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.8513439,
+    "lng": 23.8431202,
+    "name": "Orlen",
+    "brand": "Orlen",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.4757949,
+    "lng": 23.221689,
+    "name": "Virši",
+    "brand": "Virši",
+    "street": "Leono Taunio g.",
+    "house": "3",
+    "city": "Pasūduonė"
+  },
+  {
+    "lat": 54.6691429,
+    "lng": 25.2787962,
+    "name": "Alauša",
+    "brand": null,
+    "street": "Šv. Stepono g.",
+    "house": "44",
+    "city": "Vilnius"
+  },
+  {
+    "lat": 54.9659577,
+    "lng": 23.8618653,
+    "name": "SGdujos",
+    "brand": "SGdujos",
+    "street": "Pirklių g.",
+    "house": "6",
+    "city": "Žemaitkiemis"
+  },
+  {
+    "lat": 55.2653157,
+    "lng": 22.3088337,
+    "name": "Neste",
+    "brand": "Neste",
+    "street": "Dariaus ir Girėno g.",
+    "house": "130A",
+    "city": "Tauragė"
+  },
+  {
+    "lat": 55.4956691,
+    "lng": 25.5817844,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "J. Basanavičiaus g.",
+    "house": "1C",
+    "city": "Utena"
+  },
+  {
+    "lat": 55.4116458,
+    "lng": 22.8310601,
+    "name": "Neste",
+    "brand": null,
+    "street": "Pušyno g.",
+    "house": "11",
+    "city": "Yliai"
+  },
+  {
+    "lat": 55.9749816,
+    "lng": 24.7401279,
+    "name": "Narjanta",
+    "brand": "Narjanta, UAB",
+    "street": "Panevėžio g.",
+    "house": "35",
+    "city": "Vabalninkas"
+  },
+  {
+    "lat": 54.3681514,
+    "lng": 23.1837663,
+    "name": "Circle K",
+    "brand": "Circle K",
+    "street": "Muitinės g.",
+    "house": "5B",
+    "city": "Brazavas"
+  },
+  {
+    "lat": 54.3226784,
+    "lng": 23.1413716,
+    "name": "Circle K",
+    "brand": "Circle K",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.2777507,
+    "lng": 23.3413835,
+    "name": "Emsi",
+    "brand": "Emsi",
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 55.4859034,
+    "lng": 22.1996267,
+    "name": "Milda",
+    "brand": "Milda",
+    "street": "Rytinio Kelio g.",
+    "house": "2A",
+    "city": "Šilalė"
+  },
+  {
+    "lat": 55.2146516,
+    "lng": 25.4379884,
+    "name": "Viada",
+    "brand": "Viada",
+    "street": "Utenos g.",
+    "house": "16",
+    "city": "Gojus"
+  },
+  {
+    "lat": 54.7603498,
+    "lng": 25.2015622,
+    "name": "Circle K „Tarandė“",
+    "brand": "Circle K",
+    "street": "Sudervės g.",
+    "house": "2G",
+    "city": "Avižieniai"
+  },
+  {
+    "lat": 55.8255192,
+    "lng": 23.5233024,
+    "name": "Baltic Petroleum",
+    "brand": "UAB \"Baltic Petroleum\"",
+    "street": "Šiaulių g.",
+    "house": "1A",
+    "city": "Radviliškis"
+  },
+  {
+    "lat": 54.9234812,
+    "lng": 24.0721042,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Palemono g.",
+    "house": "171",
+    "city": "Kaunas"
+  },
+  {
+    "lat": 54.3883371,
+    "lng": 23.8200949,
+    "name": "Alauša",
+    "brand": "Alauša",
+    "street": "Santaikos g.",
+    "house": "2A",
+    "city": "Santaika"
+  },
+  {
+    "lat": 54.7196773,
+    "lng": 25.2064626,
+    "name": "\"EMSI\" Degalinė ir automobilių plovykla",
+    "brand": null,
+    "street": null,
+    "house": null,
+    "city": null
+  },
+  {
+    "lat": 54.9716315,
+    "lng": 23.8588125,
+    "name": "Emsi",
+    "brand": null,
+    "street": "Stasio Krasausko g.",
+    "house": "21",
+    "city": "Žemaitkiemis"
+  }
+]
