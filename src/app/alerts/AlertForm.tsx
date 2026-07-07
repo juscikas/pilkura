@@ -2,18 +2,15 @@
 
 import { useState } from "react";
 import { createAlert } from "./actions";
+import AddressAutocomplete from "@/components/AddressAutocomplete";
+import { cleanBrandName } from "@/lib/format";
 
-type Municipality = {
-  name: string;
-  lat: number;
-  lng: number;
+type Brand = {
+  company: string;
+  station_count: number;
 };
 
-export default function AlertForm({
-  municipalities,
-}: {
-  municipalities: Municipality[];
-}) {
+export default function AlertForm({ brands }: { brands: Brand[] }) {
   const [fuelType, setFuelType] = useState<"diesel" | "petrol95" | "lpg">(
     "diesel"
   );
@@ -24,12 +21,8 @@ export default function AlertForm({
   const [brand, setBrand] = useState("");
   const [maxRadiusKm, setMaxRadiusKm] = useState("10");
 
-  // Vieta: arba geolocation (lat/lng tiesiogiai), arba pasirinkta savivaldybė iš sąrašo.
-  const [locationMode, setLocationMode] = useState<"geo" | "municipality">(
-    "municipality"
-  );
-  const [selectedMunicipality, setSelectedMunicipality] = useState(
-    municipalities[0]?.name ?? ""
+  const [locationMode, setLocationMode] = useState<"geo" | "address">(
+    "address"
   );
   const [geoCoords, setGeoCoords] = useState<{ lat: number; lng: number } | null>(
     null
@@ -37,6 +30,9 @@ export default function AlertForm({
   const [geoStatus, setGeoStatus] = useState<
     "idle" | "locating" | "done" | "error"
   >("idle");
+  const [addressResult, setAddressResult] = useState<
+    { lat: number; lng: number; label: string } | null
+  >(null);
 
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
@@ -73,14 +69,13 @@ export default function AlertForm({
       lng = geoCoords.lng;
       locationLabel = "Mano buvimo vieta";
     } else {
-      const m = municipalities.find((m) => m.name === selectedMunicipality);
-      if (!m) {
-        setErrorMsg("Pasirink savivaldybę.");
+      if (!addressResult) {
+        setErrorMsg("Įvesk ir pasirink adresą iš sąrašo.");
         return;
       }
-      lat = m.lat;
-      lng = m.lng;
-      locationLabel = m.name;
+      lat = addressResult.lat;
+      lng = addressResult.lng;
+      locationLabel = addressResult.label;
     }
 
     setSubmitting(true);
@@ -107,17 +102,21 @@ export default function AlertForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="flex flex-col gap-4 rounded-lg border border-neutral-200 p-5"
+      className="flex flex-col gap-4 rounded-2xl border border-edge bg-surface p-5 text-ink"
     >
-      <h2 className="text-lg font-semibold">Naujas alertas</h2>
+      <h2 className="font-display text-lg font-bold text-ink">
+        Naujas alertas
+      </h2>
 
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium">Kuro tipas</label>
+          <label className="text-sm font-medium text-ink-muted">
+            Kuro tipas
+          </label>
           <select
             value={fuelType}
             onChange={(e) => setFuelType(e.target.value as typeof fuelType)}
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
+            className="rounded-xl border border-edge bg-surface px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-route"
           >
             <option value="diesel">Dyzelinas</option>
             <option value="petrol95">Benzinas 95</option>
@@ -126,7 +125,9 @@ export default function AlertForm({
         </div>
 
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium">Tikslinė kaina (€/l)</label>
+          <label className="text-sm font-medium text-ink-muted">
+            Tikslinė kaina (€/l)
+          </label>
           <input
             type="number"
             step="0.001"
@@ -135,17 +136,17 @@ export default function AlertForm({
             value={targetPrice}
             onChange={(e) => setTargetPrice(e.target.value)}
             placeholder="1.459"
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
+            className="rounded-xl border border-edge bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-route"
           />
         </div>
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium">Režimas</label>
+        <label className="text-sm font-medium text-ink-muted">Režimas</label>
         <select
           value={matchMode}
           onChange={(e) => setMatchMode(e.target.value as typeof matchMode)}
-          className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
+          className="rounded-xl border border-edge bg-surface px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-route"
         >
           <option value="best_match">Best match (kaina + atstumas)</option>
           <option value="cheapest">Pigiausiai</option>
@@ -155,81 +156,88 @@ export default function AlertForm({
 
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium">
-            Prekės ženklas <span className="text-neutral-400">(nebūtina)</span>
+          <label className="text-sm font-medium text-ink-muted">
+            Degalinių tinklas{" "}
+            <span className="text-ink-muted/70">(nebūtina)</span>
           </label>
-          <input
-            type="text"
+          <select
             value={brand}
             onChange={(e) => setBrand(e.target.value)}
-            placeholder="pvz. Neste"
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
-          />
-        </div>
-
-        <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium">Max atstumas (km)</label>
-          <input
-            type="number"
-            min="1"
-            max="50"
-            required
-            value={maxRadiusKm}
-            onChange={(e) => setMaxRadiusKm(e.target.value)}
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
-          />
-        </div>
-      </div>
-
-      <div className="flex flex-col gap-2 rounded-md bg-neutral-50 p-3">
-        <label className="text-sm font-medium">Vieta</label>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleUseMyLocation}
-            className="rounded-md border border-neutral-300 bg-white px-3 py-1.5 text-sm"
+            className="rounded-xl border border-edge bg-surface px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-route"
           >
-            {geoStatus === "locating"
-              ? "Nustatoma..."
-              : "📍 Nustatyti buvimo vietą"}
-          </button>
-          <span className="text-sm text-neutral-400">arba</span>
-          <select
-            value={selectedMunicipality}
-            onChange={(e) => {
-              setSelectedMunicipality(e.target.value);
-              setLocationMode("municipality");
-            }}
-            className="rounded-md border border-neutral-300 px-3 py-1.5 text-sm"
-          >
-            {municipalities.map((m) => (
-              <option key={m.name} value={m.name}>
-                {m.name}
+            <option value="">Visi tinklai</option>
+            {brands.map((b) => (
+              <option key={b.company} value={b.company}>
+                {cleanBrandName(b.company)} ({b.station_count})
               </option>
             ))}
           </select>
         </div>
 
+        <div className="flex flex-col gap-1">
+          <label className="text-sm font-medium text-ink-muted">
+            Max atstumas:{" "}
+            <span className="font-semibold text-ink">{maxRadiusKm} km</span>
+          </label>
+          <input
+            type="range"
+            min="1"
+            max="50"
+            value={maxRadiusKm}
+            onChange={(e) => setMaxRadiusKm(e.target.value)}
+            className="mt-2 h-2 w-full cursor-pointer accent-route"
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2 rounded-2xl border border-edge bg-road/40 p-3">
+        <label className="text-sm font-medium text-ink-muted">Vieta</label>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={handleUseMyLocation}
+            className="rounded-full border border-edge bg-surface px-3 py-1.5 text-sm text-ink transition hover:bg-road"
+          >
+            {geoStatus === "locating"
+              ? "Nustatoma..."
+              : "📍 Nustatyti buvimo vietą"}
+          </button>
+          <span className="text-sm text-ink-muted">arba įvesk adresą:</span>
+        </div>
+
+        <AddressAutocomplete
+          placeholder="Įvesk adresą (gatvė, miestas)..."
+          onSelect={({ lat, lng, label }) => {
+            setAddressResult({ lat, lng, label });
+            setLocationMode("address");
+          }}
+        />
+
         {locationMode === "geo" && geoCoords && (
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-ink-muted">
             Naudojama tavo dabartinė vieta ({geoCoords.lat.toFixed(4)},{" "}
             {geoCoords.lng.toFixed(4)})
           </p>
         )}
+        {locationMode === "address" && addressResult && (
+          <p className="text-xs text-ink-muted">
+            Pasirinktas adresas: {addressResult.label}
+          </p>
+        )}
         {geoStatus === "error" && (
-          <p className="text-xs text-red-600">
-            Nepavyko nustatyti buvimo vietos — pasirink savivaldybę iš sąrašo.
+          <p className="text-xs text-red-500">
+            Nepavyko nustatyti buvimo vietos — įvesk adresą rankiniu būdu.
           </p>
         )}
       </div>
 
-      {errorMsg && <p className="text-sm text-red-600">{errorMsg}</p>}
+      {errorMsg && <p className="text-sm text-red-500">{errorMsg}</p>}
 
       <button
         type="submit"
         disabled={submitting}
-        className="rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+        className="rounded-full bg-route px-4 py-2.5 text-sm font-medium text-white transition hover:brightness-110 disabled:opacity-50"
       >
         {submitting ? "Kuriama..." : "Sukurti alertą"}
       </button>

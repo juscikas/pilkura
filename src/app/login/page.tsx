@@ -1,5 +1,4 @@
 "use client";
-
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -14,7 +13,6 @@ export default function LoginPage() {
     e.preventDefault();
     setStatus("sending");
     setErrorMsg("");
-
     const supabase = createClient();
     const { error } = await supabase.auth.signInWithOtp({
       email,
@@ -22,7 +20,6 @@ export default function LoginPage() {
         emailRedirectTo: `${window.location.origin}/auth/callback?next=/alerts`,
       },
     });
-
     if (error) {
       setStatus("error");
       setErrorMsg(error.message);
@@ -33,19 +30,20 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6">
-      <h1 className="mb-2 text-2xl font-semibold">PILK</h1>
-      <p className="mb-8 text-sm text-neutral-500">
+      <h1 className="mb-2 font-display text-3xl font-bold text-ink">
+        pil<span className="text-route">Kura</span>
+      </h1>
+      <p className="mb-8 text-sm text-ink-muted">
         Gauk pranešimą, kai kuras netoliese atpinga.
       </p>
-
       {status === "sent" ? (
-        <div className="rounded-md border border-neutral-200 bg-neutral-50 p-4 text-sm">
+        <div className="rounded-2xl border border-edge bg-surface p-4 text-sm text-ink">
           Nuoroda išsiųsta į <strong>{email}</strong>. Patikrink pašto dėžutę
           (ir Spam aplanką) ir paspausk nuorodą, kad prisijungtum.
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="flex flex-col gap-3">
-          <label htmlFor="email" className="text-sm font-medium">
+          <label htmlFor="email" className="text-sm font-medium text-ink">
             El. paštas
           </label>
           <input
@@ -55,17 +53,17 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="vardas@paštas.lt"
-            className="rounded-md border border-neutral-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-neutral-400"
+            className="rounded-xl border border-edge bg-surface px-3 py-2 text-sm text-ink placeholder:text-ink-muted focus:outline-none focus:ring-2 focus:ring-route"
           />
           <button
             type="submit"
             disabled={status === "sending"}
-            className="rounded-md bg-neutral-900 px-3 py-2 text-sm font-medium text-white disabled:opacity-50"
+            className="rounded-full bg-route px-4 py-2.5 text-sm font-medium text-white transition hover:brightness-110 disabled:opacity-50"
           >
             {status === "sending" ? "Siunčiama..." : "Siųsti nuorodą"}
           </button>
           {status === "error" && (
-            <p className="text-sm text-red-600">{errorMsg}</p>
+            <p className="text-sm text-red-500">{errorMsg}</p>
           )}
         </form>
       )}
