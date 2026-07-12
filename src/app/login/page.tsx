@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -30,9 +31,12 @@ export default function LoginPage() {
 
   return (
     <main className="mx-auto flex min-h-screen max-w-sm flex-col justify-center px-6">
-      <h1 className="mb-2 font-display text-3xl font-bold text-ink">
+      <Link
+        href="/"
+        className="mb-2 inline-block font-display text-3xl font-bold text-ink"
+      >
         pil<span className="text-route">Kura</span>
-      </h1>
+      </Link>
       <p className="mb-8 text-sm text-ink-muted">
         Gauk pranešimą, kai kuras netoliese atpinga.
       </p>

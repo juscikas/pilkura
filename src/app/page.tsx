@@ -45,9 +45,12 @@ export default async function HomePage() {
     <main className="flex min-h-screen flex-col">
       {/* Nav */}
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-6">
-        <span className="text-lg font-semibold tracking-tight text-ink">
+        <Link
+          href="/"
+          className="text-lg font-semibold tracking-tight text-ink"
+        >
           pilKura
-        </span>
+        </Link>
         <div className="flex items-center gap-4">
           <ThemeToggle />
           {user ? (

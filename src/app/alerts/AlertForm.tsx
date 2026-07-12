@@ -126,7 +126,7 @@ export default function AlertForm({ brands }: { brands: Brand[] }) {
 
         <div className="flex flex-col gap-1">
           <label className="text-sm font-medium text-ink-muted">
-            Tikslinė kaina (€/l)
+            Kaina iki (€/l)
           </label>
           <input
             type="number"
