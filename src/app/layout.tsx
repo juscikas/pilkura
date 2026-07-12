@@ -8,9 +8,26 @@ const inter = Inter({
   display: "swap",
 });
 
+const description =
+  "Pigiausias kuras Lietuvoje — realiu laiku. Gauk Telegram pranešimą, kai degalinė netoliese atpinga iki tavo norimos kainos.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pilkura.lt"),
   title: "pilKura — kuro kainų alertai",
-  description: "Gauk pranešimą, kai kuras netoliese atpinga.",
+  description,
+  openGraph: {
+    title: "pilKura — kuro kainų alertai",
+    description,
+    url: "https://pilkura.lt",
+    siteName: "pilKura",
+    locale: "lt_LT",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "pilKura — kuro kainų alertai",
+    description,
+  },
 };
 
 export const viewport: Viewport = {

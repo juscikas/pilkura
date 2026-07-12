@@ -4,9 +4,6 @@ import { createClient } from "@supabase/supabase-js";
 export const alt = "pilKura — kuro kainų alertai";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-// Atnaujina generuotą paveikslėlį kas valandą — pakanka, nes kainos
-// realiai keičiasi tik kartą per dieną (LEA importas), bet apsaugo
-// nuo per daug dažno DB užklausų kiekio dėl kiekvieno dalinimosi.
 export const revalidate = 3600;
 
 const FUEL_LABELS: Record<string, string> = {
@@ -39,8 +36,6 @@ export default async function OpengraphImage() {
       price: byFuel.get(f) as number,
     }));
   } catch {
-    // Jei DB laikinai nepasiekiama — paveikslėlis vis tiek sugeneruojamas,
-    // tiesiog be kainų blokelio (geriau nei visai sulūžęs OG image).
     chips = [];
   }
 
@@ -70,13 +65,13 @@ export default async function OpengraphImage() {
             marginLeft: 60,
           }}
         >
-          <div style={{ fontSize: 88, fontWeight: 700, color: "#111113" }}>
+          <div style={{ display: "flex", fontSize: 88, fontWeight: 700, color: "#111113" }}>
             pilKura
           </div>
-          <div style={{ fontSize: 30, color: "#6E6E73", marginTop: 8 }}>
+          <div style={{ display: "flex", fontSize: 30, color: "#6E6E73", marginTop: 8 }}>
             Pigiausias kuras Lietuvoje. Dabar.
           </div>
-          {chips.length > 0 && (
+          {chips.length > 0 ? (
             <div style={{ display: "flex", gap: 16, marginTop: 40 }}>
               {chips.map((c) => (
                 <div
@@ -90,19 +85,19 @@ export default async function OpengraphImage() {
                     background: "#FFFFFF",
                   }}
                 >
-                  <div style={{ fontSize: 16, color: "#8E8E93" }}>
+                  <div style={{ display: "flex", fontSize: 16, color: "#8E8E93" }}>
                     {FUEL_LABELS[c.fuel_type]}
                   </div>
                   <div
-                    style={{ fontSize: 26, fontWeight: 600, color: "#3D5470" }}
+                    style={{ display: "flex", fontSize: 26, fontWeight: 600, color: "#3D5470" }}
                   >
-                    {Number(c.price).toFixed(3)} €
+                    {`${Number(c.price).toFixed(3)} €`}
                   </div>
                 </div>
               ))}
             </div>
-          )}
-          <div style={{ fontSize: 20, color: "#8E8E93", marginTop: 30 }}>
+          ) : null}
+          <div style={{ display: "flex", fontSize: 20, color: "#8E8E93", marginTop: 30 }}>
             pilkura.lt — kuro kainų alertai
           </div>
         </div>
