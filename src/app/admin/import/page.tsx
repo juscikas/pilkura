@@ -1,7 +1,5 @@
 "use client";
-
 import { useState } from "react";
-
 type Result = {
   fileDate: string | null;
   updated: number;
@@ -9,7 +7,6 @@ type Result = {
   newStationsCount: number;
   newStations: string[];
 };
-
 export default function AdminImportPage() {
   const [secret, setSecret] = useState("");
   const [file, setFile] = useState<File | null>(null);
@@ -18,30 +15,30 @@ export default function AdminImportPage() {
   );
   const [result, setResult] = useState<Result | null>(null);
   const [errorMsg, setErrorMsg] = useState("");
-
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!file) return;
-
     setStatus("uploading");
     setErrorMsg("");
-
     const formData = new FormData();
     formData.append("file", file);
-
     try {
-      const res = await fetch(`/api/admin/import?secret=${encodeURIComponent(secret)}`, {
+      // SVARBU: secret dabar siunčiamas per Authorization header, NE URL
+      // query parametre — URL parametrai patenka į serverio logus,
+      // naršyklės istoriją ir kitas vietas, kur slaptažodis neturėtų būti.
+      const res = await fetch(`/api/admin/import`, {
         method: "POST",
+        headers: {
+          Authorization: `Bearer ${secret}`,
+        },
         body: formData,
       });
       const data = await res.json();
-
       if (!res.ok) {
         setStatus("error");
         setErrorMsg(data.error ?? "Nežinoma klaida");
         return;
       }
-
       setResult(data);
       setStatus("done");
     } catch (err) {
@@ -49,7 +46,6 @@ export default function AdminImportPage() {
       setErrorMsg(err instanceof Error ? err.message : "Nežinoma klaida");
     }
   }
-
   return (
     <main className="mx-auto max-w-lg px-6 py-10">
       <h1 className="mb-2 text-2xl font-semibold">LEA kainų importas</h1>
@@ -57,7 +53,6 @@ export default function AdminImportPage() {
         Įkelk šiandien atsisiųstą LEA CSV failą — sistema atnaujins kainas
         esamoms degalinėms.
       </p>
-
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
           <label className="text-sm font-medium">Admin slaptažodis</label>
@@ -69,7 +64,6 @@ export default function AdminImportPage() {
             className="rounded-md border border-neutral-300 px-3 py-2 text-sm"
           />
         </div>
-
         <div className="flex flex-col gap-1">
           <label className="text-sm font-medium">CSV failas</label>
           <input
@@ -80,7 +74,6 @@ export default function AdminImportPage() {
             className="text-sm"
           />
         </div>
-
         <button
           type="submit"
           disabled={status === "uploading"}
@@ -88,12 +81,10 @@ export default function AdminImportPage() {
         >
           {status === "uploading" ? "Importuojama..." : "Importuoti"}
         </button>
-
         {status === "error" && (
           <p className="text-sm text-red-600">{errorMsg}</p>
         )}
       </form>
-
       {status === "done" && result && (
         <div className="mt-6 rounded-md border border-green-200 bg-green-50 p-4 text-sm">
           <p className="font-medium">✅ Importas baigtas ({result.fileDate})</p>

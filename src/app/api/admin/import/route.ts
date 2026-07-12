@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { Client } from "pg";
+import { timingSafeEqual } from "crypto";
 
 /**
  * PILK — /api/admin/import
@@ -62,14 +63,31 @@ function parseLeaCsv(text: string): { stations: ParsedStation[]; fileDate: strin
   return { stations: [...stations.values()], fileDate };
 }
 
-// Hobby plane numatytas limitas 10s dažnai per mažas 753 eilučių
-// apdorojimui su daug atskirų DB užklausų — leidžiam iki 60s, IR
-// (svarbiau) žemiau sumažinam pačių užklausų kiekį nuo tūkstančių iki kelių.
+// Timing-safe palyginimas — apsaugo nuo teoriškai galimos "timing attack"
+// (kai atakuotojas bandytų spėti slaptažodį matuodamas atsakymo laiką).
+// Praktiškai žema rizika mažam projektui, bet pigu apsisaugoti.
+function safeCompare(a: string, b: string): boolean {
+  const bufA = Buffer.from(a);
+  const bufB = Buffer.from(b);
+  if (bufA.length !== bufB.length) {
+    // Vis tiek atliekam palyginimą su "dummy" buferiu, kad nebūtų
+    // matomo laiko skirtumo vien dėl ilgio neatitikimo.
+    timingSafeEqual(bufA, bufA);
+    return false;
+  }
+  return timingSafeEqual(bufA, bufB);
+}
+
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
-  const url = new URL(request.url);
-  if (url.searchParams.get("secret") !== process.env.ADMIN_SECRET) {
+  const authHeader = request.headers.get("authorization");
+  const providedSecret = authHeader?.startsWith("Bearer ")
+    ? authHeader.slice(7)
+    : "";
+  const expectedSecret = process.env.ADMIN_SECRET ?? "";
+
+  if (!expectedSecret || !safeCompare(providedSecret, expectedSecret)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -95,7 +113,6 @@ export async function POST(request: Request) {
   await client.connect();
 
   try {
-    // 1) VIENA užklausa visoms esamoms degalinėms — vietoj 753 atskirų.
     const { rows: existingStations } = await client.query<{
       id: string;
       company: string;
@@ -126,8 +143,6 @@ export async function POST(request: Request) {
       }
     }
 
-    // 2) Kainos įrašomos SUGRUPUOTAI (batch INSERT), po ~500 eilučių
-    //    per užklausą, vietoj vienos INSERT komandos kiekvienai eilutei.
     const BATCH_SIZE = 500;
     let priceRows = 0;
     for (let i = 0; i < priceRowsToInsert.length; i += BATCH_SIZE) {

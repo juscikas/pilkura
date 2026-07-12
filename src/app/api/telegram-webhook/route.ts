@@ -7,12 +7,16 @@ import { Client } from "pg";
  * vartotojas parašo botui — nereikia jokio nuolat veikiančio proceso,
  * Vercel serverless funkcija "pabunda" tik kai reikia.
  *
- * Nustatymas (VIENĄ kartą, po deploy'aus):
- *   https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://pilkura.lt/api/telegram-webhook
+ * Nustatymas (VIENĄ kartą, po deploy'aus) — SVARBU: dabar su secret_token,
+ * kad niekas kitas negalėtų siųsti "netikrų" atnaujinimų į šitą endpoint'ą:
+ *   https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://pilkura.lt/api/telegram-webhook&secret_token=<TELEGRAM_WEBHOOK_SECRET>
  *
  * Reikalingi env kintamieji (Vercel projekto nustatymuose):
- *   DATABASE_URL        - Supabase Session/Transaction Pooler connection string
- *   TELEGRAM_BOT_TOKEN   - BotFather duotas tokenas
+ *   DATABASE_URL             - Supabase Session/Transaction Pooler connection string
+ *   TELEGRAM_BOT_TOKEN        - BotFather duotas tokenas
+ *   TELEGRAM_WEBHOOK_SECRET   - atsitiktinė eilutė, kurią PATS sugalvoji
+ *                               (pvz. `openssl rand -hex 32`), naudojama
+ *                               patikrinti, kad užklausa tikrai iš Telegram.
  *
  * SVARBU: šitas handler'is VISADA turi grąžinti 200 Telegram'ui, net jei
  * vidinė logika (DB ryšys ir pan.) nepavyksta — kitaip Telegram laiko
@@ -96,6 +100,15 @@ async function handleStart(chatId: number, text: string) {
 }
 
 export async function POST(request: Request) {
+  // Telegram siunčia šitą header'į kiekvienam webhook iškvietimui, jei
+  // secret_token buvo nurodytas registruojant webhook'ą (žr. komentarą
+  // viršuje). Jei header'io nėra arba jis neteisingas — užklausa NĖRA iš
+  // Telegram, ir mes ją iš karto atmetame, negaišdami laiko DB ryšiui.
+  const secretHeader = request.headers.get("x-telegram-bot-api-secret-token");
+  if (secretHeader !== process.env.TELEGRAM_WEBHOOK_SECRET) {
+    return NextResponse.json({ ok: false }, { status: 401 });
+  }
+
   try {
     const update = await request.json();
     const msg = update?.message;
