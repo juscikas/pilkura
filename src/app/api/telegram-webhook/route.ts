@@ -11,8 +11,13 @@ import { Client } from "pg";
  *   https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://pilkura.lt/api/telegram-webhook
  *
  * Reikalingi env kintamieji (Vercel projekto nustatymuose):
- *   DATABASE_URL        - Supabase Session Pooler connection string
+ *   DATABASE_URL        - Supabase Session/Transaction Pooler connection string
  *   TELEGRAM_BOT_TOKEN   - BotFather duotas tokenas
+ *
+ * SVARBU: šitas handler'is VISADA turi grąžinti 200 Telegram'ui, net jei
+ * vidinė logika (DB ryšys ir pan.) nepavyksta — kitaip Telegram laiko
+ * webhook'ą "sugedusiu" ir atideda pakartotinius bandymus su vis
+ * didėjančiu delsimu, todėl viskas atrodo "užstrigę".
  */
 
 const FUEL_LABELS: Record<string, string> = {
@@ -22,66 +27,92 @@ const FUEL_LABELS: Record<string, string> = {
 };
 
 async function sendMessage(chatId: number, text: string) {
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML" }),
-  });
+  try {
+    const token = process.env.TELEGRAM_BOT_TOKEN;
+    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML" }),
+    });
+  } catch (err) {
+    console.error("[telegram-webhook] sendMessage klaida:", err);
+  }
+}
+
+async function handleStart(chatId: number, text: string) {
+  const token = text.split(" ")[1];
+
+  if (!token) {
+    await sendMessage(
+      chatId,
+      "Sveiki! Norėdami gauti pranešimus, pirma sukurkite alertą " +
+        "pilkura.lt svetainėje ir paspauskite ten \"Prijungti Telegram\"."
+    );
+    return;
+  }
+
+  const client = new Client({ connectionString: process.env.DATABASE_URL });
+  try {
+    await client.connect();
+
+    const { rows } = await client.query(
+      `select user_id from telegram_links where link_token = $1`,
+      [token]
+    );
+
+    if (rows.length === 0) {
+      await sendMessage(
+        chatId,
+        "Nuoroda neteisinga arba pasibaigusi. Grįžkite į pilkura.lt ir " +
+          "paspauskite \"Prijungti Telegram\" dar kartą."
+      );
+    } else {
+      await client.query(
+        `update telegram_links set chat_id = $1, linked_at = now() where link_token = $2`,
+        [chatId, token]
+      );
+      await sendMessage(
+        chatId,
+        "✅ Sėkmingai prijungta! Nuo šiol pranešimai apie kainų pokyčius ateis čia."
+      );
+    }
+  } catch (err) {
+    // Užsirašom TIKRĄ klaidą Vercel loguose, kad kitą kartą matytume,
+    // kas konkrečiai nepavyko (DB ryšys, užklausa, ir t.t.), bet
+    // vartotojui bent parašom, kad kažkas nepavyko, o ne tylime.
+    console.error("[telegram-webhook] DB klaida /start apdorojime:", err);
+    await sendMessage(
+      chatId,
+      "Įvyko laikina klaida jungiant. Pabandykite dar kartą po kelių minučių."
+    );
+  } finally {
+    try {
+      await client.end();
+    } catch {
+      // Ryšio uždarymo klaidą ignoruojam — nesvarbu, jei jis jau ir
+      // taip nutrūkęs dėl ankstesnės klaidos.
+    }
+  }
 }
 
 export async function POST(request: Request) {
-  const update = await request.json();
-  const msg = update?.message;
+  try {
+    const update = await request.json();
+    const msg = update?.message;
 
-  // Telegram webhook'ui VISADA turime atsakyti 200 greitai, net jei
-  // žinutė mums neįdomi — kitaip Telegram bandys siųsti pakartotinai.
-  if (!msg?.text) {
-    return NextResponse.json({ ok: true });
-  }
-
-  const chatId: number = msg.chat.id;
-
-  if (msg.text.startsWith("/start")) {
-    const token = msg.text.split(" ")[1];
-
-    if (!token) {
-      await sendMessage(
-        chatId,
-        "Sveiki! Norėdami gauti pranešimus, pirma sukurkite alertą " +
-          "pilkura.lt svetainėje ir paspauskite ten \"Prijungti Telegram\"."
-      );
+    if (!msg?.text) {
       return NextResponse.json({ ok: true });
     }
 
-    const client = new Client({ connectionString: process.env.DATABASE_URL });
-    await client.connect();
+    const chatId: number = msg.chat.id;
 
-    try {
-      const { rows } = await client.query(
-        `select user_id from telegram_links where link_token = $1`,
-        [token]
-      );
-
-      if (rows.length === 0) {
-        await sendMessage(
-          chatId,
-          "Nuoroda neteisinga arba pasibaigusi. Grįžkite į pilkura.lt ir " +
-            "paspauskite \"Prijungti Telegram\" dar kartą."
-        );
-      } else {
-        await client.query(
-          `update telegram_links set chat_id = $1, linked_at = now() where link_token = $2`,
-          [chatId, token]
-        );
-        await sendMessage(
-          chatId,
-          "✅ Sėkmingai prijungta! Nuo šiol pranešimai apie kainų pokyčius ateis čia."
-        );
-      }
-    } finally {
-      await client.end();
+    if (msg.text.startsWith("/start")) {
+      await handleStart(chatId, msg.text);
     }
+  } catch (err) {
+    // Bet kokia netikėta klaida (pvz. blogas JSON) — užsirašom, bet
+    // VIS TIEK grąžinam 200, kad Telegram nebandytų kartoti be galo.
+    console.error("[telegram-webhook] Netikėta klaida:", err);
   }
 
   return NextResponse.json({ ok: true });
