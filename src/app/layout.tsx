@@ -1,17 +1,10 @@
 import type { Metadata } from "next";
-import { Inter, Baloo_2 } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-const baloo = Baloo_2({
-  subsets: ["latin", "latin-ext"],
-  weight: ["600", "700"],
-  variable: "--font-baloo",
   display: "swap",
 });
 
@@ -38,15 +31,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="lt"
-      suppressHydrationWarning
-      className={`h-full antialiased ${inter.variable} ${baloo.variable}`}
-    >
+    <html lang="lt" suppressHydrationWarning className={`h-full antialiased ${inter.variable}`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body className="min-h-full flex flex-col font-sans bg-road text-ink">
+      <body
+        suppressHydrationWarning
+        className="min-h-full flex flex-col font-sans bg-road text-ink"
+      >
         {children}
       </body>
     </html>
