@@ -55,7 +55,12 @@ export async function GET(request: NextRequest) {
   try {
     const photonRes = await fetch(
       `${PHOTON_URL}/api?q=${encodeURIComponent(query)}&lang=lt&limit=8`,
-      { signal: AbortSignal.timeout(5000) }
+      {
+        signal: AbortSignal.timeout(5000),
+        headers: {
+          'X-Api-Key': process.env.PHOTON_API_KEY || '',
+        },
+      }
     );
 
     if (!photonRes.ok) {
