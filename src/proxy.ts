@@ -32,17 +32,27 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   // Pagrindinis puslapis (pigiausios degalinės) ir kiti viešas turinys
-  // NEREIKALAUJA prisijungimo. /alerts ir /admin apsaugoti — /alerts,
-  // nes ten vartotojo asmeniniai duomenys, /admin, kad bent jau reikėtų
-  // prisijungti (papildomas apsaugos sluoksnis prieš ADMIN_SECRET, kad
-  // pati forma nebūtų pasiekiama visiškai anonimiškai).
+  // NEREIKALAUJA prisijungimo. /alerts apsaugotas prisijungimu (bet kuris
+  // vartotojas mato SAVO alertus). /admin apsaugotas GRIEŽČIAU — turi
+  // būti prisijungęs IR el. paštas turi sutapti su ADMIN_EMAIL, kad
+  // apsaugotume administracinę panelę net nuo kitų prisijungusių
+  // vartotojų (ne tik nuo anoniminių lankytojų).
+  const isAdminRoute = request.nextUrl.pathname.startsWith("/admin");
   const isProtectedRoute =
-    request.nextUrl.pathname.startsWith("/alerts") ||
-    request.nextUrl.pathname.startsWith("/admin");
+    request.nextUrl.pathname.startsWith("/alerts") || isAdminRoute;
 
   if (!user && isProtectedRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
+    return NextResponse.redirect(url);
+  }
+
+  if (isAdminRoute && user && user.email !== process.env.ADMIN_EMAIL) {
+    // Prisijungęs, bet NE administratorius — nukreipiam į pagrindinį
+    // puslapį, ne į /login (nes jis JAU prisijungęs, tiesiog neturi
+    // teisių šitam konkrečiam kelyje).
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
     return NextResponse.redirect(url);
   }
   return response;
