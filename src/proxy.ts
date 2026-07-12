@@ -32,9 +32,13 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   // Pagrindinis puslapis (pigiausios degalinės) ir kiti viešas turinys
-  // NEREIKALAUJA prisijungimo — tik /alerts yra apsaugotas, nes ten
-  // vartotojo asmeniniai alertai.
-  const isProtectedRoute = request.nextUrl.pathname.startsWith("/alerts");
+  // NEREIKALAUJA prisijungimo. /alerts ir /admin apsaugoti — /alerts,
+  // nes ten vartotojo asmeniniai duomenys, /admin, kad bent jau reikėtų
+  // prisijungti (papildomas apsaugos sluoksnis prieš ADMIN_SECRET, kad
+  // pati forma nebūtų pasiekiama visiškai anonimiškai).
+  const isProtectedRoute =
+    request.nextUrl.pathname.startsWith("/alerts") ||
+    request.nextUrl.pathname.startsWith("/admin");
 
   if (!user && isProtectedRoute) {
     const url = request.nextUrl.clone();

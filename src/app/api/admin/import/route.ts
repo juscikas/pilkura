@@ -78,9 +78,38 @@ function safeCompare(a: string, b: string): boolean {
   return timingSafeEqual(bufA, bufB);
 }
 
+// Griežtas rate limitas šitam endpoint'ui — TIK 5 bandymai per 15 min.
+// per IP, nes čia tikrinamas slaptažodis (ADMIN_SECRET), ir norime
+// apsisaugoti nuo "brute force" spėliojimo, ne tik nuo bendro apkrovimo.
+const RATE_LIMIT = 5;
+const RATE_WINDOW_MS = 15 * 60_000;
+const attemptLog = new Map<string, number[]>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const timestamps = (attemptLog.get(ip) ?? []).filter(
+    (t) => now - t < RATE_WINDOW_MS
+  );
+  timestamps.push(now);
+  attemptLog.set(ip, timestamps);
+  return timestamps.length > RATE_LIMIT;
+}
+
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
+  const ip =
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
+    request.headers.get("x-real-ip") ??
+    "unknown";
+
+  if (isRateLimited(ip)) {
+    return NextResponse.json(
+      { error: "Per daug bandymų. Palauk 15 minučių." },
+      { status: 429 }
+    );
+  }
+
   const authHeader = request.headers.get("authorization");
   const providedSecret = authHeader?.startsWith("Bearer ")
     ? authHeader.slice(7)
