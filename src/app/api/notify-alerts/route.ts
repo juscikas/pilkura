@@ -127,6 +127,23 @@ function formatMessage(winner: Candidate) {
   );
 }
 
+// Įrašo/atnaujina "heartbeat" — watchdog scriptas Hetzner serveryje
+// šitą lentelę tikrina, kad žinotų, ar šis cron darbas realiai veikia.
+async function recordHeartbeat(
+  client: Client,
+  jobName: string,
+  status: "ok" | "error",
+  errorMsg?: string
+) {
+  await client.query(
+    `insert into cron_heartbeats (job_name, last_run_at, last_status, last_error)
+     values ($1, now(), $2, $3)
+     on conflict (job_name)
+     do update set last_run_at = now(), last_status = $2, last_error = $3`,
+    [jobName, status, errorMsg ?? null]
+  );
+}
+
 export async function GET(request: Request) {
   const authHeader = request.headers.get("authorization");
   if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
@@ -188,7 +205,26 @@ export async function GET(request: Request) {
       sent++;
     }
 
+    await recordHeartbeat(client, "notify-alerts", "ok");
+
     return NextResponse.json({ sent, skippedUnchanged, skippedNoTelegram });
+  } catch (err) {
+    // Užsirašom klaidą heartbeat lentelėje PRIEŠ metant toliau — kad
+    // watchdog scriptas iškart pamatytų 'error' statusą, ne tik senstantį
+    // last_run_at.
+    try {
+      await recordHeartbeat(
+        client,
+        "notify-alerts",
+        "error",
+        err instanceof Error ? err.message : String(err)
+      );
+    } catch {
+      // Jei net heartbeat įrašymas nepavyksta (pvz. DB visai nepasiekiama),
+      // nieko daugiau padaryti negalime čia — watchdog tai pamatys kaip
+      // "seną" last_run_at.
+    }
+    throw err;
   } finally {
     await client.end();
   }
