@@ -1,3 +1,4 @@
+import { isCronAuthorized } from "@/lib/security/cron-auth";
 import { NextResponse } from "next/server";
 import { Client } from "pg";
 /**
@@ -50,8 +51,7 @@ async function recordHeartbeat(
 }
 
 export async function GET(request: Request) {
-  const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isCronAuthorized(request)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
