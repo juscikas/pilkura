@@ -435,3 +435,49 @@ veikimą.
 - [Sistemos architektūra](docs/ARCHITECTURE.md)
 - [Rekomendacijų algoritmas](docs/RECOMMENDATION.md)
 - [Sistemos testavimas](docs/TESTING.md)
+## II etapo demonstracijos scenarijus
+
+Paleidus sistemą komanda `npm run dev`, naršyklėje atidaromas
+`http://localhost:3000/alerts` puslapis ir prisijungiama prie sistemos.
+
+### Pagrindinės funkcijos demonstravimas
+
+1. Pasirenkamas kuro tipas.
+2. Nurodoma maksimali priimtina kuro kaina.
+3. Pasirenkamas rekomendavimo režimas.
+4. Nustatomas maksimalus atstumas ir naudotojo vieta.
+5. Sukuriamas alertas.
+6. Sistema atrenka tinkamas degalines, apskaičiuoja rekomendaciją
+   ir pateikia rezultatą naudotojo sąsajoje.
+
+Rekomendacijos kortelėje pateikiamas degalinės pavadinimas,
+adresas, kuro kaina, atstumas, kainos atnaujinimo laikas
+ir nuoroda į Google Maps.
+
+Best match režime papildomai pateikiami kriterijų svoriai,
+normalizuoti kriterijų įverčiai ir bendras rekomendacijos balas.
+
+Jeigu tinkamų degalinių nėra, sistema pateikia informacinį
+pranešimą ir negeneruoja kriterijų neatitinkančios rekomendacijos.
+
+### Demonstraciniai scenarijai
+
+| Kuro tipas | Kaina iki | Režimas | Atstumas |
+|---|---:|---|---:|
+| Benzinas 95 | 1.800 EUR/l | Best match | 30 km |
+| Benzinas 95 | 1.800 EUR/l | Arčiausiai | 30 km |
+| Benzinas 95 | 0.500 EUR/l | Best match | 30 km |
+| Dyzelinas | 2.500 EUR/l | Pigiausiai | 20 km |
+
+Rezultatai priklauso nuo naudotojo vietos ir aktualių
+degalų kainų duomenų bazėje.
+
+### Multi-Tenancy demonstravimas
+
+Naudojamos dvi atskiros naudotojų paskyros. Pirmoji paskyra
+atidaroma įprastame naršyklės lange, antroji – privačiame lange.
+
+Abiejose paskyrose sukuriami skirtingi alertai. Patikrinama,
+kad kiekvienas naudotojas mato tik savo alertus ir rekomendacijas.
+
+Telegram susiejimas nėra būtinas rekomendacijoms svetainėje gauti.

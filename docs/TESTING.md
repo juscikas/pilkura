@@ -934,3 +934,107 @@ funkcinius ir prieigos kontrolės reikalavimus.
 - [Projekto aprašymas](../README.md)
 - [Sistemos architektūra](ARCHITECTURE.md)
 - [Rekomendacijų algoritmas](RECOMMENDATION.md)
+## 24. Rankinis funkcinis sistemos testavimas
+
+### 24.1. Testavimo aplinka
+
+Testavimo data: 2026-11-28.
+
+| Parametras | Reikšmė |
+|---|---|
+| Aplikacijos aplinka | Lokali |
+| Operacinė sistema | Windows |
+| Naršyklė | Google Chrome |
+| Next.js | 16.4.6 |
+| Duomenų bazė | Supabase PostgreSQL |
+| Testavimo paskyros | Dvi atskiros paskyros |
+| Duomenys | Realūs degalinių ir kuro kainų duomenys |
+
+### 24.2. Funkciniai testavimo scenarijai
+
+| ID | Testavimo scenarijus | Rezultatas |
+|---|---|---|
+| F01 | Prisijungimas prie sistemos | PASS |
+| F02 | Esamų alertų atvaizdavimas | PASS |
+| F03 | Naujo alerto sukūrimas | PASS |
+| F04 | Pigiausios degalinės rekomendacijos atvaizdavimas | PASS |
+| F05 | Artimiausios degalinės rekomendacijos atvaizdavimas | PASS |
+| F06 | Best match rekomendacijos atvaizdavimas | PASS |
+| F07 | Kriterijų svorių ir įverčių atvaizdavimas | PASS |
+| F08 | Bendro rekomendacijos įverčio matematinė patikra | PASS |
+| F09 | Tinkamų degalinių nebuvimo apdorojimas | PASS |
+| F10 | Alerto pristabdymas | PASS |
+| F11 | Pakartotinis alerto įjungimas | PASS |
+| F12 | Realus Telegram pranešimo gavimas | PASS |
+| F13 | Antros paskyros prisijungimas | PASS |
+| F14 | Antroje paskyroje nematomi pirmos paskyros alertai | PASS |
+| F15 | Naujo alerto sukūrimas antroje paskyroje | PASS |
+| F16 | Pirmoje paskyroje nematomi antros paskyros alertai | PASS |
+| F17 | Rekomendacijos atvaizdavimas be Telegram susiejimo | Atskirai nepatvirtinta |
+
+### 24.3. Multi-Tenancy funkcinis testavimas
+
+Testavimo metu naudotos dvi atskiros autentifikuotos
+naudotojų paskyros skirtingose naršyklės sesijose.
+
+Pirmoji paskyra atidaryta įprastame naršyklės lange,
+antroji – privačiame naršyklės lange.
+
+Abiejose paskyrose sukurti individualūs alertai.
+Patikrinta, kad naudotojai nemato vienas kito alertų.
+
+Šis testavimas papildo anksčiau atliktus duomenų bazės
+skaitymo ir modifikavimo izoliacijos testus.
+
+### 24.4. Galutinė techninė patikra
+
+Po rekomendacijų atvaizdavimo funkcionalumo realizacijos
+pakartotinai atliktos techninės patikros.
+
+| Patikra | Rezultatas |
+|---|---|
+| npm test | 45/45 PASS |
+| npx tsc --noEmit | 0 klaidų |
+| npm run build | PASS |
+| Statinių puslapių generavimas | 15/15 |
+| npm audit | 0 aptiktų pažeidžiamumų |
+| git diff --check | Klaidų nenustatyta |
+
+### 24.5. Atnaujinta testavimo suvestinė
+
+| Testavimo kategorija | Scenarijų skaičius |
+|---|---:|
+| Rekomendacijų algoritmo vienetiniai testai | 35 |
+| CRON autentifikacijos vienetiniai testai | 10 |
+| Multi-Tenancy skaitymo izoliacija | 9 |
+| Multi-Tenancy modifikavimo izoliacija | 8 |
+| Anoniminės prieigos testai | 7 |
+| Rekomendacijų RPC testai | 5 |
+| Telegram tokenų testai | 5 |
+| HTTP prieigos kontrolės testai | 6 |
+| Rankiniai funkciniai testai | 17 |
+| Iš viso | 102 |
+
+Iš 102 dokumentuotų scenarijų 101 patvirtintas,
+o vieno scenarijaus rezultatas atskirai neužfiksuotas.
+
+Pakartotiniai tų pačių testų paleidimai nėra skaičiuojami
+kaip nauji testavimo scenarijai.
+
+### 24.6. Likę apribojimai
+
+Rankinis funkcinis testavimas atliktas lokalioje aplinkoje,
+naudojant veikiančią Supabase duomenų bazę.
+
+Patvirtintas realus Telegram pranešimo pristatymas sukūrus
+alertą, tačiau periodinių CRON užduočių veikimas produkcinėje
+aplinkoje šio testavimo metu nebuvo patikrintas.
+
+npm audit rezultatas neįrodo absoliutaus sistemos saugumo.
+
+Anksčiau atskleistas Telegram boto tokenas pašalintas iš
+publikuojamos Git istorijos, tačiau jo nepakeitus išlieka
+neteisėto panaudojimo rizika.
+
+Automatinis degalų kainų atnaujinimas neatkurtas.
+Demonstracijos rezultatai priklauso nuo duomenų aktualumo.

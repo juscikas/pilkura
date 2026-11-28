@@ -1046,3 +1046,76 @@ personalizuotų degalinių rekomendacijų sistemos vystymui.
 - [Projekto aprašymas](../README.md)
 - [Sistemos architektūra](ARCHITECTURE.md)
 - [Sistemos testavimas](TESTING.md)
+## 22. Praktinis testavimas su realiais degalinių duomenimis
+
+2026-11-28 rekomendacijų algoritmas išbandytas lokalioje
+aplikacijoje naudojant Supabase duomenų bazėje esančius
+2026-11-27 degalų kainų duomenis.
+
+### 22.1. Best match režimo rezultatas
+
+Naudotojo pasirinkti kriterijai:
+
+- Kuro tipas: Benzinas 95.
+- Maksimali kaina: 1.800 EUR/l.
+- Maksimalus atstumas: 30 km.
+- Degalinių tinklas: visi tinklai.
+- Režimas: Best match.
+
+Sistema pateikė šią rekomendaciją:
+
+| Parametras | Reikšmė |
+|---|---|
+| Degalinė | Jozita |
+| Adresas | Ukmergės g. 130, Vilnius |
+| Kaina | 1.570 EUR/l |
+| Atstumas | 3.1 km |
+| Kainos kriterijaus įvertis | 0.0000 |
+| Atstumo kriterijaus įvertis | 0.0879 |
+| Aktualumo kriterijaus įvertis | 0.2257 |
+| Bendras įvertis | 0.0489 |
+
+Bendro įverčio patikrinimas naudojant sąsajoje
+atvaizduotus suapvalintus kriterijų įverčius:
+
+S = 0.60 * 0.0000 + 0.30 * 0.0879 + 0.10 * 0.2257
+
+S = 0.04894
+
+Suapvalintas rezultatas: 0.0489.
+
+Rankiniu būdu apskaičiuotas rezultatas sutampa su
+naudotojo sąsajoje pateiktu bendru rekomendacijos įverčiu.
+
+### 22.2. Rekomendavimo režimų palyginimas
+
+Naudojant tą pačią vietą, kuro tipą, maksimalią kainą
+ir paieškos atstumą, išbandyti du rekomendavimo režimai.
+
+| Kriterijus | Best match | Closest |
+|---|---|---|
+| Degalinė | Jozita | Neste Lietuva |
+| Kaina | 1.570 EUR/l | 1.649 EUR/l |
+| Atstumas | 3.1 km | 0.7 km |
+
+Best match režimas pateikė pigesnę degalinę,
+o Closest režimas – arčiau naudotojo esančią degalinę.
+
+Kainos skirtumas sudarė 0.079 EUR/l.
+Perkant 50 litrų kuro, kainos skirtumas būtų 3.95 EUR,
+neįskaičiuojant papildomų kelionės sąnaudų.
+
+### 22.3. Tuščio rezultato scenarijus
+
+Nustačius maksimalią benzino kainą 0.500 EUR/l,
+sistema nepateikė degalinės rekomendacijos.
+
+Naudotojo sąsajoje parodytas pranešimas
+"Tinkamų degalinių nerasta".
+
+Taip praktiškai patikrintas scenarijus, kai nė vienas
+kandidatas neatitinka naudotojo nustatytų kriterijų.
+
+Pateikti rezultatai yra konkretaus testavimo momento
+duomenys. Pasikeitus kainoms, vietai arba duomenų aktualumui,
+rekomendacijos gali pasikeisti.

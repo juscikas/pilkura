@@ -835,3 +835,54 @@ siekiant dokumentuoti duomenų bazės struktūros pakeitimus.
 - [Projekto aprašymas](../README.md)
 - [Rekomendacijų algoritmas](RECOMMENDATION.md)
 - [Sistemos testavimas](TESTING.md)
+## 16. Personalizuotų rekomendacijų atvaizdavimo architektūra
+
+II etapo metu rekomendacijų generavimo funkcionalumas papildytas
+tiesioginiu rezultatų atvaizdavimu naudotojo sąsajoje.
+
+Anksčiau personalizuotos rekomendacijos daugiausia buvo
+perduodamos naudotojui Telegram pranešimais. Patobulintoje
+realizacijoje rekomendacijos taip pat pateikiamos alertų puslapyje.
+
+### 16.1. Realizacijos komponentai
+
+| Failas | Atsakomybė |
+|---|---|
+| src/app/alerts/page.tsx | Serverinis alertų ir rekomendacijų duomenų paruošimas |
+| src/app/alerts/AlertsList.tsx | Alertų ir rekomendacijų kortelių atvaizdavimas |
+| src/app/alerts/AlertForm.tsx | Naudotojo kriterijų įvedimas |
+| src/lib/recommendation/recommend.ts | Centralizuotas rekomendacijų algoritmas |
+| db/migrations/alert-candidates-v2.sql | Kandidatų atranka ir nuosavybės kontrolė |
+
+### 16.2. Rekomendacijos pateikimo procesas
+
+1. Naudotojas prisijungia prie sistemos.
+2. Serverinis komponentas nuskaito naudotojo alertus.
+3. Patikrinama kiekvieno alerto aktyvumo būsena.
+4. Aktyviems alertams iškviečiama get_alert_candidates_v2 funkcija.
+5. Duomenų bazėje atrenkami tinkami kandidatai.
+6. Rekomendacijų algoritmas apskaičiuoja geriausią kandidatą.
+7. Apskaičiuotas rezultatas perduodamas naudotojo sąsajai.
+8. Naudotojui atvaizduojama rekomendacijos kortelė.
+
+Rekomendacijų skaičiavimas atliekamas serverio pusėje.
+Naudotojo sąsajai perduodamas apskaičiuotas rezultatas.
+
+Kandidatų atranka atliekama naudojant autentifikuoto
+naudotojo kontekstą ir duomenų bazės nuosavybės kontrolę.
+
+Rekomendacijų algoritmas nėra dubliuojamas naudotojo sąsajoje.
+Naudojamas bendras rekomendacijų modulis.
+
+### 16.3. Rekomendacijos būsenos
+
+Sistema palaiko keturias pagrindines atvaizdavimo būsenas:
+
+- Rekomendacija rasta.
+- Tinkamų degalinių nerasta.
+- Alertas pristabdytas.
+- Rekomendacijos apskaičiavimo klaida.
+
+Best match režime papildomai pateikiamas algoritmo
+sprendimo paaiškinimas, leidžiantis naudotojui suprasti
+kriterijų įtaką galutiniam rezultatui.
