@@ -1,4 +1,3 @@
-
 export type MatchMode =
   | "cheapest"
   | "closest"
@@ -16,7 +15,7 @@ export type RecommendationCandidate = {
   municipality?: string;
   price: number | string;
   distance_km: number;
-  reported_at?: string | Date;
+  reported_at: string | Date;
 };
 
 export type RecommendationWeights = {

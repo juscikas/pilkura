@@ -1,4 +1,3 @@
-
 import type {
   MatchMode,
   RecommendationCandidate,
@@ -56,12 +55,17 @@ function resolveWeights(
 function getAgeDays(
   candidate: RecommendationCandidate,
   now: Date
-): number | null {
-  if (candidate.reported_at === undefined) {
-    return null;
+): number {
+  const reportedAt = candidate.reported_at;
+
+  if (
+    typeof reportedAt !== "string" &&
+    !(reportedAt instanceof Date)
+  ) {
+    return NaN;
   }
 
-  const timestamp = new Date(candidate.reported_at).getTime();
+  const timestamp = new Date(reportedAt).getTime();
 
   return (now.getTime() - timestamp) / DAY_MS;
 }
@@ -83,10 +87,6 @@ function isValidCandidate(
   }
 
   const age = getAgeDays(candidate, now);
-
-  if (age === null) {
-    return true;
-  }
 
   return (
     Number.isFinite(age) &&
@@ -151,9 +151,7 @@ export function rankCandidates<
       );
 
       const age = getAgeDays(candidate, now);
-
-      const freshnessScore =
-        age === null ? 1 : age / maxAgeDays;
+      const freshnessScore = age / maxAgeDays;
 
       let total: number;
 

@@ -1,12 +1,17 @@
-
 import { test } from "node:test";
 import assert from "node:assert/strict";
+
 import {
-  pickWinner,
-  recommend,
-  rankCandidates,
+  pickWinner as enginePickWinner,
+  recommend as engineRecommend,
+  rankCandidates as engineRankCandidates,
 } from "./recommend.ts";
-import type { RecommendationCandidate } from "./types.ts";
+
+import type {
+  MatchMode,
+  RecommendationCandidate,
+  RecommendationOptions,
+} from "./types.ts";
 
 const NOW = new Date("2026-11-28T12:00:00Z");
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -15,7 +20,7 @@ function candidate(
   id: string,
   price: number | string,
   distance: number,
-  ageDays?: number
+  ageDays = 1
 ): RecommendationCandidate {
   return {
     alert_id: "alert-1",
@@ -29,13 +34,43 @@ function candidate(
     municipality: "Vilnius",
     price,
     distance_km: distance,
-    reported_at:
-      ageDays === undefined
-        ? undefined
-        : new Date(
-            NOW.getTime() - ageDays * DAY_MS
-          ).toISOString(),
+    reported_at: new Date(
+      NOW.getTime() - ageDays * DAY_MS
+    ).toISOString(),
   };
+}
+
+function pickWinner(
+  candidates: readonly RecommendationCandidate[],
+  mode?: MatchMode,
+  options: RecommendationOptions = {}
+) {
+  return enginePickWinner(candidates, mode, {
+    now: NOW,
+    ...options,
+  });
+}
+
+function recommend(
+  candidates: readonly RecommendationCandidate[],
+  mode?: MatchMode,
+  options: RecommendationOptions = {}
+) {
+  return engineRecommend(candidates, mode, {
+    now: NOW,
+    ...options,
+  });
+}
+
+function rankCandidates(
+  candidates: readonly RecommendationCandidate[],
+  mode?: MatchMode,
+  options: RecommendationOptions = {}
+) {
+  return engineRankCandidates(candidates, mode, {
+    now: NOW,
+    ...options,
+  });
 }
 
 // ============================================
@@ -157,7 +192,9 @@ test("does not mutate the original candidate array", () => {
     candidate("B", 1.5, 4),
   ];
 
-  const original = [...stations];
+  const original = stations.map((station) => ({
+    ...station,
+  }));
 
   pickWinner(stations, "cheapest");
 
@@ -175,9 +212,7 @@ test("rejects outdated fuel prices", () => {
   ];
 
   assert.equal(
-    pickWinner(stations, "cheapest", {
-      now: NOW,
-    })?.station_id,
+    pickWinner(stations, "cheapest")?.station_id,
     "B"
   );
 });
@@ -186,9 +221,7 @@ test("rejects future timestamps", () => {
   const station = candidate("A", 1.5, 2, -1);
 
   assert.equal(
-    pickWinner([station], "best_match", {
-      now: NOW,
-    }),
+    pickWinner([station], "best_match"),
     null
   );
 });
@@ -200,9 +233,7 @@ test("rejects invalid timestamps", () => {
   };
 
   assert.equal(
-    pickWinner([station], "best_match", {
-      now: NOW,
-    }),
+    pickWinner([station], "best_match"),
     null
   );
 });
@@ -211,9 +242,7 @@ test("accepts prices exactly seven days old", () => {
   const station = candidate("A", 1.5, 2, 7);
 
   assert.equal(
-    pickWinner([station], "best_match", {
-      now: NOW,
-    }),
+    pickWinner([station], "best_match"),
     station
   );
 });
@@ -225,9 +254,7 @@ test("prefers fresher data when other criteria match", () => {
   ];
 
   assert.equal(
-    pickWinner(stations, "best_match", {
-      now: NOW,
-    })?.station_id,
+    pickWinner(stations, "best_match")?.station_id,
     "B"
   );
 });
@@ -237,11 +264,80 @@ test("supports custom maximum price age", () => {
 
   assert.equal(
     pickWinner([station], "best_match", {
-      now: NOW,
       maxAgeDays: 2,
     }),
     null
   );
+});
+
+test("rejects missing timestamps", () => {
+  const station = {
+    ...candidate("A", 1.5, 2),
+    reported_at: undefined,
+  } as unknown as RecommendationCandidate;
+
+  assert.equal(pickWinner([station]), null);
+});
+
+test("rejects null timestamps", () => {
+  const station = {
+    ...candidate("A", 1.5, 2),
+    reported_at: null,
+  } as unknown as RecommendationCandidate;
+
+  assert.equal(pickWinner([station]), null);
+});
+
+test("rejects empty timestamps", () => {
+  const station = {
+    ...candidate("A", 1.5, 2),
+    reported_at: "",
+  };
+
+  assert.equal(pickWinner([station]), null);
+});
+
+test("accepts Date objects returned by PostgreSQL", () => {
+  const station = {
+    ...candidate("A", 1.5, 2),
+    reported_at: new Date(NOW.getTime() - DAY_MS),
+  };
+
+  assert.equal(pickWinner([station]), station);
+});
+
+test("accepts a timestamp equal to the reference time", () => {
+  const station = candidate("A", 1.5, 2, 0);
+
+  assert.equal(pickWinner([station]), station);
+});
+
+test("rejects prices older than seven days by one millisecond", () => {
+  const station = {
+    ...candidate("A", 1.5, 2),
+    reported_at: new Date(
+      NOW.getTime() - 7 * DAY_MS - 1
+    ).toISOString(),
+  };
+
+  assert.equal(pickWinner([station]), null);
+});
+
+test("rejects missing timestamps in every recommendation mode", () => {
+  const station = {
+    ...candidate("A", 1.5, 2),
+    reported_at: undefined,
+  } as unknown as RecommendationCandidate;
+
+  const modes: MatchMode[] = [
+    "cheapest",
+    "closest",
+    "best_match",
+  ];
+
+  for (const mode of modes) {
+    assert.equal(pickWinner([station], mode), null);
+  }
 });
 
 // ============================================
@@ -277,6 +373,24 @@ test("rejects invalid distances", () => {
   assert.equal(pickWinner(stations), null);
 });
 
+test("rejects invalid reference dates", () => {
+  assert.throws(() =>
+    pickWinner([candidate("A", 1.5, 2)], "best_match", {
+      now: new Date("invalid-date"),
+    })
+  );
+});
+
+test("rejects invalid maximum price age", () => {
+  for (const maxAgeDays of [0, -1, NaN, Infinity]) {
+    assert.throws(() =>
+      pickWinner([candidate("A", 1.5, 2)], "best_match", {
+        maxAgeDays,
+      })
+    );
+  }
+});
+
 // ============================================
 // WEIGHTED RECOMMENDATION
 // ============================================
@@ -289,7 +403,6 @@ test("custom weights can prioritize distance", () => {
 
   assert.equal(
     pickWinner(stations, "best_match", {
-      now: NOW,
       weights: {
         price: 0.1,
         distance: 0.9,
@@ -308,7 +421,6 @@ test("custom weights can prioritize price", () => {
 
   assert.equal(
     pickWinner(stations, "best_match", {
-      now: NOW,
       weights: {
         price: 0.9,
         distance: 0.1,
@@ -352,8 +464,7 @@ test("returns candidates ordered by recommendation score", () => {
 
   const ranked = rankCandidates(
     stations,
-    "best_match",
-    { now: NOW }
+    "best_match"
   );
 
   assert.deepEqual(
@@ -367,8 +478,7 @@ test("returns explainable recommendation scores", () => {
 
   const result = recommend(
     [station],
-    "best_match",
-    { now: NOW }
+    "best_match"
   );
 
   assert.ok(result);
@@ -385,15 +495,13 @@ test("produces deterministic results when scores match", () => {
   const a = candidate("A", 1.5, 2, 1);
   const b = candidate("B", 1.5, 2, 1);
 
-  const options = { now: NOW };
-
   assert.equal(
-    pickWinner([a, b], "best_match", options)?.station_id,
+    pickWinner([a, b], "best_match")?.station_id,
     "A"
   );
 
   assert.equal(
-    pickWinner([b, a], "best_match", options)?.station_id,
+    pickWinner([b, a], "best_match")?.station_id,
     "A"
   );
 });
