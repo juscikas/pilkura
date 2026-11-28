@@ -1,140 +1,186 @@
+
 import { NextResponse } from "next/server";
 import { Client } from "pg";
+import { timingSafeEqual } from "node:crypto";
 
-/**
- * Telegram webhook — pakeičia atskirą telegram-bot.js long-polling
- * scriptą. Telegram PATS iškviečia šitą adresą kiekvieną kartą, kai
- * vartotojas parašo botui — nereikia jokio nuolat veikiančio proceso,
- * Vercel serverless funkcija "pabunda" tik kai reikia.
- *
- * Nustatymas (VIENĄ kartą, po deploy'aus) — SVARBU: dabar su secret_token,
- * kad niekas kitas negalėtų siųsti "netikrų" atnaujinimų į šitą endpoint'ą:
- *   https://api.telegram.org/bot<TOKEN>/setWebhook?url=https://pilkura.lt/api/telegram-webhook&secret_token=<TELEGRAM_WEBHOOK_SECRET>
- *
- * Reikalingi env kintamieji (Vercel projekto nustatymuose):
- *   DATABASE_URL             - Supabase Session/Transaction Pooler connection string
- *   TELEGRAM_BOT_TOKEN        - BotFather duotas tokenas
- *   TELEGRAM_WEBHOOK_SECRET   - atsitiktinė eilutė, kurią PATS sugalvoji
- *                               (pvz. `openssl rand -hex 32`), naudojama
- *                               patikrinti, kad užklausa tikrai iš Telegram.
- *
- * SVARBU: šitas handler'is VISADA turi grąžinti 200 Telegram'ui, net jei
- * vidinė logika (DB ryšys ir pan.) nepavyksta — kitaip Telegram laiko
- * webhook'ą "sugedusiu" ir atideda pakartotinius bandymus su vis
- * didėjančiu delsimu, todėl viskas atrodo "užstrigę".
- */
+const UUID_PATTERN =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-const FUEL_LABELS: Record<string, string> = {
-  diesel: "Dyzelinas",
-  petrol95: "Benzinas 95",
-  lpg: "Dujos (LPG)",
-};
+function isAuthorized(request: Request): boolean {
+  const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
+  const received = request.headers.get(
+    "x-telegram-bot-api-secret-token"
+  );
 
-async function sendMessage(chatId: number, text: string) {
-  try {
-    const token = process.env.TELEGRAM_BOT_TOKEN;
-    await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+  if (!secret || !received) {
+    return false;
+  }
+
+  const expectedBuffer = Buffer.from(secret);
+  const receivedBuffer = Buffer.from(received);
+
+  if (expectedBuffer.length !== receivedBuffer.length) {
+    return false;
+  }
+
+  return timingSafeEqual(
+    expectedBuffer,
+    receivedBuffer
+  );
+}
+
+async function sendMessage(
+  chatId: number,
+  text: string
+): Promise<void> {
+  const token = process.env.TELEGRAM_BOT_TOKEN;
+
+  if (!token) {
+    throw new Error("TELEGRAM_BOT_TOKEN is not configured");
+  }
+
+  const response = await fetch(
+    `https://api.telegram.org/bot${token}/sendMessage`,
+    {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: chatId, text, parse_mode: "HTML" }),
-    });
-  } catch (err) {
-    console.error("[telegram-webhook] sendMessage klaida:", err);
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        chat_id: chatId,
+        text,
+      }),
+    }
+  );
+
+  const data = await response.json();
+
+  if (!response.ok || !data.ok) {
+    throw new Error(
+      `Telegram API error: ${response.status}`
+    );
   }
 }
 
-async function handleStart(chatId: number, text: string) {
-  const token = text.split(" ")[1];
+async function handleStart(
+  chatId: number,
+  text: string
+): Promise<void> {
+  const token = text.trim().split(/\s+/)[1];
 
   if (!token) {
     await sendMessage(
       chatId,
-      "Sveiki! Norėdami gauti pranešimus, pirma sukurkite alertą " +
-        "pilkura.lt svetainėje ir paspauskite ten \"Prijungti Telegram\"."
+      "Sveiki! Norėdami gauti pranešimus, " +
+        "apsilankykite pilkura.lt ir paspauskite " +
+        "\"Prijungti Telegram\"."
     );
+
     return;
   }
 
-  const client = new Client({ connectionString: process.env.DATABASE_URL });
+  if (!UUID_PATTERN.test(token)) {
+    await sendMessage(
+      chatId,
+      "Neteisinga Telegram susiejimo nuoroda."
+    );
+
+    return;
+  }
+
+  const connectionString = process.env.DATABASE_URL;
+
+  if (!connectionString) {
+    throw new Error("DATABASE_URL is not configured");
+  }
+
+  const client = new Client({ connectionString });
+
+  let linked = false;
+
   try {
     await client.connect();
 
-    const { rows } = await client.query(
-      `select user_id from telegram_links where link_token = $1`,
-      [token]
+    const result = await client.query(
+      `
+      UPDATE public.telegram_links
+      SET
+        chat_id = $1,
+        linked_at = now(),
+        link_token = gen_random_uuid()
+      WHERE link_token = $2::uuid
+        AND chat_id IS NULL
+      RETURNING user_id
+      `,
+      [chatId, token]
     );
 
-    if (rows.length === 0) {
-      await sendMessage(
-        chatId,
-        "Nuoroda neteisinga arba pasibaigusi. Grįžkite į pilkura.lt ir " +
-          "paspauskite \"Prijungti Telegram\" dar kartą."
-      );
-    } else {
-      await client.query(
-        `update telegram_links set chat_id = $1, linked_at = now() where link_token = $2`,
-        [chatId, token]
-      );
-      await sendMessage(
-        chatId,
-        "✅ Sėkmingai prijungta! Nuo šiol pranešimai apie kainų pokyčius ateis čia."
-      );
-    }
-  } catch (err) {
-    // Užsirašom TIKRĄ klaidą Vercel loguose, kad kitą kartą matytume,
-    // kas konkrečiai nepavyko (DB ryšys, užklausa, ir t.t.), bet
-    // vartotojui bent parašom, kad kažkas nepavyko, o ne tylime.
-    console.error("[telegram-webhook] DB klaida /start apdorojime:", err);
+    linked = result.rowCount === 1;
+  } finally {
+    await client.end();
+  }
+
+  if (!linked) {
     await sendMessage(
       chatId,
-      "Įvyko laikina klaida jungiant. Pabandykite dar kartą po kelių minučių."
+      "Susiejimo nuoroda neteisinga " +
+        "arba jau panaudota."
     );
-  } finally {
-    try {
-      await client.end();
-    } catch {
-      // Ryšio uždarymo klaidą ignoruojam — nesvarbu, jei jis jau ir
-      // taip nutrūkęs dėl ankstesnės klaidos.
-    }
+
+    return;
   }
+
+  await sendMessage(
+    chatId,
+    "✅ Sėkmingai prijungta! " +
+      "Nuo šiol čia gausite pranešimus " +
+      "apie kuro kainų pokyčius."
+  );
 }
 
 export async function POST(request: Request) {
-  // Telegram siunčia šitą header'į kiekvienam webhook iškvietimui, jei
-  // secret_token buvo nurodytas registruojant webhook'ą (žr. komentarą
-  // viršuje). Jei header'io nėra arba jis neteisingas — užklausa NĖRA iš
-  // Telegram, ir mes ją iš karto atmetame, negaišdami laiko DB ryšiui.
-  const secretHeader = request.headers.get("x-telegram-bot-api-secret-token");
-  if (secretHeader !== process.env.TELEGRAM_WEBHOOK_SECRET) {
-    return NextResponse.json({ ok: false }, { status: 401 });
+  if (!isAuthorized(request)) {
+    return NextResponse.json(
+      { ok: false },
+      { status: 401 }
+    );
   }
 
   try {
     const update = await request.json();
-    const msg = update?.message;
+    const message = update?.message;
 
-    if (!msg?.text) {
+    if (
+      typeof message?.text !== "string" ||
+      message?.chat?.type !== "private" ||
+      !Number.isSafeInteger(message?.chat?.id) ||
+      message.chat.id <= 0
+    ) {
       return NextResponse.json({ ok: true });
     }
 
-    const chatId: number = msg.chat.id;
+    const command = message.text
+      .trim()
+      .split(/\s+/)[0];
 
-    if (msg.text.startsWith("/start")) {
-      await handleStart(chatId, msg.text);
+    if (command === "/start") {
+      await handleStart(
+        message.chat.id,
+        message.text
+      );
     }
-  } catch (err) {
-    // Bet kokia netikėta klaida (pvz. blogas JSON) — užsirašom, bet
-    // VIS TIEK grąžinam 200, kad Telegram nebandytų kartoti be galo.
-    console.error("[telegram-webhook] Netikėta klaida:", err);
+  } catch (error) {
+    console.error(
+      "[telegram-webhook] Processing failed:",
+      error
+    );
   }
 
   return NextResponse.json({ ok: true });
 }
 
-// Naudinga rankiniu būdu patikrinti, ar webhook adresas apskritai
-// pasiekiamas (atidarius jį naršyklėje turėtų grąžinti šitą tekstą).
 export async function GET() {
   return NextResponse.json({
-    status: "PILK Telegram webhook veikia. Šis endpoint'as priima tik POST užklausas iš Telegram.",
+    status: "PILK Telegram webhook veikia.",
   });
 }
