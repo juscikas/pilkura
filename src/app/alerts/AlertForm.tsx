@@ -148,7 +148,7 @@ export default function AlertForm({ brands }: { brands: Brand[] }) {
           onChange={(e) => setMatchMode(e.target.value as typeof matchMode)}
           className="rounded-xl border border-edge bg-surface px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-route"
         >
-          <option value="best_match">Best match (kaina + atstumas)</option>
+          <option value="best_match">Best match (kaina, atstumas, aktualumas)</option>
           <option value="cheapest">Pigiausiai</option>
           <option value="closest">Arčiausiai</option>
         </select>
