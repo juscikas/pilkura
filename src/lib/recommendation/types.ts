@@ -16,4 +16,32 @@ export type RecommendationCandidate = {
   municipality?: string;
   price: number | string;
   distance_km: number;
+  reported_at?: string | Date;
+};
+
+export type RecommendationWeights = {
+  price: number;
+  distance: number;
+  freshness: number;
+};
+
+export type RecommendationOptions = {
+  weights?: Partial<RecommendationWeights>;
+  maxAgeDays?: number;
+  now?: Date;
+};
+
+export type RecommendationScore = {
+  price: number;
+  distance: number;
+  freshness: number;
+  total: number;
+};
+
+export type RecommendationResult<
+  T extends RecommendationCandidate = RecommendationCandidate
+> = {
+  candidate: T;
+  mode: MatchMode;
+  score: RecommendationScore;
 };

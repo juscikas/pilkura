@@ -68,7 +68,7 @@ async function checkAndNotifyImmediately(alertId: string) {
   const supabase = await createClient();
 
   const { data: candidates, error } = await supabase.rpc(
-    "get_alert_candidates",
+    "get_alert_candidates_v2",
     { p_alert_id: alertId }
   );
   if (error || !candidates || candidates.length === 0) return;

@@ -57,6 +57,7 @@ const CANDIDATES_QUERY = `
     s.address,
     s.municipality,
     cp.price,
+    cp.reported_at,
     st_distance(a.location, s.location) / 1000.0 as distance_km
   from alerts a
   join stations s
@@ -66,6 +67,9 @@ const CANDIDATES_QUERY = `
    and cp.fuel_type = a.fuel_type
   where a.active = true
     and cp.price <= a.target_price
+    and cp.price > 0
+    and cp.reported_at >= now() - interval '7 days'
+    and cp.reported_at <= now()
     and (a.brand is null or s.company = a.brand)
 `;
 
