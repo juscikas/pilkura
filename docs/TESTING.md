@@ -50,7 +50,7 @@ technologijomis.
 | Operacinė sistema | Windows |
 | Komandinė aplinka | PowerShell |
 | Node.js | 24.18.0 |
-| Next.js | 16.2.10 |
+| Next.js | 16.4.6 |
 | React | 19.2.4 |
 | Programavimo kalba | TypeScript |
 | Vienetinių testų įrankis | node:test |
@@ -714,7 +714,7 @@ Paskutinio užfiksuoto kompiliavimo metu:
 
 | Rodiklis | Rezultatas |
 | --- | --- |
-| Next.js versija | 16.2.10 |
+| Next.js versija | 16.4.6 |
 | Kompiliavimo mechanizmas | Turbopack |
 | Programinio kodo kompiliavimas | Sėkmingas |
 | TypeScript tikrinimas | Sėkmingas |

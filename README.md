@@ -40,7 +40,7 @@ darbo metu atlikti pakeitimai realizuojami coursework šakoje.
 
 | Technologija | Paskirtis |
 | --- | --- |
-| Next.js 16.2.10 | Internetinės sistemos karkasas |
+| Next.js 16.4.6 | Internetinės sistemos karkasas |
 | React 19.2.4 | Naudotojo sąsaja |
 | TypeScript | Tipizuota programavimo kalba |
 | Tailwind CSS | Naudotojo sąsajos stiliai |
