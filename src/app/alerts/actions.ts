@@ -1,8 +1,10 @@
-"use server";
+﻿"use server";
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { pickWinner } from "@/lib/recommendation/recommend";
+import type { RecommendationCandidate as Candidate } from "@/lib/recommendation/types";
 
 export type CreateAlertInput = {
   fuel_type: "diesel" | "petrol95" | "lpg";
@@ -15,19 +17,6 @@ export type CreateAlertInput = {
   location_label: string;
 };
 
-type Candidate = {
-  alert_id: string;
-  user_id: string;
-  match_mode: "cheapest" | "closest" | "best_match";
-  fuel_type: string;
-  target_price: number;
-  station_id: string;
-  company: string;
-  address: string;
-  municipality: string;
-  price: number;
-  distance_km: number;
-};
 
 const FUEL_LABELS: Record<string, string> = {
   diesel: "Dyzelinas",
@@ -35,49 +24,6 @@ const FUEL_LABELS: Record<string, string> = {
   lpg: "Dujos (LPG)",
 };
 
-// Lygiai ta pati logika kaip notify-alerts.js pickWinner() — laikoma
-// sinchronizuota rankiniu būdu su tuo scriptu, nes abu turi rinktis
-// laimėtoją identiškai.
-function pickWinner(candidates: Candidate[]): Candidate | null {
-  if (candidates.length === 0) return null;
-  if (candidates.length === 1) return candidates[0];
-
-  const matchMode = candidates[0].match_mode;
-
-  if (matchMode === "cheapest") {
-    return [...candidates].sort(
-      (a, b) => a.price - b.price || a.distance_km - b.distance_km
-    )[0];
-  }
-
-  if (matchMode === "closest") {
-    return [...candidates].sort(
-      (a, b) => a.distance_km - b.distance_km || a.price - b.price
-    )[0];
-  }
-
-  // best_match: normalizuotas (0..1) kainos + atstumo balas grupėje.
-  const prices = candidates.map((c) => c.price);
-  const distances = candidates.map((c) => c.distance_km);
-  const minPrice = Math.min(...prices);
-  const maxPrice = Math.max(...prices);
-  const minDist = Math.min(...distances);
-  const maxDist = Math.max(...distances);
-  const norm = (v: number, min: number, max: number) =>
-    max === min ? 0 : (v - min) / (max - min);
-
-  let best: Candidate | null = null;
-  let bestScore = Infinity;
-  for (const c of candidates) {
-    const score =
-      norm(c.price, minPrice, maxPrice) + norm(c.distance_km, minDist, maxDist);
-    if (score < bestScore) {
-      bestScore = score;
-      best = c;
-    }
-  }
-  return best;
-}
 
 function formatTelegramMessage(winner: Candidate) {
   const fuelLabel = FUEL_LABELS[winner.fuel_type] ?? winner.fuel_type;

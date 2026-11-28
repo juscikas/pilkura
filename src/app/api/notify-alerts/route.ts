@@ -1,5 +1,7 @@
-import { NextResponse } from "next/server";
+﻿import { NextResponse } from "next/server";
 import { Client } from "pg";
+import { pickWinner } from "@/lib/recommendation/recommend";
+import type { RecommendationCandidate as Candidate } from "@/lib/recommendation/types";
 
 const FUEL_LABELS: Record<string, string> = {
   diesel: "Dyzelinas",
@@ -7,18 +9,6 @@ const FUEL_LABELS: Record<string, string> = {
   lpg: "Dujos (LPG)",
 };
 
-type Candidate = {
-  alert_id: string;
-  user_id: string;
-  match_mode: "cheapest" | "closest" | "best_match";
-  fuel_type: string;
-  target_price: number;
-  station_id: string;
-  company: string;
-  address: string;
-  price: number;
-  distance_km: number;
-};
 
 const CANDIDATES_QUERY = `
   select
@@ -44,46 +34,6 @@ const CANDIDATES_QUERY = `
     and (a.brand is null or s.company = a.brand)
 `;
 
-function pickWinner(
-  candidates: Candidate[],
-  matchMode: Candidate["match_mode"]
-): Candidate | null {
-  if (candidates.length === 0) return null;
-  if (candidates.length === 1) return candidates[0];
-
-  if (matchMode === "cheapest") {
-    return [...candidates].sort(
-      (a, b) => a.price - b.price || a.distance_km - b.distance_km
-    )[0];
-  }
-
-  if (matchMode === "closest") {
-    return [...candidates].sort(
-      (a, b) => a.distance_km - b.distance_km || a.price - b.price
-    )[0];
-  }
-
-  const prices = candidates.map((c) => c.price);
-  const distances = candidates.map((c) => c.distance_km);
-  const minPrice = Math.min(...prices);
-  const maxPrice = Math.max(...prices);
-  const minDist = Math.min(...distances);
-  const maxDist = Math.max(...distances);
-  const norm = (value: number, min: number, max: number) =>
-    max === min ? 0 : (value - min) / (max - min);
-
-  let best: Candidate | null = null;
-  let bestScore = Infinity;
-  for (const c of candidates) {
-    const score =
-      norm(c.price, minPrice, maxPrice) + norm(c.distance_km, minDist, maxDist);
-    if (score < bestScore) {
-      bestScore = score;
-      best = c;
-    }
-  }
-  return best;
-}
 
 async function lastNotification(client: Client, alertId: string) {
   const { rows } = await client.query(

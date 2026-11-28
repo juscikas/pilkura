@@ -1,4 +1,4 @@
-/**
+﻿/**
  * PILK — notify-alerts.js
  * ============================================================
  * Paleidžiamas KASDIEN po daily-update.js (kai kainos jau atnaujintos).
@@ -31,6 +31,7 @@
 
 require("dotenv").config();
 const { Client } = require("pg");
+const { pickWinner } = require("../src/lib/recommendation/recommend.ts");
 
 const DRY_RUN = process.argv.includes("--dry-run");
 
@@ -71,44 +72,6 @@ const CANDIDATES_QUERY = `
 // ------------------------------------------------------------
 // 2) IŠ KANDIDATŲ SĄRAŠO PARENKAM LAIMĖTOJĄ PAGAL match_mode
 // ------------------------------------------------------------
-function pickWinner(candidates, matchMode) {
-  if (candidates.length === 0) return null;
-  if (candidates.length === 1) return candidates[0];
-
-  if (matchMode === "cheapest") {
-    return [...candidates].sort(
-      (a, b) => a.price - b.price || a.distance_km - b.distance_km
-    )[0];
-  }
-
-  if (matchMode === "closest") {
-    return [...candidates].sort(
-      (a, b) => a.distance_km - b.distance_km || a.price - b.price
-    )[0];
-  }
-
-  // best_match: normalizuotas (0..1) kainos + atstumo balas grupėje.
-  const prices = candidates.map((c) => c.price);
-  const distances = candidates.map((c) => c.distance_km);
-  const minPrice = Math.min(...prices);
-  const maxPrice = Math.max(...prices);
-  const minDist = Math.min(...distances);
-  const maxDist = Math.max(...distances);
-
-  const norm = (value, min, max) => (max === min ? 0 : (value - min) / (max - min));
-
-  let best = null;
-  let bestScore = Infinity;
-  for (const c of candidates) {
-    const score =
-      norm(c.price, minPrice, maxPrice) + norm(c.distance_km, minDist, maxDist);
-    if (score < bestScore) {
-      bestScore = score;
-      best = c;
-    }
-  }
-  return best;
-}
 
 // ------------------------------------------------------------
 // 3) AR ŠIAM ALERTUI JAU SIŲSTA ŠIANDIEN?
