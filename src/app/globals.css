@@ -1,7 +1,5 @@
 @import "tailwindcss";
 
-/* Apple-esque, beveik monochrominė sistema — vienas subtilus akcentas,
-   plonos linijos vietoj storų rėmelių, daug erdvės. */
 :root {
   --color-road: #FAFAFA;
   --color-surface: #FFFFFF;

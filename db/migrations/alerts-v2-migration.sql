@@ -38,9 +38,9 @@ comment on column alerts.max_radius_km is
 
 create table if not exists telegram_links (
   user_id     uuid primary key references auth.users(id) on delete cascade,
-  link_token  uuid not null default gen_random_uuid(),  -- naudojamas /start deep link'e prieš susiejimą
-  chat_id     bigint,                                   -- užpildomas, kai vartotojas paspaudžia /start botėje
-  linked_at   timestamptz,                               -- null, kol dar nesusietas
+  link_token  uuid not null default gen_random_uuid(),
+  chat_id     bigint,
+  linked_at   timestamptz,
   created_at  timestamptz not null default now()
 );
 

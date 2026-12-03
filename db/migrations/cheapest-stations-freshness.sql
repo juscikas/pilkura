@@ -1,7 +1,4 @@
 
--- Exclude outdated fuel prices from homepage recommendations.
--- Only prices reported within the last 7 days are eligible.
--- Historical prices remain unchanged.
 
 CREATE OR REPLACE FUNCTION public.get_cheapest_stations(
     p_limit integer DEFAULT 5

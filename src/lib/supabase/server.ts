@@ -18,8 +18,7 @@ export async function createClient() {
               cookieStore.set(name, value, options)
             );
           } catch {
-            // Server Component iškvietė setAll — tai lūkestinas dalykas,
-            // nes middleware.ts jau tvarko sesijos atnaujinimą.
+            // Server Components cannot write cookies.
           }
         },
       },

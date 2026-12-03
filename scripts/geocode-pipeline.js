@@ -43,17 +43,9 @@ function nominativeCandidates(raw) {
   return [...c];
 }
 
-const SAFE_RADIUS = 60; // km — apsauga nuo tos pačios gatvės kitame mieste
+const SAFE_RADIUS = 60; // km
 const TYPE_RANK = { city: 4, town: 3, village: 2, hamlet: 1 };
 
-/**
- * @param {string} company - degalinės tinklas/įmonė
- * @param {string} address - LEA adresas
- * @param {{lat:number,lng:number}} muniCentroid - savivaldybės atskaitos taškas (iš municipalities lentelės)
- * @param {Array} osmFuel - osm-fuel.json turinys
- * @param {Array} osmPlaces - osm-places.json turinys
- * @returns {{lat:number,lng:number,quality:'exact'|'village'|'municipality'}}
- */
 function geocodeStation(company, address, muniCentroid, osmFuel, osmPlaces) {
   const sh = leaStreetHouse(address);
   const bn = normBrand(company);
@@ -80,8 +72,6 @@ function geocodeStation(company, address, muniCentroid, osmFuel, osmPlaces) {
       const d = haversine(muniCentroid.lat, muniCentroid.lng, p.lat, p.lng);
       if (d < SAFE_RADIUS) {
         if (!villagePoint) { villagePoint = { ...p, dist: d }; continue; }
-        // Labai dažni pavadinimai (pvz. "Kairiai" kartojasi 8 kartus Lietuvoje)
-        // gali turėti kelis įrašus netoliese — pirmenybė didesniam tipui (town > village).
         const closeby = haversine(villagePoint.lat, villagePoint.lng, p.lat, p.lng) < 10;
         const better = closeby
           ? (TYPE_RANK[p.type] || 0) > (TYPE_RANK[villagePoint.type] || 0)

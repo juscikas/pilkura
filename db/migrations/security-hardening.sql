@@ -1,7 +1,6 @@
 
 BEGIN;
 
--- Remove unnecessary privileges from application tables.
 
 REVOKE TRUNCATE, TRIGGER, REFERENCES
 ON TABLE
@@ -15,14 +14,12 @@ ON TABLE
     public.lea_reminder_log
 FROM PUBLIC, anon, authenticated;
 
--- Restrict unnecessary privileges on application views.
 
 REVOKE INSERT, UPDATE, DELETE,
        TRUNCATE, TRIGGER, REFERENCES
 ON TABLE public.current_prices
 FROM PUBLIC, anon, authenticated;
 
--- Restrict Telegram link creation to the user_id column.
 
 REVOKE INSERT
 ON TABLE public.telegram_links
@@ -42,7 +39,6 @@ GRANT INSERT (user_id)
 ON TABLE public.telegram_links
 TO authenticated;
 
--- Notification history must be written by trusted server processes.
 
 REVOKE INSERT, UPDATE, DELETE
 ON TABLE public.notifications_log

@@ -3,20 +3,20 @@ create extension if not exists postgis;
 
 create table if not exists municipalities (
   id            bigint generated always as identity primary key,
-  name          text not null unique,          -- pvz. "Vilniaus m. sav."
-  location      geography(point, 4326) not null, -- centro koordinatė
-  station_count integer not null default 0      -- kiek degalinių čia (info/rikiavimui)
+  name          text not null unique,
+  location      geography(point, 4326) not null,
+  station_count integer not null default 0
 );
 
 create table if not exists stations (
   id             uuid primary key default gen_random_uuid(),
-  company        text not null,                  -- prekės ženklas, pvz. "Neste"
-  municipality   text not null,                  -- iš LEA duomenų
+  company        text not null,
+  municipality   text not null,
   address        text not null,
-  location       geography(point, 4326) not null,-- lat/lng viename lauke
+  location       geography(point, 4326) not null,
   geo_quality    text not null default 'municipality'
                    check (geo_quality in ('exact','brand-area','municipality')),
-  place_id       text,                           -- Google Place ID (gali būti null)
+  place_id       text,
   created_at     timestamptz not null default now(),
   updated_at     timestamptz not null default now()
 );
@@ -30,7 +30,7 @@ create table if not exists station_prices (
   fuel_type     text not null check (fuel_type in ('diesel','petrol95','lpg')),
   price         numeric(5,3) not null check (price > 0 and price < 10),
   source        text not null default 'lea' check (source in ('lea','user')),
-  reported_by   uuid references auth.users(id),  -- null, jei šaltinis = LEA
+  reported_by   uuid references auth.users(id),
   reported_at   timestamptz not null default now()
 );
 
@@ -43,7 +43,7 @@ create table if not exists alerts (
   fuel_type      text not null check (fuel_type in ('diesel','petrol95','lpg')),
   target_price   numeric(5,3) not null check (target_price > 0 and target_price < 10),
   location       geography(point, 4326) not null,
-  location_label text not null,        -- žmogui skaitomas pavadinimas, pvz. "Ukmergė"
+  location_label text not null,
   radius_km      numeric(4,1) not null default 10 check (radius_km > 0 and radius_km <= 50),
   active         boolean not null default true,
   created_at     timestamptz not null default now(),

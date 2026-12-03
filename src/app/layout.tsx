@@ -36,8 +36,6 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
-// Nustato dark/light temą PRIEŠ puslapio atvaizdavimą, kad nebūtų
-// trumpo "blyksnio" su neteisinga tema (FOUC).
 const themeInitScript = `
 (function() {
   try {

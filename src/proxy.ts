@@ -23,8 +23,7 @@ export async function proxy(request: NextRequest) {
       },
     }
   );
-  // SVARBU: tarp createServerClient ir šito kvietimo NIEKO nedėti —
-  // bet koks logic tarp jų gali sukelti atsitiktinį atsijungimą.
+  // Refresh the session immediately after client creation.
   const {
     data: { user },
   } = await supabase.auth.getUser();

@@ -51,7 +51,7 @@ export default function ThemeToggle() {
   }
 
   if (theme === null) {
-    // Venkiam hidratacijos neatitikimo — kol neaišku kliento tema, nieko nerodom.
+    // Prevent hydration mismatch.
     return <div className="h-6 w-11" />;
   }
 

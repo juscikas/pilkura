@@ -1,34 +1,3 @@
-/**
- * PILK — notify-alerts.js
- * ============================================================
- * Paleidžiamas periodiškai po degalų kainų atnaujinimo.
- *
- * Logika:
- * 1. Kiekvienam AKTYVIAM alertui randam KVALIFIKUOJANČIAS stoteles:
- *    - stotelė yra a.max_radius_km spinduliu nuo alerto vietos
- *    - to paties kuro tipo kaina <= a.target_price
- *    - jei a.brand nustatytas, stotelė turi priklausyti tam tinklui
- * 2. Iš kvalifikuojančių renkam VIENĄ pagal a.match_mode:
- *    - cheapest    -> absoliučiai žemiausia kaina (lygiosios: artimesnė)
- *    - closest     -> mažiausias atstumas (lygiosios: pigesnė)
- *    - best_match  -> mažiausias normalizuotas (kaina+atstumas+aktualumas) balas
- * 3. Prieš siunčiant tikrinam notifications_log — jei ŠIAM alertui
- *    pranešimas jau išsiųstas ŠIANDIEN, nebesiunčiam antro (max 1/dieną).
- * 4. Siunčiam Telegram žinutę per telegram_links.chat_id. Į
- *    notifications_log rašom TIK po sėkmingo išsiuntimo (jei
- *    Telegram dar nesusietas arba siuntimas nepavyko, nieko
- *    nerašom — kitą kartą scriptas pabandys vėl).
- *
- * Paleidimas:
- *   node notify-alerts.js            -> realiai siunčia ir rašo į DB
- *   node notify-alerts.js --dry-run  -> tik parodo konsolėje, nieko nekeičia DB/Telegram
- *
- * Reikalingi env kintamieji (.env arba shell):
- *   DATABASE_URL        - Supabase Session Pooler connection string
- *   TELEGRAM_BOT_TOKEN   - BotFather duotas tokenas (nebūtinas --dry-run metu)
- * ============================================================
- */
-
 require("dotenv").config();
 const { Client } = require("pg");
 const { pickWinner } = require("../src/lib/recommendation/recommend.ts");
@@ -180,9 +149,6 @@ async function main() {
         continue;
       }
 
-      // Siunčiam PIRMA — į notifications_log rašom TIK po sėkmingo
-      // išsiuntimo, kad klaida (pvz. netinkamas tokenas, tinklo
-      // problema) nepaliktų klaidingo "jau siųsta" žymėjimo.
       await sendTelegramMessage(chatId, message);
 
       await client.query(
