@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { createAlert } from "./actions";
-import AddressAutocomplete from "@/components/AddressAutocomplete";
 import { cleanBrandName } from "@/lib/format";
 
 type Brand = {
@@ -21,36 +20,68 @@ export default function AlertForm({ brands }: { brands: Brand[] }) {
   const [brand, setBrand] = useState("");
   const [maxRadiusKm, setMaxRadiusKm] = useState("10");
 
-  const [locationMode, setLocationMode] = useState<"geo" | "address">(
-    "address"
-  );
-  const [geoCoords, setGeoCoords] = useState<{ lat: number; lng: number } | null>(
-    null
-  );
+  const [geoCoords, setGeoCoords] = useState<{
+    lat: number;
+    lng: number;
+  } | null>(null);
+
   const [geoStatus, setGeoStatus] = useState<
     "idle" | "locating" | "done" | "error"
   >("idle");
-  const [addressResult, setAddressResult] = useState<
-    { lat: number; lng: number; label: string } | null
-  >(null);
 
+  const [geoError, setGeoError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
 
   function handleUseMyLocation() {
+    setGeoError("");
+    setErrorMsg("");
+    setGeoCoords(null);
+
     if (!navigator.geolocation) {
       setGeoStatus("error");
+      setGeoError("Tavo naršyklė nepalaiko vietos nustatymo.");
       return;
     }
+
     setGeoStatus("locating");
+
     navigator.geolocation.getCurrentPosition(
       (pos) => {
-        setGeoCoords({ lat: pos.coords.latitude, lng: pos.coords.longitude });
-        setLocationMode("geo");
+        setGeoCoords({
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+        });
         setGeoStatus("done");
       },
-      () => setGeoStatus("error"),
-      { enableHighAccuracy: true, timeout: 10_000 }
+      (error) => {
+        setGeoStatus("error");
+
+        switch (error.code) {
+          case 1:
+            setGeoError(
+              "Leisk naršyklei pasiekti tavo buvimo vietą ir bandyk dar kartą."
+            );
+            break;
+          case 2:
+            setGeoError(
+              "Nepavyko nustatyti buvimo vietos. Patikrink įrenginio vietos nustatymus."
+            );
+            break;
+          case 3:
+            setGeoError(
+              "Vietos nustatymas užtruko per ilgai. Bandyk dar kartą."
+            );
+            break;
+          default:
+            setGeoError("Nepavyko nustatyti buvimo vietos.");
+        }
+      },
+      {
+        enableHighAccuracy: true,
+        timeout: 15_000,
+        maximumAge: 0,
+      }
     );
   }
 
@@ -58,27 +89,13 @@ export default function AlertForm({ brands }: { brands: Brand[] }) {
     e.preventDefault();
     setErrorMsg("");
 
-    let lat: number, lng: number, locationLabel: string;
-
-    if (locationMode === "geo") {
-      if (!geoCoords) {
-        setErrorMsg("Pirma nustatyk buvimo vietą.");
-        return;
-      }
-      lat = geoCoords.lat;
-      lng = geoCoords.lng;
-      locationLabel = "Mano buvimo vieta";
-    } else {
-      if (!addressResult) {
-        setErrorMsg("Įvesk ir pasirink adresą iš sąrašo.");
-        return;
-      }
-      lat = addressResult.lat;
-      lng = addressResult.lng;
-      locationLabel = addressResult.label;
+    if (!geoCoords || geoStatus !== "done") {
+      setErrorMsg("Pirmiausia nustatyk savo buvimo vietą.");
+      return;
     }
 
     setSubmitting(true);
+
     try {
       await createAlert({
         fuel_type: fuelType,
@@ -86,14 +103,17 @@ export default function AlertForm({ brands }: { brands: Brand[] }) {
         match_mode: matchMode,
         brand: brand.trim() === "" ? null : brand.trim(),
         max_radius_km: parseFloat(maxRadiusKm),
-        lat,
-        lng,
-        location_label: locationLabel,
+        lat: geoCoords.lat,
+        lng: geoCoords.lng,
+        location_label: "Mano buvimo vieta",
       });
+
       setTargetPrice("");
       setBrand("");
     } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Nežinoma klaida.");
+      setErrorMsg(
+        err instanceof Error ? err.message : "Nežinoma klaida."
+      );
     } finally {
       setSubmitting(false);
     }
@@ -131,7 +151,7 @@ export default function AlertForm({ brands }: { brands: Brand[] }) {
           <input
             type="number"
             step="0.001"
-            min="0"
+            min="0.001"
             required
             value={targetPrice}
             onChange={(e) => setTargetPrice(e.target.value)}
@@ -142,13 +162,17 @@ export default function AlertForm({ brands }: { brands: Brand[] }) {
       </div>
 
       <div className="flex flex-col gap-1">
-        <label className="text-sm font-medium text-ink-muted">Režimas</label>
+        <label className="text-sm font-medium text-ink-muted">
+          Režimas
+        </label>
         <select
           value={matchMode}
           onChange={(e) => setMatchMode(e.target.value as typeof matchMode)}
           className="rounded-xl border border-edge bg-surface px-3 py-2 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-route"
         >
-          <option value="best_match">Best match (kaina, atstumas, aktualumas)</option>
+          <option value="best_match">
+            Best match (kaina, atstumas, aktualumas)
+          </option>
           <option value="cheapest">Pigiausiai</option>
           <option value="closest">Arčiausiai</option>
         </select>
@@ -177,7 +201,9 @@ export default function AlertForm({ brands }: { brands: Brand[] }) {
         <div className="flex flex-col gap-1">
           <label className="text-sm font-medium text-ink-muted">
             Max atstumas:{" "}
-            <span className="font-semibold text-ink">{maxRadiusKm} km</span>
+            <span className="font-semibold text-ink">
+              {maxRadiusKm} km
+            </span>
           </label>
           <input
             type="range"
@@ -191,53 +217,59 @@ export default function AlertForm({ brands }: { brands: Brand[] }) {
       </div>
 
       <div className="flex flex-col gap-2 rounded-2xl border border-edge bg-road/40 p-3">
-        <label className="text-sm font-medium text-ink-muted">Vieta</label>
+        <label className="text-sm font-medium text-ink-muted">
+          Paieškos vieta
+        </label>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={handleUseMyLocation}
-            className="rounded-full border border-edge bg-surface px-3 py-1.5 text-sm text-ink transition hover:bg-road"
-          >
-            {geoStatus === "locating"
-              ? "Nustatoma..."
-              : "📍 Nustatyti buvimo vietą"}
-          </button>
-          <span className="text-sm text-ink-muted">arba įvesk adresą:</span>
-        </div>
+        <button
+          type="button"
+          onClick={handleUseMyLocation}
+          disabled={geoStatus === "locating" || submitting}
+          className="w-full rounded-xl border border-edge bg-surface px-4 py-2.5 text-sm font-medium text-ink transition hover:bg-road disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          {geoStatus === "locating"
+            ? "Nustatoma buvimo vieta..."
+            : geoStatus === "done"
+              ? "📍 Atnaujinti buvimo vietą"
+              : "📍 Naudoti mano dabartinę vietą"}
+        </button>
 
-        <AddressAutocomplete
-          placeholder="Įvesk adresą (gatvė, miestas)..."
-          onSelect={({ lat, lng, label }) => {
-            setAddressResult({ lat, lng, label });
-            setLocationMode("address");
-          }}
-        />
-
-        {locationMode === "geo" && geoCoords && (
+        {geoStatus === "idle" && (
           <p className="text-xs text-ink-muted">
-            Naudojama tavo dabartinė vieta ({geoCoords.lat.toFixed(4)},{" "}
-            {geoCoords.lng.toFixed(4)})
+            Nustatyk savo buvimo vietą, kad galėtume rasti netoliese
+            esančias degalines.
           </p>
         )}
-        {locationMode === "address" && addressResult && (
-          <p className="text-xs text-ink-muted">
-            Pasirinktas adresas: {addressResult.label}
-          </p>
+
+        {geoStatus === "done" && geoCoords && (
+          <>
+            <p className="text-xs font-medium text-green-600">
+              ✓ Buvimo vieta sėkmingai nustatyta
+            </p>
+            <p className="text-xs text-ink-muted">
+              Degalinės bus ieškomos aplink šią vietą.
+              Sukūrus alertą, paieškos vieta išliks fiksuota.
+            </p>
+          </>
         )}
+
         {geoStatus === "error" && (
-          <p className="text-xs text-red-500">
-            Nepavyko nustatyti buvimo vietos — įvesk adresą rankiniu būdu.
+          <p role="alert" className="text-xs text-red-500">
+            {geoError}
           </p>
         )}
       </div>
 
-      {errorMsg && <p className="text-sm text-red-500">{errorMsg}</p>}
+      {errorMsg && (
+        <p role="alert" className="text-sm text-red-500">
+          {errorMsg}
+        </p>
+      )}
 
       <button
         type="submit"
-        disabled={submitting}
-        className="rounded-full bg-route px-4 py-2.5 text-sm font-medium text-white transition hover:brightness-110 disabled:opacity-50"
+        disabled={submitting || geoStatus !== "done" || !geoCoords}
+        className="rounded-full bg-route px-4 py-2.5 text-sm font-medium text-white transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {submitting ? "Kuriama..." : "Sukurti alertą"}
       </button>

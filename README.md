@@ -41,7 +41,7 @@ ir Telegram pranešimų integraciją.
 | PostGIS | Geografiniai skaičiavimai |
 | Supabase | Duomenų bazės ir autentifikacijos infrastruktūra |
 | Telegram Bot API | Pranešimų siuntimas |
-| Photon | Adresų geokodavimas |
+| Browser Geolocation API | Įrenginio vietos nustatymas |
 | Docker | Aplikacijos konteinerizacija |
 | Vercel | Internetinės sistemos talpinimas |
 | Git | Programinio kodo versijų kontrolė |
@@ -199,8 +199,6 @@ reikšmės.
 | TELEGRAM_WEBHOOK_SECRET | Telegram webhook autentifikacija |
 | CRON_SECRET | Periodinių užduočių autentifikacija |
 | LEA_ADMIN_CHAT_ID | Administracinių pranešimų gavėjas |
-| PHOTON_API_URL | Geokodavimo paslaugos adresas |
-| PHOTON_API_KEY | Geokodavimo paslaugos API raktas |
 
 Ne visos išorinės integracijos reikalingos pagrindinės
 naudotojo sąsajos paleidimui.
@@ -287,7 +285,6 @@ docker compose --env-file .env.local down
 | GET /api/preferences | Individualių nustatymų gavimas |
 | PUT /api/preferences | Individualių nustatymų atnaujinimas |
 | /api/admin/import | Degalų kainų importavimas |
-| /api/geocode | Geografinės vietos paieška |
 | /api/notify-alerts | Periodinis rekomendacijų tikrinimas |
 | /api/lea-check | Naujų LEA duomenų tikrinimas |
 | /api/telegram-webhook | Telegram paskyros susiejimas |
@@ -364,7 +361,7 @@ testavimo aplinką.
 - Kainų aktualumas priklauso nuo naujausių LEA duomenų importavimo.
 - Automatinio kainų atnaujinimo infrastruktūra nėra visiškai atkurta.
 - Neatpažintos degalinės importavimo metu automatiškai nesukuriamos.
-- Adresų paieškai reikalinga veikianti Photon infrastruktūra.
+- Vietos nustatymui reikalingas naršyklės leidimas. Stebėjimo taisyklės vieta išsaugoma jos sukūrimo metu.
 - Atstumas iki degalinės skaičiuojamas tiesia linija.
 - Administratoriaus rolė nustatoma pagal ADMIN_EMAIL.
 - Užklausų dažnio ribojimas naudoja serverio proceso atmintį.

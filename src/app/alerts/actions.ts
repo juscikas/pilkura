@@ -185,6 +185,16 @@ async function checkAndNotifyImmediately(
 }
 
 export async function createAlert(input: CreateAlertInput) {
+  if (
+    !Number.isFinite(input.lat) ||
+    !Number.isFinite(input.lng) ||
+    input.lat < -90 ||
+    input.lat > 90 ||
+    input.lng < -180 ||
+    input.lng > 180
+  ) {
+    throw new Error("Neteisingos buvimo vietos koordinatės.");
+  }
   const supabase = await createClient();
 
   const {
