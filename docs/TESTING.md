@@ -1246,3 +1246,32 @@ Papildomai apribotas callback next parametras.
 
 Prisijungimas produkcinėje Vercel aplinkoje
 po šio pakeitimo dar nepatikrintas.
+## LEA CSV modulio testavimas
+
+Bandymo data: 2026-12-03.
+
+| Testavimo kategorija | Rezultatas |
+| --- | --- |
+| Naujausios datos nustatymas | PASS |
+| Istoriniu kainu atskyrimas | PASS |
+| Degalu tipu grupavimas | PASS |
+| Netinkamu kainu atmetimas | PASS |
+| Nepalaikomu degalu tipu atmetimas | PASS |
+| Trukstamos antrastes aptikimas | PASS |
+| Netinkamos datos aptikimas | PASS |
+| Tusciu kainu aptikimas | PASS |
+| UTF-8 BOM ir CRLF palaikymas | PASS |
+| Pasenusiu kainu nenaudojimas | PASS |
+| Pasikartojanciu eiluciu grupavimas | PASS |
+| Narsykles ir serverio suderinamumas | PASS |
+
+CSV modulio testai: 12/12 PASS.
+
+Bendras automatiniu testu rezultatas: 80/80 PASS.
+
+Praktinis importavimas Docker aplinkoje: PASS.
+Importuota 1995 kainu irasu, data 2026-12-03.
+
+Failo dydis sumazintas nuo 33.99 MB iki 196.4 KB
+(99.42 procento).
+

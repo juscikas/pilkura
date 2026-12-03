@@ -571,3 +571,34 @@ Pasirinkto saugumo atributo 29 testavimo scenarijai patvirtino nustatytų kriter
 Realizuotas autentifikuotas stateless REST API ir patvirtintas aplikacijos surinkimas bei paleidimas Docker konteineryje.
 
 Sistema turi atskirtus komponentus, todėl rekomendavimo logiką, naudotojo sąsają ir duomenų saugojimo mechanizmus galima tobulinti nepriklausomai.
+
+## LEA duomenu importavimo patobulinimas
+
+2026-12-03 importavimo modulis pritaikytas naujam LEA
+istoriniu duomenu CSV formatui.
+
+Realizacija:
+- src/lib/lea/csv.ts - bendras CSV apdorojimo modulis.
+- src/app/admin/import/page.tsx - filtravimas narsykleje.
+- src/app/api/admin/import/route.ts - serverio validacija,
+  transakcijos ir UPSERT.
+- db/migrations/lea-price-uniqueness.sql - unikalus LEA indeksas.
+
+Naujausia data nustatoma automatiskai, nepriklausomai
+nuo eiluciu isdestymo. Serveriui perduodamos tik
+naujausios datos tinkamos kainos.
+
+Praktinio bandymo rezultatai:
+- Originalus failas: 33.99 MB.
+- Serveriui perduotas failas: 196.4 KB.
+- Perduodamu duomenu kiekis sumazintas 99.42%.
+- Apdorota 348649 eiluciu.
+- Atrinktos 2043 kainu eilutes.
+- Atnaujintos 732 degalines.
+- Importuoti 1995 kainu irasai.
+- Aptiktos 5 neatpazintos degalines.
+
+Sprendimas leidzia prisitaikyti prie pasikeitusio
+isorinio duomenu saltinio nekeičiant rekomendaciju
+algoritmo.
+

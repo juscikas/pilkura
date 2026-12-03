@@ -603,3 +603,11 @@ Patvirtinta Node.js versija ir neprivilegijuotas naudotojas.
   ryšys su Supabase.
 - Telegram pranešimų veikimas su individualiais
   rekomendacijų svoriais atskirai dar nepatikrintas.
+## Naujausias testavimo rezultatas
+
+2026-12-03: npm test - 80/80 PASS.
+
+LEA importas palaiko bendrus istorinius CSV failus.
+Naujausios kainos atrenkamos automatiskai narsykleje,
+o serveris papildomai validuoja importuojamus duomenis.
+
