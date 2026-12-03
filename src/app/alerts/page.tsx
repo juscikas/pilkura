@@ -1,3 +1,6 @@
+﻿import PreferencesForm from "./PreferencesForm";
+import { getUserPreferences } from "@/lib/preferences/server";
+import { toRecommendationWeights } from "@/lib/preferences/weights";
 import { createClient } from "@/lib/supabase/server";
 import { recommend } from "@/lib/recommendation/recommend";
 import type { RecommendationCandidate } from "@/lib/recommendation/types";
@@ -37,6 +40,7 @@ export default async function AlertsPage() {
     supabase.rpc("get_station_brands"),
   ]);
 
+  const weights = await getUserPreferences();
   const alertRows = (alerts ?? []) as AlertRow[];
 
   const recommendations = await Promise.all(
@@ -71,7 +75,8 @@ export default async function AlertsPage() {
 
         const result = recommend(
           ownedCandidates,
-          alert.match_mode
+          alert.match_mode,
+          { weights: toRecommendationWeights(weights) }
         );
 
         if (!result) {
@@ -90,6 +95,7 @@ export default async function AlertsPage() {
           distanceKm: winner.distance_km,
           reportedAt: new Date(winner.reported_at).toISOString(),
           score: result.score,
+          weights,
         };
       } catch {
         return {
@@ -127,6 +133,8 @@ export default async function AlertsPage() {
           </form>
         </div>
       </div>
+
+      <PreferencesForm initialWeights={weights} />
 
       <div className="grid gap-8 md:grid-cols-2">
         <section className="flex flex-col gap-4">

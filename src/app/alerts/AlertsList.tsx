@@ -1,8 +1,9 @@
-"use client";
+﻿"use client";
 
 import { useState, useTransition } from "react";
 import { deleteAlert, toggleAlertActive } from "./actions";
 import { cleanBrandName } from "@/lib/format";
+import type { UserWeights } from "@/lib/preferences/weights";
 import type { RecommendationScore } from "@/lib/recommendation/types";
 
 export type AlertRecommendation =
@@ -17,6 +18,7 @@ export type AlertRecommendation =
       distanceKm: number;
       reportedAt: string;
       score: RecommendationScore;
+      weights: UserWeights;
     };
 
 export type AlertRow = {
@@ -117,17 +119,17 @@ function RecommendationCard({
   const criteria = [
     {
       label: "Kaina",
-      weight: 60,
+      weight: recommendation.weights.price,
       score: recommendation.score.price,
     },
     {
       label: "Atstumas",
-      weight: 30,
+      weight: recommendation.weights.distance,
       score: recommendation.score.distance,
     },
     {
       label: "Duomenų aktualumas",
-      weight: 10,
+      weight: recommendation.weights.freshness,
       score: recommendation.score.freshness,
     },
   ];

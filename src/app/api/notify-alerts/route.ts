@@ -1,8 +1,16 @@
-import { isCronAuthorized } from "@/lib/security/cron-auth";
+﻿import { isCronAuthorized } from "@/lib/security/cron-auth";
 import { NextResponse } from "next/server";
 import { Client } from "pg";
 import { pickWinner } from "@/lib/recommendation/recommend";
 import type { RecommendationCandidate as Candidate } from "@/lib/recommendation/types";
+
+import { toRecommendationWeights } from "@/lib/preferences/weights";
+
+type CandidateWithPreferences = Candidate & {
+  price_weight: number;
+  distance_weight: number;
+  freshness_weight: number;
+};
 
 const FUEL_LABELS: Record<string, string> = {
   diesel: "Dyzelinas",
@@ -15,6 +23,9 @@ const CANDIDATES_QUERY = `
   select
     a.id            as alert_id,
     a.user_id,
+    coalesce(up.price_weight, 60) as price_weight,
+    coalesce(up.distance_weight, 30) as distance_weight,
+    coalesce(up.freshness_weight, 10) as freshness_weight,
     a.match_mode,
     a.fuel_type,
     a.target_price,
@@ -26,6 +37,8 @@ const CANDIDATES_QUERY = `
     cp.reported_at,
     st_distance(a.location, s.location) / 1000.0 as distance_km
   from alerts a
+  left join public.user_preferences up
+    on up.user_id = a.user_id
   join stations s
     on st_dwithin(a.location, s.location, a.max_radius_km * 1000)
   join current_prices cp
@@ -108,9 +121,9 @@ export async function GET(request: Request) {
   await client.connect();
 
   try {
-    const { rows: candidates } = await client.query<Candidate>(CANDIDATES_QUERY);
+    const { rows: candidates } = await client.query<CandidateWithPreferences>(CANDIDATES_QUERY);
 
-    const byAlert = new Map<string, Candidate[]>();
+    const byAlert = new Map<string, CandidateWithPreferences[]>();
     for (const row of candidates) {
       if (!byAlert.has(row.alert_id)) byAlert.set(row.alert_id, []);
       byAlert.get(row.alert_id)!.push(row);
@@ -121,7 +134,19 @@ export async function GET(request: Request) {
     let skippedNoTelegram = 0;
 
     for (const [alertId, group] of byAlert) {
-      const winner = pickWinner(group, group[0].match_mode);
+      const preferences = group[0];
+
+      const winner = pickWinner(
+        group,
+        preferences.match_mode,
+        {
+          weights: toRecommendationWeights({
+            price: preferences.price_weight,
+            distance: preferences.distance_weight,
+            freshness: preferences.freshness_weight,
+          }),
+        }
+      );
       if (!winner) continue;
 
       const last = await lastNotification(client, alertId);

@@ -11,7 +11,7 @@
  * 2. Iš kvalifikuojančių renkam VIENĄ pagal a.match_mode:
  *    - cheapest    -> absoliučiai žemiausia kaina (lygiosios: artimesnė)
  *    - closest     -> mažiausias atstumas (lygiosios: pigesnė)
- *    - best_match  -> mažiausias normalizuotas (kaina+atstumas) balas
+ *    - best_match  -> mažiausias normalizuotas (kaina+atstumas+aktualumas) balas
  * 3. Prieš siunčiant tikrinam notifications_log — jei ŠIAM alertui
  *    pranešimas jau išsiųstas ŠIANDIEN, nebesiunčiam antro (max 1/dieną).
  * 4. Siunčiam Telegram žinutę per telegram_links.chat_id. Į
@@ -33,6 +33,8 @@ require("dotenv").config();
 const { Client } = require("pg");
 const { pickWinner } = require("../src/lib/recommendation/recommend.ts");
 
+const { toRecommendationWeights } = require("../src/lib/preferences/weights.ts");
+
 const DRY_RUN = process.argv.includes("--dry-run");
 
 const FUEL_LABELS = {
@@ -49,6 +51,9 @@ const CANDIDATES_QUERY = `
   select
     a.id            as alert_id,
     a.user_id,
+    coalesce(up.price_weight, 60) as price_weight,
+    coalesce(up.distance_weight, 30) as distance_weight,
+    coalesce(up.freshness_weight, 10) as freshness_weight,
     a.match_mode,
     a.fuel_type,
     a.target_price,
@@ -60,6 +65,8 @@ const CANDIDATES_QUERY = `
     cp.reported_at,
     st_distance(a.location, s.location) / 1000.0 as distance_km
   from alerts a
+  left join public.user_preferences up
+    on up.user_id = a.user_id
   join stations s
     on st_dwithin(a.location, s.location, a.max_radius_km * 1000)
   join current_prices cp
@@ -149,7 +156,19 @@ async function main() {
     let skippedNoTelegram = 0;
 
     for (const [alertId, group] of byAlert) {
-      const winner = pickWinner(group, group[0].match_mode);
+      const preferences = group[0];
+
+      const winner = pickWinner(
+        group,
+        preferences.match_mode,
+        {
+          weights: toRecommendationWeights({
+            price: preferences.price_weight,
+            distance: preferences.distance_weight,
+            freshness: preferences.freshness_weight,
+          }),
+        }
+      );
       if (!winner) continue;
 
       if (await alreadyNotifiedToday(client, alertId)) {

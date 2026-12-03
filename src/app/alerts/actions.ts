@@ -7,6 +7,8 @@ import { redirect } from "next/navigation";
 import { pickWinner } from "@/lib/recommendation/recommend";
 import type { RecommendationCandidate as Candidate } from "@/lib/recommendation/types";
 import { recordNotification } from "@/lib/notifications/log";
+import { getUserPreferences } from "@/lib/preferences/server";
+import { toRecommendationWeights } from "@/lib/preferences/weights";
 
 export type CreateAlertInput = {
   fuel_type: "diesel" | "petrol95" | "lpg";
@@ -103,7 +105,13 @@ async function checkAndNotifyImmediately(
     return;
   }
 
-  const winner = pickWinner(candidates as Candidate[]);
+  const weights = await getUserPreferences();
+
+  const winner = pickWinner(
+    candidates as Candidate[],
+    undefined,
+    { weights: toRecommendationWeights(weights) }
+  );
 
   if (!winner) {
     return;
