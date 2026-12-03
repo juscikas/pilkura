@@ -509,7 +509,7 @@ Funkcinis testavimas Docker aplinkoje atliktas sekmingai: 7/7 scenarijai.
 
 Pradinis projektas:
 
-[pilKura-kursinio-I-dalis.md](../pilKura-kursinio-I-dalis.md)
+[pilKura-kursinio-I-dalis.md](https://github.com/juscikas/pilkura/blob/coursework/pilKura-kursinio-I-dalis.md)
 
 | I etapo planas | Galutinis sprendimas | Pakeitimo priežastis ir pasekmė |
 | --- | --- | --- |
@@ -601,4 +601,3 @@ Praktinio bandymo rezultatai:
 Sprendimas leidzia prisitaikyti prie pasikeitusio
 isorinio duomenu saltinio nekeičiant rekomendaciju
 algoritmo.
-

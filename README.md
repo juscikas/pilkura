@@ -9,32 +9,24 @@ Sistema naudoja Lietuvos energetikos agentūros (LEA) skelbiamus
 degalų kainų duomenis, PostgreSQL duomenų bazę su PostGIS plėtiniu
 ir Telegram pranešimų integraciją.
 
-Viešoji sistemos versija: https://pilkura.lt
-
-## Kursinio darbo kontekstas
-
-Kursinio darbo metu tobulinama anksčiau sukurta pilKura sistema,
-didžiausią dėmesį skiriant daugiakriteriam rekomendacijų algoritmui,
-Multi-Tenancy architektūrai, naudotojų duomenų izoliacijai,
-prieigos kontrolei ir programinės įrangos testavimui.
-
-I etapo dokumentacija saugoma main šakoje, o kursinio
-II etapo pakeitimai saugomi coursework, III etapo - coursework-stage-3 šakoje.
+**Svetainė:** [pilkura.lt](https://pilkura.lt)
 
 ## Pagrindinis funkcionalumas
 
-- Degalų kainų peržiūra.
+- Degalų kainų peržiūra visoje Lietuvoje.
 - Pigiausių degalinių paieška.
+- Benzino 95, dyzelino ir LPG kainų palyginimas.
 - Naudotojų autentifikacija naudojant Magic Link.
 - Personalizuotų degalų kainų stebėjimo taisyklių kūrimas.
 - Degalų tipo, kainos, prekės ženklo ir paieškos spindulio pasirinkimas.
 - Geografinė degalinių paieška naudojant PostGIS.
 - Daugiakriteris degalinių rekomendavimas.
-- Telegram paskyros susiejimas.
-- Automatiniai pranešimai apie tinkamas degalines.
+- Individualūs rekomendacijų kriterijų svoriai.
+- Telegram paskyros susiejimas ir automatiniai pranešimai.
 - Administracinis LEA kainų duomenų importavimas.
 - Administratoriaus informavimas apie naujus LEA duomenis.
-- Naudotojų duomenų izoliacija naudojant Row-Level Security.
+- Naudotojų ir administratoriaus prieigos kontrolė.
+- Šviesi ir tamsi naudotojo sąsajos tema.
 
 ## Naudojamos technologijos
 
@@ -44,13 +36,13 @@ II etapo pakeitimai saugomi coursework, III etapo - coursework-stage-3 šakoje.
 | React 19.2.4 | Naudotojo sąsaja |
 | TypeScript | Tipizuota programavimo kalba |
 | Tailwind CSS | Naudotojo sąsajos stiliai |
+| Node.js 24 | Serverio ir pagalbinių skriptų vykdymas |
 | PostgreSQL | Reliacinė duomenų bazė |
 | PostGIS | Geografiniai skaičiavimai |
 | Supabase | Duomenų bazės ir autentifikacijos infrastruktūra |
-| Supabase Auth | Naudotojų autentifikacija |
 | Telegram Bot API | Pranešimų siuntimas |
-| Node.js | Serverio ir pagalbinių skriptų vykdymas |
 | Photon | Adresų geokodavimas |
+| Docker | Aplikacijos konteinerizacija |
 | Vercel | Internetinės sistemos talpinimas |
 | Git | Programinio kodo versijų kontrolė |
 
@@ -64,7 +56,8 @@ Duomenys saugomi PostgreSQL duomenų bazėje, o geografiniai
 skaičiavimai atliekami naudojant PostGIS funkcijas.
 
 Rekomendacijų algoritmas realizuotas kaip atskiras TypeScript
-modulis, naudojamas keliuose sistemos komponentuose.
+modulis, naudojamas naudotojo sąsajoje ir automatinių
+pranešimų mechanizmuose.
 
 Naudotojų duomenų izoliacija užtikrinama duomenų bazės
 Row-Level Security politikomis, prieigos privilegijomis
@@ -76,104 +69,95 @@ Sistema palaiko tris rekomendavimo režimus:
 
 | Režimas | Aprašymas |
 | --- | --- |
-| cheapest | Parenkama pigiausia tinkama degalinė |
-| closest | Parenkama artimiausia tinkama degalinė |
-| best_match | Parenkama geriausiai kelis kriterijus atitinkanti degalinė |
+| Cheapest | Parenkama pigiausia tinkama degalinė |
+| Closest | Parenkama artimiausia tinkama degalinė |
+| Best match | Parenkama geriausiai kelis kriterijus atitinkanti degalinė |
 
-Best match režime naudojami trys individualiai konfigūruojami kriterijai (numatytieji svoriai):
+Numatytieji Best match kriterijų svoriai:
 
-- Degalų kaina – 60 %.
-- Atstumas iki degalinės – 30 %.
-- Kainos duomenų aktualumas – 10 %.
+| Kriterijus | Svoris |
+| --- | ---: |
+| Degalų kaina | 60 % |
+| Atstumas iki degalinės | 30 % |
+| Duomenų aktualumas | 10 % |
+
+Kiekvienas naudotojas gali individualiai keisti kriterijų
+svorius. Jų suma turi būti lygi 100 %.
 
 Kainos ir atstumo reikšmės normalizuojamos naudojant
 Min-Max normalizavimo metodą.
 
-Kainos aktualumas vertinamas pagal duomenų amžių,
-atsižvelgiant į maksimalų septynių dienų laikotarpį.
+Algoritmas atmeta netinkamas kainas, atstumus, datas ir
+senesnius nei septynių dienų kainų duomenis.
 
-Algoritmas atmeta kandidatus, kurių:
+Jeigu tinkamų degalinių nėra, sistema nepateikia
+naudotojo kriterijų neatitinkančios rekomendacijos.
 
-- Kaina yra neigiama, lygi nuliui arba netinkama.
-- Atstumas yra neigiamas arba netinkamas.
-- Kainos atnaujinimo data nepateikta.
-- Kainos atnaujinimo data netinkama.
-- Kainos atnaujinimo data yra ateityje.
-- Kainos duomenys senesni nei septynios dienos.
-
-Rekomendacijų rezultatai algoritmo lygmeniu gali būti pateikiami
-kartu su atskirų kriterijų ir bendro įverčio reikšmėmis.
-
-Išsamus matematinis modelis aprašytas
+Išsamus matematinis modelis pateikiamas
 [rekomendacijų algoritmo dokumentacijoje](docs/RECOMMENDATION.md).
 
-## Multi-Tenancy architektūra
+## Degalų kainų duomenys
 
-Sistema naudoja bendrą duomenų bazę keliems naudotojams.
+Sistema naudoja Lietuvos energetikos agentūros (LEA)
+skelbiamus degalų kainų duomenis.
 
-Asmeniniai naudotojų duomenys atskiriami naudojant user_id
-identifikatorių arba ryšį su naudotojui priklausančiu įrašu.
+Importavimo modulis palaiko istorinių duomenų CSV failus
+ir automatiškai atrenka naujausios datos tinkamus įrašus.
 
-Naudotojų duomenų izoliacija realizuojama šiose lentelėse:
+Duomenų filtravimas atliekamas naršyklėje, o serveris
+papildomai validuoja gaunamus duomenis.
 
-- alerts
-- telegram_links
-- notifications_log
-- user_preferences
+Duomenų bazės transakcijos, unikalus LEA kainų indeksas
+ir UPSERT operacijos naudojamos saugiam kainų atnaujinimui
+bei pasikartojančių įrašų prevencijai.
 
-Degalinių, degalų kainų ir savivaldybių duomenys yra bendri
-sistemos naudotojams.
+2026-12-03 atlikto importavimo rezultatai:
 
-Pagrindiniai prieigos kontrolės mechanizmai:
-
-- Supabase Auth autentifikacija.
-- PostgreSQL Row-Level Security.
-- Naudotojo identifikavimas naudojant auth.uid().
-- Apribotos duomenų bazės prieigos privilegijos.
-- Papildoma įrašų nuosavybės kontrolė serverio lygmeniu.
-- Apsaugotos rekomendacijų RPC funkcijos.
-- CRON užklausų autentifikacija.
-- Telegram webhook autentifikacija.
-- Vienkartiniai Telegram paskyros susiejimo tokenai.
-
-Išsamesnis architektūros aprašymas pateikiamas
-[architektūros dokumentacijoje](docs/ARCHITECTURE.md).
+| Rodiklis | Rezultatas |
+| --- | ---: |
+| Originalaus CSV failo dydis | 33,99 MB |
+| Serveriui perduoto failo dydis | 196,4 KB |
+| Perduodamų duomenų sumažinimas | 99,42 % |
+| Apdorotos duomenų eilutės | 348 649 |
+| Atrinktos naujausios kainų eilutės | 2 043 |
+| Atnaujintos degalinės | 732 |
+| Importuoti kainų įrašai | 1 995 |
 
 ## Projekto struktūra
 
 ```text
-pilk/
+pilkura/
+├── data/                 # OSM geografiniai duomenys
 ├── db/
-│   ├── schema.sql
-│   ├── migrations/
-│   └── tests/
-├── docs/
-├── notify/
-│   └── notify-alerts.js
-├── scripts/
-│   └── test-http-security.ps1
-├── telegram-bot/
-├── public/
+│   ├── schema.sql        # Duomenų bazės schema
+│   ├── migrations/       # Duomenų bazės migracijos
+│   └── tests/            # SQL saugumo testai
+├── docs/                 # Techninė dokumentacija
+├── notify/               # Alternatyvus pranešimų mechanizmas
+├── public/               # Statiniai resursai
+├── scripts/              # Pagalbiniai skriptai
 ├── src/
-│   ├── app/
-│   │   ├── admin/
-│   │   ├── alerts/
-│   │   ├── api/
-│   │   ├── auth/
-│   │   └── login/
+│   ├── app/              # Puslapiai ir API maršrutai
+│   ├── components/       # Naudotojo sąsajos komponentai
 │   ├── lib/
+│   │   ├── auth/
+│   │   ├── lea/
 │   │   ├── notifications/
+│   │   ├── preferences/
 │   │   ├── recommendation/
 │   │   ├── security/
 │   │   └── supabase/
 │   └── proxy.ts
 ├── .env.local.example
+├── Dockerfile
+├── compose.yaml
 ├── package.json
 ├── tsconfig.json
+├── vercel.json
 └── README.md
 ```
 
-## Sistemos paleidimas lokaliai
+## Sistemos paleidimas
 
 ### Reikalavimai
 
@@ -183,28 +167,26 @@ pilk/
 - Supabase projektas su paruošta PostgreSQL duomenų baze.
 - PostGIS plėtinys.
 
-Node.js 24 naudojamas dėl tiesioginio TypeScript modulių
-vykdymo testuose ir bendro rekomendacijų modulio naudojimo
-atskirame pranešimų skripte.
+Sistema testuota naudojant Node.js 24.18.0.
 
-Kursinio darbo versija testuota naudojant Node.js 24.18.0.
-
-### 1. Priklausomybių diegimas
+### 1. Repozitorijos klonavimas
 
 ```bash
+git clone https://github.com/juscikas/pilkura.git
+cd pilkura
 npm ci
 ```
 
 ### 2. Aplinkos kintamųjų konfigūravimas
 
-Jeigu .env.local failas dar nesukurtas, Windows PowerShell
-aplinkoje vykdoma komanda:
+Windows PowerShell aplinkoje:
 
 ```powershell
 Copy-Item .env.local.example .env.local
 ```
 
-Į .env.local failą įrašomos naudojamos infrastruktūros reikšmės.
+Į `.env.local` failą įrašomos naudojamos infrastruktūros
+reikšmės.
 
 | Kintamasis | Paskirtis |
 | --- | --- |
@@ -219,29 +201,28 @@ Copy-Item .env.local.example .env.local
 | LEA_ADMIN_CHAT_ID | Administracinių pranešimų gavėjas |
 | PHOTON_API_URL | Geokodavimo paslaugos adresas |
 | PHOTON_API_KEY | Geokodavimo paslaugos API raktas |
-| GOOGLE_PLACES_API_KEY | Pagalbinių duomenų apdorojimo skriptų raktas |
 
-Ne visos integracijos reikalingos pagrindinės naudotojo
-sąsajos paleidimui.
+Ne visos išorinės integracijos reikalingos pagrindinės
+naudotojo sąsajos paleidimui.
 
-Slapti aplinkos kintamieji negali būti įtraukiami į Git
-versijų kontrolę.
+Slapti aplinkos kintamieji negali būti įtraukiami
+į Git versijų kontrolę.
 
 ### 3. Duomenų bazės paruošimas
 
-Kursinio darbo migracijos skirtos esamai pilKura duomenų bazei,
-kurioje jau realizuota pagrindinė sistemos schema.
+Duomenų bazės schema saugoma `db/schema.sql` faile.
 
-Migracijų taikymo seka:
+Esamos pilKura duomenų bazės migracijų taikymo seka:
 
-1. alerts-v2-migration.sql
-2. cheapest-stations-freshness.sql
-3. alert-candidates-v2.sql
-4. security-hardening.sql
-5. telegram-token-security.sql
-6. user-preferences.sql
+1. `alerts-v2-migration.sql`
+2. `cheapest-stations-freshness.sql`
+3. `alert-candidates-v2.sql`
+4. `security-hardening.sql`
+5. `telegram-token-security.sql`
+6. `user-preferences.sql`
+7. `lea-price-uniqueness.sql`
 
-Migracijų failai saugomi db/migrations kataloge.
+Migracijų failai saugomi `db/migrations/` kataloge.
 
 Prieš taikant migracijas būtina patikrinti esamą duomenų
 bazės schemą, migracijų būseną ir sukurti atsarginę kopiją.
@@ -249,41 +230,55 @@ bazės schemą, migracijų būseną ir sukurti atsarginę kopiją.
 Jau pritaikytų migracijų nereikia vykdyti pakartotinai.
 
 Visiškai naujos duomenų bazės atkūrimas vien iš repozitorijoje
-esančių SQL failų kursinio darbo metu nebuvo patikrintas.
+esančių SQL failų dar nėra patikrintas.
 
-### 4. Sistemos paleidimas
+### 4. Sistemos paleidimas lokaliai
 
 ```bash
 npm run dev
 ```
 
-Sistema pasiekiama adresu:
+Sistema pasiekiama adresu http://localhost:3000.
 
-http://localhost:3000
+Supabase Auth nustatymuose turi būti leidžiamas lokalus
+autentifikacijos callback adresas.
 
-### 5. Produkcinės versijos kompiliavimas
+### 5. Produkcinės versijos paleidimas
 
 ```bash
 npm run build
-npm run start
+npm start
 ```
 
-## Autentifikacija
+## Paleidimas naudojant Docker
 
-Naudotojų autentifikacijai naudojamas Supabase Auth Magic Link
-mechanizmas.
+Reikalingas Docker Engine su Docker Compose.
 
-Autentifikacijos procesas:
+Prieš paleidžiant būtina sukonfigūruoti `.env.local` failą,
+paruošti Supabase duomenų bazę ir užtikrinti, kad 3000
+portas būtų laisvas.
 
-1. Naudotojas įveda el. pašto adresą.
-2. Sistema išsiunčia prisijungimo nuorodą.
-3. Naudotojas paspaudžia gautą nuorodą.
-4. Auth callback apdoroja autentifikacijos kodą.
-5. Sukuriama naudotojo sesija.
-6. Naudotojas nukreipiamas į asmeninę sistemos dalį.
+```bash
+docker compose --env-file .env.local up --build
+```
 
-Naudotojų sesijų valdymui ir apsaugotų puslapių prieigos
-kontrolei naudojamas src/proxy.ts failas.
+Sistema pasiekiama adresu http://localhost:3000.
+
+Konteineryje naudojama Node.js 24.18.0 Linux aplinka.
+Aplikacija vykdoma neprivilegijuoto naudotojo teisėmis.
+
+Viešieji Supabase aplinkos kintamieji perduodami
+kompiliavimo metu, o slapti serverio kintamieji –
+konteinerio paleidimo metu.
+
+Duomenų bazė ir autentifikacijos infrastruktūra
+veikia Supabase debesijoje.
+
+Konteinerio sustabdymas:
+
+```bash
+docker compose --env-file .env.local down
+```
 
 ## API maršrutai
 
@@ -291,259 +286,55 @@ kontrolei naudojamas src/proxy.ts failas.
 | --- | --- |
 | GET /api/preferences | Individualių nustatymų gavimas |
 | PUT /api/preferences | Individualių nustatymų atnaujinimas |
-| /api/admin/import | Degalų kainų duomenų importavimas |
+| /api/admin/import | Degalų kainų importavimas |
 | /api/geocode | Geografinės vietos paieška |
 | /api/notify-alerts | Periodinis rekomendacijų tikrinimas |
 | /api/lea-check | Naujų LEA duomenų tikrinimas |
 | /api/telegram-webhook | Telegram paskyros susiejimas |
 | /auth/callback | Autentifikacijos užbaigimas |
 
-Periodinių užduočių API maršrutai apsaugoti CRON_SECRET
-autentifikacijos mechanizmu.
+## Saugumas
 
-Telegram webhook POST užklausos autentifikuojamos naudojant
-TELEGRAM_WEBHOOK_SECRET.
+Sistema naudoja bendrą duomenų bazę keliems naudotojams,
+tačiau asmeniniai naudotojų duomenys yra izoliuojami.
+
+Pagrindiniai saugumo mechanizmai:
+
+- Supabase Auth autentifikacija.
+- PostgreSQL Row-Level Security politikos.
+- Naudotojų duomenų nuosavybės kontrolė.
+- Naudotojo ir administratoriaus rolės.
+- Apribotos duomenų bazės prieigos privilegijos.
+- Apsaugotos rekomendacijų RPC funkcijos.
+- Parametrizuotos SQL užklausos.
+- CRON užklausų autentifikacija.
+- Telegram webhook autentifikacija.
+- Vienkartiniai Telegram paskyros susiejimo tokenai.
+- Administracinių užklausų dažnio ribojimas.
 
 ## Testavimas
 
-Kursinio darbo metu atlikti vienetiniai, duomenų bazės
-integraciniai ir HTTP prieigos kontrolės testai.
-
-### Automatiniai testai
+Automatiniai testai:
 
 ```bash
 npm test
 ```
 
-### TypeScript tipų tikrinimas
+TypeScript tipų tikrinimas:
 
 ```bash
 npx tsc --noEmit
 ```
 
-### Produkcinės versijos kompiliavimas
+Produkcinės versijos kompiliavimas:
 
 ```bash
 npm run build
 ```
 
-### HTTP prieigos kontrolės testai
+### Automatinių testų rezultatai
 
-Pirmame terminale paleidžiama sistema:
-
-```bash
-npm run dev
-```
-
-Antrame PowerShell terminale vykdomas testavimo skriptas:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts/test-http-security.ps1
-```
-
-### Duomenų bazės testai
-
-SQL testavimo failai saugomi db/tests kataloge.
-
-Testai vykdomi Supabase SQL Editor aplinkoje, naudojant
-reikalingus duomenų bazėje esančius įrašus.
-
-Duomenis modifikuojantys testai vykdomi transakcijose,
-kurios užbaigiamos ROLLBACK operacija.
-
-Rekomenduojama naudoti atskirą testavimo duomenų bazę.
-
-### Testavimo rezultatai
-
-2026-11-28 užfiksuoti šie rezultatai:
-
-| Testavimo kategorija | Atlikta | Sėkminga |
-| --- | ---: | ---: |
-| Rekomendacijų algoritmas | 35 | 35 |
-| CRON autentifikacija | 10 | 10 |
-| RLS skaitymo izoliacija | 9 | 9 |
-| RLS modifikavimo izoliacija | 8 | 8 |
-| Anoniminė prieiga | 7 | 7 |
-| Rekomendacijų RPC funkcijos | 5 | 5 |
-| Telegram tokenų apsauga | 5 | 5 |
-| HTTP prieigos kontrolė | 6 | 6 |
-| Iš viso | 85 | 85 |
-
-TypeScript tipų tikrinimas ir produkcinės versijos build
-operacija taip pat atlikti sėkmingai.
-
-Išsamesnė testavimo metodika ir apribojimai pateikiami
-[testavimo dokumentacijoje](docs/TESTING.md).
-
-## Kursinio darbo metu atlikti pakeitimai
-
-- Centralizuotas degalinių rekomendacijų algoritmas.
-- Patobulintas daugiakriteris rekomendacijų modelis.
-- Centralizuotas kainų ir atstumų normalizavimas.
-- Įtrauktas kainų duomenų aktualumo kriterijus.
-- Realizuotas rekomendacijų įverčių paaiškinamumas.
-- Sugriežtinta rekomendacijų kandidatų validacija.
-- Patobulinta naudotojų duomenų izoliacija.
-- Apribotos duomenų bazės prieigos privilegijos.
-- Sustiprinta Telegram paskyros susiejimo apsauga.
-- Centralizuota periodinių užduočių autentifikacija.
-- Izoliuoti administraciniai LEA pranešimai.
-- Sukurti automatiniai ir integraciniai testai.
-
-## Žinomi apribojimai
-
-- PostGIS sisteminių objektų privilegijos nėra visiškai
-  apribotos dėl jų administracinės nuosavybės.
-- Serverio duomenų bazės operacijoms naudojamas privilegijuotas
-  PostgreSQL prisijungimas.
-- Lygiagrečiai vykdomos periodinės užduotys gali sukelti
-  pasikartojančius pranešimus.
-- Realus Telegram pranešimų pristatymas kursinio darbo
-  testavimo metu nebuvo patikrintas.
-- Telegram tokenai yra vienkartiniai, tačiau neturi atskiro
-  galiojimo termino.
-- SQL integracinių testų rezultatai priklauso nuo duomenų
-  bazėje esančių įrašų ir kainų aktualumo.
-- Automatinio degalų kainų atnaujinimo infrastruktūra
-  nėra visiškai atkurta.
-- Geokodavimo paslaugai reikalinga veikianti išorinė
-  infrastruktūra.
-- Numatytieji rekomendacijų kriterijų svoriai parinkti projektavimo metu,
-  neatliekant naudotojų preferencijų tyrimo.
-- Neatnaujinus kainų ilgiau nei septynias dienas,
-  sistema gali negrąžinti tinkamų rekomendacijų.
-- Atlikti testai neapima visų galimų sistemos veikimo
-  ir saugumo scenarijų.
-
-## Diegimo būsena
-
-Galutiniai III etapo aplikacijos pakeitimai realizuoti coursework-stage-3
-Git šakoje ir patikrinti lokalioje aplinkoje.
-
-Dalis duomenų bazės migracijų jau pritaikyta naudojamoje
-Supabase duomenų bazėje.
-
-Atnaujinta aplikacijos versija dar nėra įdiegta į produkcinę
-Vercel aplinką.
-
-Kadangi duomenų bazės prieigos privilegijos jau pakeistos,
-ankstesnės aplikacijos versijos pranešimų istorijos įrašymo
-funkcionalumas gali veikti netinkamai.
-
-Prieš diegiant būtina patikrinti aplinkos kintamuosius,
-duomenų bazės migracijų suderinamumą ir išorinių integracijų
-veikimą.
-
-## Papildoma dokumentacija
-
-- [Sistemos architektūra](docs/ARCHITECTURE.md)
-- [Rekomendacijų algoritmas](docs/RECOMMENDATION.md)
-- [Sistemos testavimas](docs/TESTING.md)
-## II etapo demonstracijos scenarijus
-
-Paleidus sistemą komanda `npm run dev`, naršyklėje atidaromas
-`http://localhost:3000/alerts` puslapis ir prisijungiama prie sistemos.
-
-### Pagrindinės funkcijos demonstravimas
-
-1. Pasirenkamas kuro tipas.
-2. Nurodoma maksimali priimtina kuro kaina.
-3. Pasirenkamas rekomendavimo režimas.
-4. Nustatomas maksimalus atstumas ir naudotojo vieta.
-5. Sukuriamas alertas.
-6. Sistema atrenka tinkamas degalines, apskaičiuoja rekomendaciją
-   ir pateikia rezultatą naudotojo sąsajoje.
-
-Rekomendacijos kortelėje pateikiamas degalinės pavadinimas,
-adresas, kuro kaina, atstumas, kainos atnaujinimo laikas
-ir nuoroda į Google Maps.
-
-Best match režime papildomai pateikiami kriterijų svoriai,
-normalizuoti kriterijų įverčiai ir bendras rekomendacijos balas.
-
-Jeigu tinkamų degalinių nėra, sistema pateikia informacinį
-pranešimą ir negeneruoja kriterijų neatitinkančios rekomendacijos.
-
-### Demonstraciniai scenarijai
-
-| Kuro tipas | Kaina iki | Režimas | Atstumas |
-|---|---:|---|---:|
-| Benzinas 95 | 1.800 EUR/l | Best match | 30 km |
-| Benzinas 95 | 1.800 EUR/l | Arčiausiai | 30 km |
-| Benzinas 95 | 0.500 EUR/l | Best match | 30 km |
-| Dyzelinas | 2.500 EUR/l | Pigiausiai | 20 km |
-
-Rezultatai priklauso nuo naudotojo vietos ir aktualių
-degalų kainų duomenų bazėje.
-
-### Multi-Tenancy demonstravimas
-
-Naudojamos dvi atskiros naudotojų paskyros. Pirmoji paskyra
-atidaroma įprastame naršyklės lange, antroji – privačiame lange.
-
-Abiejose paskyrose sukuriami skirtingi alertai. Patikrinama,
-kad kiekvienas naudotojas mato tik savo alertus ir rekomendacijas.
-
-Telegram susiejimas nėra būtinas rekomendacijoms svetainėje gauti.
-
-## III etapo funkcionalumas
-
-III etape realizuota:
-
-- Naudotojo ir administratoriaus rolės.
-- Administracinio API prieigos kontrolė.
-- Individualūs rekomendacijų kriterijų svoriai.
-- Individualių nustatymų izoliacija naudojant RLS.
-- Autentifikuotas stateless REST API.
-- Aplikacijos konteinerizacija naudojant Docker Compose.
-
-Individualūs svoriai saugomi user_preferences lentelėje.
-Kiekvieno kriterijaus reikšmė gali būti nuo 0 iki 100,
-o visų trijų kriterijų suma turi būti lygi 100.
-
-Nustatymai taikomi Best match rekomendavimo režimui.
-
-## Paleidimas naudojant Docker
-
-### Pradinis paruošimas
-
-- Įdiegti Docker Desktop su Docker Compose.
-- Paleisti Docker Engine.
-- Paruošti Supabase duomenų bazę ir pritaikyti migracijas.
-- Sukurti .env.local pagal .env.local.example.
-- Įrašyti reikalingus aplinkos kintamuosius.
-- Supabase Auth nustatymuose leisti lokalų autentifikacijos callback adresą.
-- Užtikrinti, kad 3000 portas būtų laisvas.
-
-### Paleidimo komanda
-
-```bash
-docker compose --env-file .env.local up --build
-```
-
-Sistema pasiekiama http://localhost:3000.
-
-Konteineryje naudojama Node.js 24.18.0 Linux aplinka.
-Aplikacija vykdoma neprivilegijuoto node naudotojo teisėmis.
-
-Viešieji Supabase aplinkos kintamieji perduodami
-kompiliavimo metu. Slapti serverio kintamieji
-perduodami konteinerio paleidimo metu.
-
-.env.local failas neįtraukiamas į Docker image.
-
-Duomenų bazė ir autentifikacijos infrastruktūra
-veikia Supabase debesijoje.
-
-### Sustabdymas
-
-```bash
-docker compose --env-file .env.local down
-```
-
-## III etapo testavimo rezultatai
-
-2026-12-03 atlikti bandymai:
+2026-12-03:
 
 | Testavimo kategorija | Atlikta | Sėkminga |
 | --- | ---: | ---: |
@@ -551,63 +342,42 @@ docker compose --env-file .env.local down
 | CRON autentifikacija | 10 | 10 |
 | Naudotojų rolės | 10 | 10 |
 | Individualių svorių validacija | 13 | 13 |
-| Iš viso automatinių testų | 68 | 68 |
-| Individualių nustatymų RLS testai | 4 | 4 |
-| REST API praktiniai scenarijai | 6 | 6 |
+| LEA CSV apdorojimas | 12 | 12 |
+| **Iš viso** | **80** | **80** |
 
-Automatiniai testai paleidžiami komanda:
+Papildomai atliekami duomenų bazės izoliacijos,
+HTTP prieigos kontrolės ir funkciniai testai.
 
-```bash
-npm test
+SQL testai saugomi `db/tests/` kataloge.
+
+HTTP saugumo testai paleidžiami veikiant aplikacijai:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/test-http-security.ps1
 ```
 
-Individualių nustatymų izoliacijos testas:
+Duomenų bazės testams rekomenduojama naudoti atskirą
+testavimo aplinką.
 
-db/tests/preferences-isolation.sql
+## Žinomi apribojimai
 
-Prieš vykdant SQL testą būtina nurodyti dviejų
-testavimo paskyrų identifikatorius.
-
-Docker image sukūrimas truko 84,8 sekundės.
-Next.js serveris konteineryje pasiruošė per 158 ms.
-Patvirtinta Node.js versija ir neprivilegijuotas naudotojas.
-
-## III etapo demonstracijos scenarijus
-
-1. Paleisti sistemą naudojant Docker Compose.
-2. Prisijungti su dviem atskiromis paskyromis.
-3. Parodyti atskirus naudotojų alertus.
-4. Sukurti Best match rekomendavimo taisyklę.
-5. Pakeisti individualius rekomendacijų svorius.
-6. Parodyti nustatymų poveikį rekomendacijai.
-7. Patikrinti, kad kitos paskyros nustatymai nepasikeitė.
-8. Pademonstruoti administratoriaus prieigos kontrolę.
-9. Pademonstruoti GET ir PUT /api/preferences.
-10. Paleisti automatinius ir duomenų izoliacijos testus.
-
-## III etapo dokumentacija
-
-- [Galutinė architektūra](docs/ARCHITECTURE.md)
-- [Kokybės atributų patikrinimas](docs/QUALITY_ATTRIBUTES.md)
-- [Testavimo metodika ir rezultatai](docs/TESTING.md)
-- [Rekomendacijų algoritmas](docs/RECOMMENDATION.md)
-
-## Papildomi III etapo apribojimai
-
+- Kainų aktualumas priklauso nuo naujausių LEA duomenų importavimo.
+- Automatinio kainų atnaujinimo infrastruktūra nėra visiškai atkurta.
+- Neatpažintos degalinės importavimo metu automatiškai nesukuriamos.
+- Adresų paieškai reikalinga veikianti Photon infrastruktūra.
+- Atstumas iki degalinės skaičiuojamas tiesia linija.
 - Administratoriaus rolė nustatoma pagal ADMIN_EMAIL.
-- Administracinio importavimo užklausų dažnio ribojimas
-  naudoja konkretaus serverio proceso atmintį.
-- Stateless principas demonstruojamas individualių
-  nustatymų REST API.
-- Konteinerizuotai aplikacijai reikalingas interneto
-  ryšys su Supabase.
-- Telegram pranešimų veikimas su individualiais
-  rekomendacijų svoriais atskirai dar nepatikrintas.
-## Naujausias testavimo rezultatas
+- Užklausų dažnio ribojimas naudoja serverio proceso atmintį.
+- Telegram susiejimo tokenai neturi atskiro galiojimo termino.
+- Lygiagrečios periodinės užduotys gali sukelti pasikartojančius pranešimus.
+- Telegram pranešimai su individualiais svoriais dar nėra atskirai patikrinti.
+- Serverio duomenų bazės operacijoms naudojamas privilegijuotas prisijungimas.
+- PostGIS sisteminių objektų privilegijos nėra visiškai apribotos.
+- Atlikti testai neapima visų galimų veikimo ir saugumo scenarijų.
 
-2026-12-03: npm test - 80/80 PASS.
+## Papildoma dokumentacija
 
-LEA importas palaiko bendrus istorinius CSV failus.
-Naujausios kainos atrenkamos automatiskai narsykleje,
-o serveris papildomai validuoja importuojamus duomenis.
-
+- [Sistemos architektūra](docs/ARCHITECTURE.md)
+- [Rekomendacijų algoritmas](docs/RECOMMENDATION.md)
+- [Kokybės atributai](docs/QUALITY_ATTRIBUTES.md)
+- [Testavimo metodika ir rezultatai](docs/TESTING.md)

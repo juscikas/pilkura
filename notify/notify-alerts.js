@@ -1,7 +1,7 @@
 ﻿/**
  * PILK — notify-alerts.js
  * ============================================================
- * Paleidžiamas KASDIEN po daily-update.js (kai kainos jau atnaujintos).
+ * Paleidžiamas periodiškai po degalų kainų atnaujinimo.
  *
  * Logika:
  * 1. Kiekvienam AKTYVIAM alertui randam KVALIFIKUOJANČIAS stoteles:

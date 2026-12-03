@@ -1,9 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies (be pasvirojo brūkšnio priekyje -> galioja VISUOSE aplankuose,
-# t.y. /node_modules, notify/node_modules, telegram-bot/node_modules)
+# Dependencies
 node_modules/
-/.pnp
+.pnp
 .pnp.*
 .yarn/*
 !.yarn/patches
@@ -11,36 +8,39 @@ node_modules/
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
+# Testing
+/coverage/
 
-# next.js
+# Next.js
 /.next/
 /out/
+/build/
 
-# production
-/build
-
-# misc
-.DS_Store
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.local.example
 *.pem
+*.key
 
-# debug
+# Debug logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (galioja visur — root, notify/, telegram-bot/ ir t.t.)
-.env
-.env.local
-.env.*.local
-notify/.env
-telegram-bot/.env
+# Vercel
+.vercel/
 
-# vercel
-.vercel
-
-# typescript
+# TypeScript
 *.tsbuildinfo
 next-env.d.ts
+
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
