@@ -1,3 +1,4 @@
+﻿import { isAdmin } from "@/lib/auth/roles";
 import { createServerClient } from "@supabase/ssr";
 import { type NextRequest, NextResponse } from "next/server";
 // Server Components negali patys atsinaujinti auth token'o, tai šis
@@ -47,7 +48,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (isAdminRoute && user && user.email !== process.env.ADMIN_EMAIL) {
+  if (isAdminRoute && user && !isAdmin(user)) {
     // Prisijungęs, bet NE administratorius — nukreipiam į pagrindinį
     // puslapį, ne į /login (nes jis JAU prisijungęs, tiesiog neturi
     // teisių šitam konkrečiam kelyje).

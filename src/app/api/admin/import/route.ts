@@ -1,3 +1,5 @@
+﻿import { createClient } from "@/lib/supabase/server";
+import { isAdmin } from "@/lib/auth/roles";
 import { NextResponse } from "next/server";
 import { Client } from "pg";
 import { timingSafeEqual } from "crypto";
@@ -98,6 +100,27 @@ function isRateLimited(ip: string): boolean {
 export const maxDuration = 60;
 
 export async function POST(request: Request) {
+  const supabase = await createClient();
+
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return NextResponse.json(
+      { error: "Authentication required" },
+      { status: 401 }
+    );
+  }
+
+  if (!isAdmin(user)) {
+    return NextResponse.json(
+      { error: "Administrator role required" },
+      { status: 403 }
+    );
+  }
+
   const ip =
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ??
     request.headers.get("x-real-ip") ??
