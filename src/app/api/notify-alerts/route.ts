@@ -1,4 +1,4 @@
-﻿import { isCronAuthorized } from "@/lib/security/cron-auth";
+import { isCronAuthorized } from "@/lib/security/cron-auth";
 import { NextResponse } from "next/server";
 import { Client } from "pg";
 import { pickWinner } from "@/lib/recommendation/recommend";
@@ -95,8 +95,6 @@ function formatMessage(winner: Candidate) {
   );
 }
 
-// Įrašo/atnaujina "heartbeat" — watchdog scriptas Hetzner serveryje
-// šitą lentelę tikrina, kad žinotų, ar šis cron darbas realiai veikia.
 async function recordHeartbeat(
   client: Client,
   jobName: string,
@@ -188,9 +186,6 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ sent, skippedUnchanged, skippedNoTelegram });
   } catch (err) {
-    // Užsirašom klaidą heartbeat lentelėje PRIEŠ metant toliau — kad
-    // watchdog scriptas iškart pamatytų 'error' statusą, ne tik senstantį
-    // last_run_at.
     try {
       await recordHeartbeat(
         client,
@@ -199,9 +194,6 @@ export async function GET(request: Request) {
         err instanceof Error ? err.message : String(err)
       );
     } catch {
-      // Jei net heartbeat įrašymas nepavyksta (pvz. DB visai nepasiekiama),
-      // nieko daugiau padaryti negalime čia — watchdog tai pamatys kaip
-      // "seną" last_run_at.
     }
     throw err;
   } finally {

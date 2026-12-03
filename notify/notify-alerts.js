@@ -1,4 +1,4 @@
-﻿/**
+/**
  * PILK — notify-alerts.js
  * ============================================================
  * Paleidžiamas periodiškai po degalų kainų atnaujinimo.
@@ -43,10 +43,6 @@ const FUEL_LABELS = {
   lpg: "Dujos (LPG)",
 };
 
-// ------------------------------------------------------------
-// 1) KANDIDATŲ UŽKLAUSA — visos (alertas, stotelė) poros, kurios
-//    atitinka atstumo/kainos/brand filtrus.
-// ------------------------------------------------------------
 const CANDIDATES_QUERY = `
   select
     a.id            as alert_id,
@@ -80,13 +76,7 @@ const CANDIDATES_QUERY = `
     and (a.brand is null or s.company = a.brand)
 `;
 
-// ------------------------------------------------------------
-// 2) IŠ KANDIDATŲ SĄRAŠO PARENKAM LAIMĖTOJĄ PAGAL match_mode
-// ------------------------------------------------------------
 
-// ------------------------------------------------------------
-// 3) AR ŠIAM ALERTUI JAU SIŲSTA ŠIANDIEN?
-// ------------------------------------------------------------
 async function alreadyNotifiedToday(client, alertId) {
   const { rows } = await client.query(
     `select 1 from notifications_log
@@ -97,9 +87,6 @@ async function alreadyNotifiedToday(client, alertId) {
   return rows.length > 0;
 }
 
-// ------------------------------------------------------------
-// 4) TELEGRAM ŽINUTĖS SIUNTIMAS
-// ------------------------------------------------------------
 async function sendTelegramMessage(chatId, text) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   if (!token) {
@@ -134,9 +121,6 @@ function formatMessage(winner) {
   );
 }
 
-// ------------------------------------------------------------
-// MAIN
-// ------------------------------------------------------------
 async function main() {
   const client = new Client({ connectionString: process.env.DATABASE_URL });
   await client.connect();
@@ -144,7 +128,6 @@ async function main() {
   try {
     const { rows: candidates } = await client.query(CANDIDATES_QUERY);
 
-    // Grupuojam kandidatus pagal alert_id.
     const byAlert = new Map();
     for (const row of candidates) {
       if (!byAlert.has(row.alert_id)) byAlert.set(row.alert_id, []);
@@ -176,7 +159,6 @@ async function main() {
         continue;
       }
 
-      // Ar vartotojas susiejęs Telegram?
       const { rows: linkRows } = await client.query(
         `select chat_id from telegram_links
          where user_id = $1 and chat_id is not null`,
@@ -194,9 +176,6 @@ async function main() {
       }
 
       if (!chatId) {
-        // Telegram dar nesusietas — nerašom į notifications_log, kad
-        // rytoj scriptas vėl pabandytų (kai vartotojas galbūt jau
-        // bus susiejęs Telegram).
         skippedNoTelegram++;
         continue;
       }

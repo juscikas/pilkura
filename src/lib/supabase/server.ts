@@ -1,10 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 
-// Naudojamas Server Components, Server Actions ir Route Handlers.
-// Server Components negali RAŠYTI cookies, tik skaityti — todėl
-// setAll gaubtas try/catch: klaida čia tikėtina ir nekenksminga,
-// nes middleware.ts pasirūpina token atnaujinimu.
 export async function createClient() {
   const cookieStore = await cookies();
 

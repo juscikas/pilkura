@@ -73,9 +73,6 @@ function rankCandidates(
   });
 }
 
-// ============================================
-// ORIGINAL FUNCTIONALITY
-// ============================================
 
 test("returns null when no candidates exist", () => {
   assert.equal(pickWinner([]), null);
@@ -201,9 +198,6 @@ test("does not mutate the original candidate array", () => {
   assert.deepEqual(stations, original);
 });
 
-// ============================================
-// FRESHNESS VALIDATION
-// ============================================
 
 test("rejects outdated fuel prices", () => {
   const stations = [
@@ -340,9 +334,6 @@ test("rejects missing timestamps in every recommendation mode", () => {
   }
 });
 
-// ============================================
-// DATA VALIDATION
-// ============================================
 
 test("rejects zero and negative prices", () => {
   const stations = [
@@ -391,9 +382,6 @@ test("rejects invalid maximum price age", () => {
   }
 });
 
-// ============================================
-// WEIGHTED RECOMMENDATION
-// ============================================
 
 test("custom weights can prioritize distance", () => {
   const stations = [
@@ -451,9 +439,6 @@ test("rejects invalid recommendation weights", () => {
   );
 });
 
-// ============================================
-// RANKING AND EXPLAINABILITY
-// ============================================
 
 test("returns candidates ordered by recommendation score", () => {
   const stations = [

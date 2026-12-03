@@ -1,17 +1,3 @@
-// geocode-pipeline.js
-// VIENAS, PATIKIMAS geokodavimo modulis naujoms degalinėms.
-// Sujungia visas strategijas, kurias ištobulinome per duomenų valymą:
-//   1. Tiksli gatvė (apribota atstumu nuo savivaldybės — apsauga nuo
-//      to paties gatvės pavadinimo kitame mieste, kaip įvyko su Jozita/Šiauliais)
-//   2. Kaimo/miestelio pavadinimo atpažinimas (kilmininkas -> vardininkas)
-//   3. Gatvės paieška TAME kaime (siauras spindulys)
-//   4. To paties tinklo degalinė netoliese (net jei OSM įraše nėra adreso)
-//   5. Savivaldybės centras (paskutinė atsarga)
-//
-// Naudojimas (iš kito scripto):
-//   const { geocodeStation } = require('./geocode-pipeline.js');
-//   const result = geocodeStation(company, address, muniCentroid, osmFuel, osmPlaces);
-//   // result = { lat, lng, quality }  — quality: exact | village | municipality
 
 function haversine(lat1, lng1, lat2, lng2) {
   const R = 6371, toRad = (x) => (x * Math.PI) / 180;
@@ -41,7 +27,6 @@ function leaStreetHouse(address) {
   return null;
 }
 
-// kaimo/miestelio pavadinimo ištraukimas + kilmininko->vardininko kandidatai
 function extractSettlement(address) {
   const first = address.split(",")[0].trim();
   const m = first.match(/^(.*?)\s+k\.?$/i);
@@ -73,7 +58,6 @@ function geocodeStation(company, address, muniCentroid, osmFuel, osmPlaces) {
   const sh = leaStreetHouse(address);
   const bn = normBrand(company);
 
-  // --- 1) Tiksli gatvė, apribota atstumu nuo savivaldybės ---
   if (sh) {
     const candidates = osmFuel.filter((o) => {
       if (!o.street) return false;
@@ -81,14 +65,12 @@ function geocodeStation(company, address, muniCentroid, osmFuel, osmPlaces) {
       if (!matchStreet) return false;
       return haversine(muniCentroid.lat, muniCentroid.lng, o.lat, o.lng) < SAFE_RADIUS;
     });
-    // pirmenybė tikslų namo nr. atitikimui
     const exact = candidates.find((o) => normHouse(o.house) === sh.house);
     const byNum = candidates.find((o) => houseNum(o.house) === houseNum(sh.house));
     const chosen = exact || byNum || (candidates.length === 1 ? candidates[0] : null);
     if (chosen) return { lat: chosen.lat, lng: chosen.lng, quality: "exact" };
   }
 
-  // --- 2) Kaimo/miestelio pavadinimas ---
   const settlementRaw = extractSettlement(address);
   const cands = nominativeCandidates(settlementRaw);
   let villagePoint = null;
@@ -110,7 +92,6 @@ function geocodeStation(company, address, muniCentroid, osmFuel, osmPlaces) {
   }
 
   if (villagePoint) {
-    // --- 2a) gatvė TAME kaime (siauras 12km spindulys) ---
     if (sh) {
       const nearby = osmFuel.filter(
         (o) => o.street && normStreet(o.street) === sh.street && haversine(villagePoint.lat, villagePoint.lng, o.lat, o.lng) < 12
@@ -120,7 +101,6 @@ function geocodeStation(company, address, muniCentroid, osmFuel, osmPlaces) {
         return { lat: nearby[0].lat, lng: nearby[0].lng, quality: "exact" };
       }
     }
-    // --- 2b) tas pats tinklas netoli kaimo (6km) ---
     if (bn) {
       const brandNearby = osmFuel.filter((o) => {
         const ob = normBrand(o.brand || o.name);
@@ -135,7 +115,6 @@ function geocodeStation(company, address, muniCentroid, osmFuel, osmPlaces) {
     return { lat: villagePoint.lat, lng: villagePoint.lng, quality: "village" };
   }
 
-  // --- 3) tas pats tinklas netoli savivaldybės centro (6km) ---
   if (bn) {
     const brandNearby = osmFuel.filter((o) => {
       const ob = normBrand(o.brand || o.name);
@@ -148,7 +127,6 @@ function geocodeStation(company, address, muniCentroid, osmFuel, osmPlaces) {
     }
   }
 
-  // --- 4) atsarga: savivaldybės centras ---
   return { lat: muniCentroid.lat, lng: muniCentroid.lng, quality: "municipality" };
 }
 

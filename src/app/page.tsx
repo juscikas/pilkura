@@ -43,7 +43,6 @@ export default async function HomePage() {
 
   return (
     <main className="flex min-h-screen flex-col">
-      {/* Nav */}
       <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-6 py-6">
         <Link
           href="/"
@@ -71,7 +70,6 @@ export default async function HomePage() {
         </div>
       </header>
 
-      {/* Hero */}
       <section className="mx-auto w-full max-w-3xl px-6 pb-16 pt-8 text-center sm:pt-16">
         <h1 className="text-4xl font-bold tracking-tight text-ink sm:text-6xl">
           Pigiausias kuras
@@ -85,7 +83,6 @@ export default async function HomePage() {
         </p>
       </section>
 
-      {/* Kainos */}
       <section className="mx-auto w-full max-w-5xl px-6 pb-20">
         <div className="grid gap-6 sm:grid-cols-3">
           {(["diesel", "petrol95", "lpg"] as const).map((fuelType) => (
@@ -131,7 +128,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* CTA */}
       {!user && (
         <section className="mx-auto w-full max-w-3xl px-6 pb-24">
           <div className="rounded-2xl border border-edge bg-surface p-8 text-center">
