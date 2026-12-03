@@ -1119,3 +1119,195 @@ kandidatas neatitinka naudotojo nustatytų kriterijų.
 Pateikti rezultatai yra konkretaus testavimo momento
 duomenys. Pasikeitus kainoms, vietai arba duomenų aktualumui,
 rekomendacijos gali pasikeisti.
+
+---
+
+## III etapas – individualūs rekomendavimo kriterijų svoriai
+
+### Individuali konfigūracija
+
+II etape Best match režimas naudojo numatytuosius
+kriterijų svorius:
+
+- Kaina: 60 %.
+- Atstumas: 30 %.
+- Aktualumas: 10 %.
+
+III etape naudotojams suteikta galimybė individualiai
+keisti šiuos svorius.
+
+Numatytieji svoriai taikomi naudotojams,
+kurie dar neturi išsaugotos konfigūracijos.
+
+### Duomenų saugojimas
+
+Individualūs nustatymai saugomi PostgreSQL
+user_preferences lentelėje.
+
+| Laukas | Paskirtis |
+| --- | --- |
+| user_id | Naudotojo identifikatorius |
+| price_weight | Kainos svoris |
+| distance_weight | Atstumo svoris |
+| freshness_weight | Aktualumo svoris |
+| updated_at | Paskutinio atnaujinimo laikas |
+
+Kiekvienas naudotojas gali turėti vieną individualių
+nustatymų įrašą.
+
+Duomenų izoliacija užtikrinama naudojant
+Row-Level Security politikas.
+
+### Svorių validacija
+
+Realizacijos failas:
+
+src/lib/preferences/weights.ts
+
+Validacijos taisyklės:
+
+- Svoriai turi būti sveikieji skaičiai.
+- Kiekvienas svoris turi būti nuo 0 iki 100.
+- Visų trijų svorių suma turi būti lygi 100.
+
+Funkcija validateWeights tikrina pateiktas reikšmes.
+
+Funkcija toRecommendationWeights konvertuoja
+procentines reikšmes į algoritmui tinkamus svorius.
+
+Pavyzdys:
+
+```typescript
+{
+  price: 70,
+  distance: 20,
+  freshness: 10
+}
+```
+
+Konvertavimo rezultatas:
+
+```typescript
+{
+  price: 0.7,
+  distance: 0.2,
+  freshness: 0.1
+}
+```
+
+### Individualių svorių poveikis
+
+Pateikiamas teorinis pavyzdys su dviem kandidatais,
+turinčiais vienodo aktualumo kainų duomenis.
+
+| Degalinė | Kaina | Atstumas |
+| --- | ---: | ---: |
+| A | 1.50 EUR/l | 10 km |
+| B | 1.55 EUR/l | 1 km |
+
+Normalizuoti kainos ir atstumo įverčiai:
+
+| Degalinė | Kainos įvertis | Atstumo įvertis |
+| --- | ---: | ---: |
+| A | 0 | 1 |
+| B | 1 | 0 |
+
+Naudotojas A nustato kainos prioritetą:
+
+- Kaina: 100 %.
+- Atstumas: 0 %.
+- Aktualumas: 0 %.
+
+Rezultatas:
+
+- Degalinės A įvertis: 0.
+- Degalinės B įvertis: 1.
+- Rekomenduojama degalinė A.
+
+Naudotojas B nustato atstumo prioritetą:
+
+- Kaina: 0 %.
+- Atstumas: 100 %.
+- Aktualumas: 0 %.
+
+Rezultatas:
+
+- Degalinės A įvertis: 1.
+- Degalinės B įvertis: 0.
+- Rekomenduojama degalinė B.
+
+Mažesnis bendras įvertis reiškia tinkamesnį kandidatą.
+
+Šis pavyzdys iliustruoja, kaip identiški kandidatai
+gali būti skirtingai įvertinti priklausomai nuo
+individualios naudotojo konfigūracijos.
+
+Tai skaičiavimo pavyzdys, o ne realių degalinių
+kainų matavimo rezultatas.
+
+### Integracija į sistemą
+
+Individualūs kriterijų svoriai perduodami
+esamam rekomendacijų algoritmui.
+
+| Failas | Paskirtis |
+| --- | --- |
+| src/lib/preferences/weights.ts | Svorių validacija ir konvertavimas |
+| src/lib/preferences/server.ts | Nustatymų gavimas ir išsaugojimas |
+| src/app/alerts/PreferencesForm.tsx | Nustatymų keitimo sąsaja |
+| src/app/alerts/preferences-actions.ts | Nustatymų išsaugojimo Server Action |
+| src/app/alerts/page.tsx | Individualizuotos rekomendacijos gavimas |
+| src/app/alerts/actions.ts | Rekomendacija kuriant taisyklę |
+| src/app/api/preferences/route.ts | Individualių nustatymų REST API |
+| src/app/api/notify-alerts/route.ts | Periodinės individualizuotos rekomendacijos |
+| notify/notify-alerts.js | Atskiras periodinių pranešimų skriptas |
+
+Rekomendacijų algoritmas išlieka centralizuotas:
+
+src/lib/recommendation/recommend.ts
+
+Nekuriamas atskiras algoritmas kiekvienam naudotojui.
+Keičiami tik algoritmui perduodami parametrai.
+
+### Rekomendavimo režimų nepriklausomumas
+
+Individualūs kriterijų svoriai naudojami
+Best match režime.
+
+Cheapest režime pagrindiniu kriterijumi išlieka kaina.
+
+Closest režime pagrindiniu kriterijumi išlieka atstumas.
+
+Visuose režimuose išlaikomas netinkamų ir pasenusių
+kandidatų filtravimas.
+
+### Testavimas
+
+Individualių svorių testavimo failas:
+
+src/lib/preferences/weights.test.ts
+
+Rekomendacijų algoritmo testavimo failas:
+
+src/lib/recommendation/recommend.test.ts
+
+2026-12-03 testavimo rezultatai:
+
+- Rekomendacijų algoritmo testai: 35/35.
+- Individualių svorių testai: 13/13.
+- Visi projekto automatiniai testai: 68/68.
+
+Individualių svorių perdavimas integruotas ir į
+periodinių Telegram pranešimų logiką, tačiau
+atskiras praktinis šios integracijos bandymas
+dar neatliktas.
+
+### Išvada
+
+III etape rekomendacijų algoritmas papildytas
+individualia naudotojų konfigūracija nekeičiant
+pagrindinės kandidatų vertinimo architektūros.
+
+Toks sprendimas leidžia išlaikyti bendrą
+rekomendavimo logiką ir kartu pritaikyti
+rekomendacijas skirtingiems naudotojų poreikiams.

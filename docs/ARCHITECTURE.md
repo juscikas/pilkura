@@ -1,888 +1,573 @@
-# pilKura – sistemos architektūra
+﻿# pilKura – galutinės sistemos architektūros dokumentas
 
-## 1. Sistemos paskirtis
+Programų sistemų projektavimas
+Kursinio darbo III dalis
+2026-12-03
 
-pilKura yra internetinė degalų kainų stebėjimo ir personalizuotų
-rekomendacijų sistema, skirta Lietuvos degalinių kainų analizei.
+## 1. Projekto aprašymas
 
-Sistema leidžia naudotojams nustatyti individualius degalų
-paieškos kriterijus ir gauti pranešimus, kai randama jų
-poreikius atitinkanti degalinė.
+pilKura – internetinė degalų kainų palyginimo ir degalinių rekomendavimo sistema.
 
-Pagrindiniai rekomendavimo kriterijai yra degalų kaina,
-geografinis atstumas ir kainų duomenų aktualumas.
+Sistema padeda naudotojams pasirinkti tinkamiausią degalinę pagal degalų kainą, atstumą ir kainos duomenų aktualumą.
 
-Kursinio darbo metu tobulinama anksčiau sukurta sistema,
-centralizuojant rekomendacijų algoritmą, stiprinant naudotojų
-duomenų izoliaciją ir realizuojant papildomus prieigos
-kontrolės bei testavimo mechanizmus.
+Naudotojai gali kurti individualias rekomendavimo taisykles, nustatyti pageidaujamą degalų rūšį, maksimalią kainą, paieškos spindulį ir rekomendavimo režimą.
 
-## 2. Bendroji sistemos architektūra
+III etape sistema papildyta individualiais rekomendavimo kriterijų svoriais, naudotojų rolėmis, stateless REST API ir Docker konteinerizacija.
 
-Sistema realizuota naudojant modulinę klientas–serveris
-architektūrą.
+## 2. Projektavimas galutinėje sistemoje
 
-Pagrindiniai sistemos komponentai:
+### 2.1. Naudotojo veiksmas
 
-- Naudotojo sąsaja.
-- Aplikacijos serveris.
-- Autentifikacijos infrastruktūra.
-- Reliacinė duomenų bazė.
-- Rekomendacijų algoritmas.
-- Periodinių užduočių vykdymo mechanizmas.
-- Išorinių paslaugų integracijos.
+Nagrinėjamas scenarijus – individualizuotos degalinės rekomendacijos gavimas naudojant Best match režimą.
 
-Naudotojo sąsaja ir aplikacijos serveris realizuoti viename
-Next.js projekte, naudojant App Router architektūrą.
+Prisijungęs naudotojas nustato:
 
-Rekomendacijų algoritmas atskirtas nuo naudotojo sąsajos,
-duomenų bazės užklausų ir pranešimų siuntimo logikos.
-
-### 2.1. Sistemos komponentų diagrama
-
-```mermaid
-flowchart TD
-    U[Naudotojas] --> UI[Next.js naudotojo sąsaja]
-    A[Administratorius] --> UI
-
-    UI --> SERVER[Server Actions ir API Routes]
-    UI --> AUTH[Supabase Auth]
-
-    SERVER --> AUTH
-    SERVER --> DB[(PostgreSQL ir PostGIS)]
-    SERVER --> REC[Rekomendacijų modulis]
-
-    CRON[Periodinės užduotys] --> SERVER
-    WORKER[Pranešimų skriptas] --> DB
-    WORKER --> REC
-
-    SERVER --> TG[Telegram Bot API]
-    WORKER --> TG
-
-    LEA[LEA kainų duomenys] --> SERVER
-    SERVER --> GEO[Photon geokodavimo paslauga]
-```
-
-## 3. Sistemos sluoksniai
-
-### 3.1. Naudotojo sąsajos sluoksnis
-
-Naudotojo sąsaja realizuota naudojant React, Next.js
-ir Tailwind CSS technologijas.
-
-Pagrindinės naudotojo sąsajos funkcijos:
-
-- Degalų kainų peržiūra.
-- Naudotojo autentifikacija.
-- Individualių paieškos taisyklių kūrimas.
-- Esamų taisyklių peržiūra ir valdymas.
-- Telegram paskyros susiejimas.
-- Administracinis kainų duomenų importavimas.
-
-Naudotojo sąsajos komponentai saugomi src/app kataloge.
-
-### 3.2. Aplikacijos logikos sluoksnis
-
-Aplikacijos logika realizuota naudojant Next.js Server Actions
-ir API Routes.
-
-Šis sluoksnis atsakingas už:
-
-- Naudotojų veiksmų apdorojimą.
-- Įvesties duomenų validaciją.
-- Prieigos teisių tikrinimą.
-- Duomenų bazės užklausų vykdymą.
-- Rekomendacijų algoritmo iškvietimą.
-- Pranešimų siuntimą.
-- Išorinių paslaugų integraciją.
-
-### 3.3. Rekomendacijų sluoksnis
-
-Rekomendacijų algoritmas realizuotas kaip nepriklausomas
-TypeScript modulis:
-
-src/lib/recommendation/
-
-Modulį sudaro:
-
-| Failas | Paskirtis |
-| --- | --- |
-| types.ts | Duomenų tipai ir algoritmo konfigūracija |
-| recommend.ts | Kandidatų validacija, vertinimas ir rikiavimas |
-| recommend.test.ts | Automatiniai algoritmo testai |
-
-Modulis tiesiogiai neatlieka duomenų bazės užklausų ir
-nesiunčia pranešimų.
-
-Jam perduodamas rekomendacijų kandidatų sąrašas, pagal kurį
-apskaičiuojami kriterijų įverčiai ir parenkamas tinkamiausias
-kandidatas.
-
-Toks sprendimas sumažina programinio kodo dubliavimą ir
-leidžia algoritmą testuoti nepriklausomai nuo infrastruktūros.
-
-### 3.4. Duomenų sluoksnis
-
-Duomenų sluoksnis realizuotas naudojant PostgreSQL duomenų
-bazę, talpinamą Supabase infrastruktūroje.
-
-PostGIS plėtinys naudojamas geografinėms koordinatėms
-saugoti ir atstumams tarp geografinių taškų apskaičiuoti.
-
-Duomenų bazėje realizuojami:
-
-- Reliaciniai ryšiai.
-- Pirminiai ir išoriniai raktai.
-- Duomenų validavimo apribojimai.
-- Indeksai.
-- SQL funkcijos.
-- Duomenų bazės pažiūros.
-- Row-Level Security politikos.
-- Prieigos privilegijos.
-
-## 4. Duomenų bazės architektūra
-
-Pradinė duomenų bazės struktūra aprašyta db/schema.sql
-faile.
-
-Vėlesni struktūros pakeitimai realizuojami SQL migracijomis,
-saugomomis db/migrations kataloge.
-
-Pradinis schema.sql failas neatspindi visų vėliau
-produkcinėje duomenų bazėje atliktų pakeitimų.
-
-Toliau aprašoma kursinio darbo metu naudota faktinė
-duomenų bazės struktūra.
-
-### 4.1. Pagrindinės lentelės
-
-| Lentelė | Paskirtis |
-| --- | --- |
-| auth.users | Autentifikuotų naudotojų duomenys |
-| municipalities | Savivaldybių informacija ir koordinatės |
-| stations | Degalinių informacija ir koordinatės |
-| station_prices | Istoriniai degalų kainų duomenys |
-| alerts | Individualios naudotojų paieškos taisyklės |
-| notifications_log | Išsiųstų pranešimų istorija |
-| telegram_links | Naudotojų ir Telegram paskyrų susiejimas |
-| cron_heartbeats | Periodinių užduočių vykdymo būsena |
-| lea_reminder_log | Administracinių LEA pranešimų istorija |
-
-Papildomai naudojama current_prices pažiūra, skirta
-naujausiai kiekvienos degalinės kiekvieno degalų tipo
-kainai gauti.
-
-### 4.2. Esybių ryšių diagrama
-
-```mermaid
-erDiagram
-    USERS ||--o{ ALERTS : owns
-    USERS ||--o| TELEGRAM_LINKS : links
-    USERS o|--o{ STATION_PRICES : reports
-    STATIONS ||--o{ STATION_PRICES : has
-    ALERTS ||--o{ NOTIFICATIONS_LOG : generates
-    STATIONS ||--o{ NOTIFICATIONS_LOG : referenced_by
-
-    USERS {
-        uuid id PK
-    }
-
-    MUNICIPALITIES {
-        bigint id PK
-        text name
-        geography location
-        integer station_count
-    }
-
-    STATIONS {
-        uuid id PK
-        text company
-        text municipality
-        text address
-        geography location
-        text geo_quality
-        text place_id
-    }
-
-    STATION_PRICES {
-        bigint id PK
-        uuid station_id FK
-        text fuel_type
-        numeric price
-        text source
-        uuid reported_by FK
-        timestamptz reported_at
-    }
-
-    ALERTS {
-        uuid id PK
-        uuid user_id FK
-        text fuel_type
-        numeric target_price
-        geography location
-        text location_label
-        numeric max_radius_km
-        text match_mode
-        text brand
-        boolean active
-    }
-
-    NOTIFICATIONS_LOG {
-        bigint id PK
-        uuid alert_id FK
-        uuid station_id FK
-        numeric price
-        timestamptz sent_at
-    }
-
-    TELEGRAM_LINKS {
-        uuid user_id PK, FK
-        uuid link_token UK
-        bigint chat_id
-        timestamptz linked_at
-        timestamptz created_at
-    }
-```
-
-Diagramoje USERS žymi Supabase auth.users lentelę.
-
-Pateikiamos pagrindinės verslo esybės ir jų ryšiai.
-Techniniai laukai bei pagalbinės infrastruktūros lentelės
-diagramoje pateikiami ne visi.
-
-Savivaldybės pavadinimas stations lentelėje saugomas
-tekstiniu municipality lauku, todėl tarp stations ir
-municipalities nėra tiesioginio išorinio rakto ryšio.
-
-### 4.3. Degalinių duomenys
-
-Stations lentelėje saugoma:
-
-- Unikalus degalinės identifikatorius.
-- Degalinės įmonė arba prekės ženklas.
-- Savivaldybė.
-- Adresas.
-- Geografinės koordinatės.
-- Geokodavimo kokybės požymis.
-- Papildomas Google Place ID identifikatorius.
-
-Geografinėms koordinatėms naudojamas PostGIS duomenų tipas:
-
-geography(Point, 4326)
-
-Geografinių užklausų efektyvumui naudojamas GiST indeksas.
-
-### 4.4. Degalų kainų istorija
-
-Station_prices lentelėje saugomos ne tik dabartinės,
-bet ir ankstesnės degalų kainos.
-
-Kiekvienas kainos įrašas susiejamas su konkrečia degaline,
-degalų tipu, duomenų šaltiniu ir kainos pateikimo laiku.
-
-Palaikomi degalų tipai:
-
-- diesel – dyzelinas.
-- petrol95 – benzinas 95.
-- lpg – suskystintos naftos dujos.
-
-Naujausiai kainai gauti naudojama current_prices pažiūra.
-
-Pažiūra realizuota naudojant PostgreSQL DISTINCT ON
-konstrukciją, grupuojant įrašus pagal station_id ir fuel_type
-bei rikiuojant pagal reported_at mažėjančia tvarka.
-
-Kainų istorija išsaugoma, todėl naujas kainos įrašas
-neperrašo ankstesnės kainos.
-
-### 4.5. Individualios paieškos taisyklės
-
-Alerts lentelėje saugomos naudotojų sukurtos individualios
-degalų paieškos taisyklės.
-
-Kiekviena taisyklė turi:
-
-- Naudotojo identifikatorių.
-- Degalų tipą.
-- Maksimalią priimtiną degalų kainą.
-- Naudotojo pasirinktą geografinę vietą.
+- Degalų rūšį.
+- Maksimalią degalų kainą.
+- Geografinę vietą.
 - Maksimalų paieškos spindulį.
 - Rekomendavimo režimą.
-- Pasirinktinį degalinės prekės ženklą.
-- Aktyvumo būseną.
+- Individualius kainos, atstumo ir aktualumo svorius.
 
-Naudotojas gali turėti kelias nepriklausomas paieškos
-taisykles.
+Sistema atrenka tinkamas degalines, apskaičiuoja jų įverčius pagal naudotojo kriterijus ir pateikia tinkamiausią rekomendaciją.
 
-### 4.6. Pranešimų istorija
+Rezultate pateikiamas degalinės pavadinimas, adresas, degalų kaina, atstumas, duomenų atnaujinimo laikas ir rekomendacijos įvertis.
 
-Notifications_log lentelėje saugomi sėkmingai išsiųstų
-pranešimų įrašai.
+Jeigu tinkamų kandidatų nėra, sistema pateikia informaciją, kad rekomendacija nerasta.
 
-Pranešimas susiejamas su paieškos taisykle, degaline,
-degalų kaina ir išsiuntimo laiku.
-
-Pranešimų istorija naudojama siekiant sumažinti
-pasikartojančių pranešimų skaičių.
-
-Skirtinguose pranešimų vykdymo komponentuose naudojamos
-skirtingos pasikartojimų tikrinimo sąlygos.
-
-Sistema negarantuoja, kad lygiagrečiai vykdomos užduotys
-niekada nesukels pasikartojančių pranešimų.
-
-## 5. Multi-Tenancy architektūra
-
-### 5.1. Pasirinktas architektūrinis modelis
-
-Sistemoje naudojamas bendros duomenų bazės ir bendros
-duomenų bazės schemos Multi-Tenancy modelis:
-
-Shared Database, Shared Schema.
-
-Kiekvienas autentifikuotas naudotojas laikomas atskiru
-loginiu sistemos nuomininku (tenant).
-
-Visi naudotojai naudojasi ta pačia aplikacija ir duomenų
-baze, tačiau jų asmeniniai duomenys logiškai izoliuojami.
-
-Naudotojo identifikatorius user_id naudojamas kaip
-nuomininko identifikatorius.
-
-Šis modelis pasirinktas dėl:
-
-- Paprastesnio infrastruktūros administravimo.
-- Mažesnių infrastruktūros sąnaudų.
-- Bendrų degalinių ir kainų duomenų naudojimo.
-- Centralizuoto sistemos atnaujinimo.
-- Galimybės realizuoti izoliaciją duomenų bazės lygmeniu.
-
-### 5.2. Bendri ir individualūs duomenys
-
-Bendri sistemos duomenys:
-
-- Degalinės.
-- Degalų kainos.
-- Savivaldybės.
-
-Individualūs naudotojų duomenys:
-
-- Paieškos taisyklės.
-- Telegram paskyros susiejimo informacija.
-- Pranešimų istorija.
-
-Administraciniai duomenys:
-
-- Periodinių užduočių vykdymo būsena.
-- LEA administracinių pranešimų istorija.
-
-### 5.3. Loginės duomenų izoliacijos diagrama
+### 2.2. Sistemos schema
 
 ```mermaid
 flowchart TD
-    A[Naudotojas A]
-    B[Naudotojas B]
+    U[Naudotojas]
+    UI[Next.js naudotojo sąsaja]
+    AUTH[Supabase Auth]
+    API[Server Actions ir REST API]
+    PREF[Individualių nustatymų modulis]
+    DB[(PostgreSQL ir PostGIS)]
+    RPC[Degalinių kandidatų atranka]
+    REC[Rekomendacijų algoritmas]
+    RESULT[Rekomendacijos atvaizdavimas]
+    CRON[Periodinių pranešimų modulis]
+    TG[Telegram Bot API]
 
-    A --> AUTH[Supabase Auth]
-    B --> AUTH
-
-    AUTH --> RLS[Row-Level Security]
-
-    RLS --> DA[Naudotojo A individualūs duomenys]
-    RLS --> DB[Naudotojo B individualūs duomenys]
-    RLS --> COMMON[Bendri degalinių ir kainų duomenys]
-
-    subgraph DATABASE[Bendra PostgreSQL duomenų bazė]
-        DA
-        DB
-        COMMON
-    end
+    U -->|Paieškos kriterijai ir svoriai| UI
+    UI -->|Užklausa| API
+    API -->|Autentifikacija| AUTH
+    API -->|Naudotojo ID| PREF
+    PREF -->|Individualūs svoriai| DB
+    API -->|Alert ID| RPC
+    RPC -->|Kaina, vieta, spindulys| DB
+    DB -->|Tinkami kandidatai| RPC
+    RPC --> REC
+    PREF -->|Kriterijų svoriai| REC
+    REC -->|Geriausias kandidatas| RESULT
+    RESULT --> U
+    CRON --> DB
+    CRON --> REC
+    CRON --> TG
 ```
 
-RLS mechanizmas nustato, kuriuos individualius įrašus
-gali pasiekti konkretus autentifikuotas naudotojas.
+### 2.3. Komponentų atsakomybės
 
-Diagrama vaizduoja loginį, o ne fizinį duomenų atskyrimą.
-
-### 5.4. Row-Level Security
-
-Row-Level Security leidžia apriboti prieigą prie atskirų
-duomenų bazės lentelių eilučių.
-
-Alerts lentelėje naudotojo identifikatorius lyginamas
-su autentifikuotos sesijos identifikatoriumi.
-
-Pagrindinė nuosavybės tikrinimo sąlyga:
-
-```sql
-auth.uid() = user_id
-```
-
-SELECT, UPDATE ir DELETE operacijoms naudojamos USING
-sąlygos.
-
-INSERT operacijoms naudojama WITH CHECK sąlyga.
-
-Kai UPDATE politikoje nėra atskiros WITH CHECK sąlygos,
-PostgreSQL taiko USING sąlygą ir naujai įrašo būsenai.
-
-Tai neleidžia naudotojui perduoti savo įrašo nuosavybės
-kitam naudotojui tiesiogiai pakeičiant user_id.
-
-### 5.5. Pranešimų istorijos izoliacija
-
-Notifications_log lentelėje nėra tiesioginio user_id lauko.
-
-Pranešimo nuosavybė nustatoma per ryšį su alerts lentele.
-
-Loginis prieigos tikrinimo principas:
-
-```sql
-EXISTS (
-    SELECT 1
-    FROM alerts
-    WHERE alerts.id = notifications_log.alert_id
-      AND alerts.user_id = auth.uid()
-)
-```
-
-Tokiu būdu naudotojas gali peržiūrėti tik savo paieškos
-taisyklėms priklausančią pranešimų istoriją.
-
-Pranešimų istorijos įrašymą atlieka serverio komponentai.
-
-### 5.6. Prieigos teisių matrica
-
-| Objektas | Anoniminis naudotojas | Autentifikuotas naudotojas |
+| Komponentas | Atsakomybė | Realizacijos vieta |
 | --- | --- | --- |
-| stations | Skaitymas | Skaitymas |
-| station_prices | Skaitymas | Skaitymas |
-| municipalities | Skaitymas | Skaitymas |
-| current_prices | Skaitymas | Skaitymas |
-| alerts | Nėra prieigos | Savo įrašų CRUD |
-| notifications_log | Nėra prieigos | Savo istorijos skaitymas |
-| telegram_links | Nėra prieigos | Savo įrašo skaitymas ir ribotas kūrimas |
-| cron_heartbeats | Nėra prieigos | Nėra prieigos |
-| lea_reminder_log | Nėra prieigos | Nėra prieigos |
+| Naudotojo sąsaja | Rekomendavimo taisyklės įvedimas | src/app/alerts/AlertForm.tsx |
+| Nustatymų sąsaja | Individualių kriterijų svorių keitimas | src/app/alerts/PreferencesForm.tsx |
+| Server Actions | Taisyklių kūrimas, keitimas ir trynimas | src/app/alerts/actions.ts |
+| Nustatymų Server Action | Nustatymų išsaugojimas | src/app/alerts/preferences-actions.ts |
+| Autentifikacija | Prisijungusio naudotojo identifikavimas | src/lib/supabase/server.ts |
+| Prieigos kontrolė | Apsaugotų puslapių autorizacija | src/proxy.ts |
+| Rolių modulis | Naudotojo rolės nustatymas | src/lib/auth/roles.ts |
+| REST API | Individualių nustatymų gavimas ir keitimas | src/app/api/preferences/route.ts |
+| Nustatymų modulis | Nustatymų gavimas ir išsaugojimas | src/lib/preferences/server.ts |
+| Svorių validacija | Svorių tikrinimas ir konvertavimas | src/lib/preferences/weights.ts |
+| Kandidatų atranka | Degalinių filtravimas pagal naudotojo kriterijus | db/migrations/alert-candidates-v2.sql |
+| Rekomendacijų modulis | Kandidatų vertinimas ir rikiavimas | src/lib/recommendation/recommend.ts |
+| Rezultatų atvaizdavimas | Rekomendacijų pateikimas naudotojui | src/app/alerts/AlertsList.tsx |
+| Rekomendacijų koordinavimas | Kandidatų ir nustatymų perdavimas algoritmui | src/app/alerts/page.tsx |
+| Periodiniai pranešimai | Automatinis rekomendacijų tikrinimas | src/app/api/notify-alerts/route.ts |
+| Duomenų izoliacija | Individualių nustatymų RLS politikos | db/migrations/user-preferences.sql |
 
-Autentifikuotas naudotojas telegram_links lentelėje gali
-tiesiogiai įrašyti tik savo user_id reikšmę.
+### 2.4. Duomenų kelias
 
-Tokenas ir kiti numatytieji laukai generuojami duomenų
-bazės lygmeniu.
+1. Naudotojas sukuria rekomendavimo taisyklę.
+2. Serveris patikrina naudotojo autentifikaciją.
+3. Rekomendavimo taisyklė išsaugoma alerts lentelėje.
+4. Serveris gauna individualius naudotojo svorius iš user_preferences lentelės.
+5. PostgreSQL funkcija get_alert_candidates_v2 atrenka tinkamas degalines.
+6. PostGIS naudojamas geografiniam atstumui ir paieškos spinduliui apskaičiuoti.
+7. Kandidatai perduodami rekomendacijų algoritmui.
+8. Algoritmas apskaičiuoja kandidatų įverčius.
+9. Geriausias kandidatas pateikiamas naudotojo sąsajoje.
+10. Esant tinkamai Telegram konfigūracijai, rekomendacija gali būti siunčiama pranešimu.
 
-Serverio komponentai naudoja atskirą privilegijuotą
-PostgreSQL prisijungimą administracinėms operacijoms.
+### 2.5. Projektavimo sprendimas ir jo pagrindimas
 
-Ši matrica aprašo pagrindinius aplikacijos objektus,
-o ne visus PostgreSQL ir PostGIS sisteminius objektus.
+Pagrindinis projektavimo sprendimas – rekomendacijų algoritmo atskyrimas nuo naudotojo sąsajos, duomenų bazės ir pranešimų siuntimo logikos.
 
-### 5.7. Papildoma nuosavybės kontrolė
+Algoritmas realizuotas faile:
 
-Kursinio darbo metu naudotojų duomenų izoliacija
-sustiprinta serverio lygmeniu.
+[src/lib/recommendation/recommend.ts](../src/lib/recommendation/recommend.ts)
 
-Paieškos taisyklių modifikavimo ir šalinimo operacijose
-tikrinamas ne tik įrašo identifikatorius, bet ir
-autentifikuoto naudotojo identifikatorius.
+Pagrindinės funkcijos:
 
-Pranešimų istorijos įrašymo metu tikrinama, ar konkreti
-paieškos taisyklė priklauso nurodytam naudotojui.
+- rankCandidates – kandidatų filtravimas, vertinimas ir rikiavimas.
+- recommend – geriausios rekomendacijos ir jos įverčio grąžinimas.
+- pickWinner – geriausio kandidato grąžinimas.
 
-Taip realizuojami keli vienas kitą papildantys
-prieigos kontrolės mechanizmai.
+Algoritmas nepriklauso nuo React komponentų, HTTP užklausų ar tiesioginio prisijungimo prie duomenų bazės.
 
-## 6. Geografinė kandidatų atranka
+Jis gauna kandidatų masyvą, rekomendavimo režimą ir papildomus nustatymus.
 
-Geografinei kandidatų atrankai naudojamos PostGIS
-ST_DWithin ir ST_Distance funkcijos.
+Šis sprendimas leidžia tą pačią rekomendavimo logiką naudoti:
 
-ST_DWithin funkcija nustato, ar degalinė patenka į
-naudotojo pasirinktą paieškos spindulį.
+- Naudotojo rekomendacijų puslapyje.
+- Kuriant naują rekomendavimo taisyklę.
+- Periodinio pranešimų tikrinimo API.
+- Atskirame pranešimų vykdymo skripte.
+- Automatiniuose testuose.
 
-ST_Distance funkcija apskaičiuoja atstumą tarp naudotojo
-pasirinktos vietos ir degalinės.
+Taikomas atsakomybių atskyrimo principas ir vengiama programinio kodo dubliavimo (DRY).
 
-Atstumas iš metrų konvertuojamas į kilometrus.
+III etape individualūs naudotojų svoriai integruoti perduodant papildomus parametrus esamam algoritmui.
 
-Kandidatų atrankos metu tikrinama:
+Dėl šio sprendimo nereikėjo kurti atskiro rekomendavimo algoritmo kiekvienam naudotojui.
 
-- Paieškos taisyklės aktyvumo būsena.
-- Degalų tipas.
-- Maksimali priimtina kaina.
-- Maksimalus paieškos spindulys.
-- Pasirinktas prekės ženklas, jeigu jis nurodytas.
-- Kainų duomenų aktualumas.
+### 2.6. Rekomendavimo taisyklė
 
-Apskaičiuojamas geografinis atstumas, o ne realus
-važiavimo keliais maršruto ilgis.
+Sistema palaiko tris rekomendavimo režimus:
 
-## 7. Rekomendacijų generavimo procesas
+- Cheapest – mažiausia kaina.
+- Closest – mažiausias atstumas.
+- Best match – individualiai svertinis kriterijų įvertis.
 
-### 7.1. Rekomendacija sukūrus paieškos taisyklę
+Best match režime naudojama formulė:
 
-```mermaid
-sequenceDiagram
-    actor U as Naudotojas
-    participant A as Server Action
-    participant S as Supabase Auth
-    participant D as PostgreSQL
-    participant R as Rekomendacijų modulis
-    participant T as Telegram API
+S = Wp * P + Wd * D + Wf * F
 
-    U->>A: Sukuria paieškos taisyklę
-    A->>S: Patikrina naudotojo sesiją
-    S-->>A: Naudotojo identifikatorius
-    A->>D: Išsaugo paieškos taisyklę
-    A->>D: get_alert_candidates_v2
-    D-->>A: Tinkami kandidatai
-    A->>R: Perduoda kandidatus
-    R-->>A: Geriausias kandidatas arba null
+Kur:
 
-    opt Rastas kandidatas ir susieta Telegram paskyra
-        A->>D: Patikrina nuosavybę ir pranešimų istoriją
-        A->>T: Siunčia pranešimą
-        T-->>A: Siuntimo rezultatas
-        A->>D: Išsaugo sėkmingo siuntimo įrašą
-    end
+- S – bendras kandidato įvertis.
+- P – normalizuotas kainos įvertis.
+- D – normalizuotas atstumo įvertis.
+- F – duomenų senumo įvertis.
+- Wp – kainos svoris.
+- Wd – atstumo svoris.
+- Wf – aktualumo svoris.
+
+Mažesnis bendras įvertis reiškia tinkamesnį kandidatą.
+
+Numatytieji kriterijų svoriai:
+
+| Kriterijus | Svoris |
+| --- | ---: |
+| Kaina | 60 % |
+| Atstumas | 30 % |
+| Aktualumas | 10 % |
+
+III etape naudotojas gali individualiai pakeisti šiuos svorius.
+
+Visų trijų svorių suma turi būti lygi 100 procentų.
+
+### 2.7. Nedidelis pakeitimas ir testas
+
+Galimas nedidelis sistemos pakeitimas – numatytųjų kriterijų svorių pakeitimas iš 60/30/10 į 50/40/10.
+
+Pakeitimo vieta:
+
+src/lib/preferences/weights.ts
+
+Konstanta DEFAULT_USER_WEIGHTS.
+
+Pakeitimas būtų taikomas naudotojams, kurie dar neturi išsaugotos individualios konfigūracijos.
+
+Norint pakeisti numatytąsias reikšmes visoje sistemoje, papildomai reikėtų suderinti periodinių pranešimų SQL užklausų COALESCE reikšmes ir duomenų bazės lentelės numatytąsias reikšmes.
+
+Testavimo scenarijus:
+
+- Įvestis: naudotojas neturi išsaugotų individualių nustatymų.
+- Laukiamas rezultatas: grąžinami nauji numatytieji svoriai 50/40/10.
+- Konvertavimo rezultatas: 0.5/0.4/0.1.
+- Naudotojai, turintys išsaugotus nustatymus, išlaiko ankstesnes reikšmes.
+
+Esami testai:
+
+- src/lib/preferences/weights.test.ts
+- src/lib/recommendation/recommend.test.ts
+
+Šis pakeitimas aprašomas kaip galimas plėtros scenarijus. Galutinėje sistemoje išlaikomi 60/30/10 numatytieji svoriai.
+
+### 2.8. Pagrindinės funkcijos regresinis testavimas
+
+II etape sukurti 35 rekomendacijų algoritmo testai išlaikyti III etape.
+
+Papildomai sukurti 13 individualių kriterijų svorių testų ir 10 naudotojų rolių testų.
+
+Testavimo komanda:
+
+```bash
+npm test
 ```
 
-### 7.2. Periodinis rekomendacijų tikrinimas
+2026-12-03 rezultatas:
 
-Periodinių užduočių vykdymo metu:
+- Tests: 68
+- Pass: 68
+- Fail: 0
 
-1. Patikrinama užklausos autentifikacija.
-2. Iš duomenų bazės atrenkamos aktyvios paieškos taisyklės.
-3. Atrenkami tinkami degalinių kandidatai.
-4. Kandidatai grupuojami pagal paieškos taisyklę.
-5. Iškviečiamas bendras rekomendacijų algoritmas.
-6. Patikrinama ankstesnių pranešimų istorija.
-7. Nustatoma susieta Telegram paskyra.
-8. Išsiunčiamas pranešimas.
-9. Išsaugomas sėkmingo siuntimo įrašas.
+Visi 35 pagrindinės rekomendavimo funkcijos testai išliko sėkmingi.
 
-Bendras rekomendacijų modulis naudojamas:
+## 3. Pagrindinis kokybės atributas
 
-- src/app/alerts/actions.ts
-- src/app/api/notify-alerts/route.ts
-- notify/notify-alerts.js
+### 3.1. Saugumas
 
-Taip užtikrinama vienoda kandidatų vertinimo logika
-skirtinguose sistemos komponentuose.
+Pagrindinis galutinės sistemos kokybės atributas – saugumas.
 
-## 8. Autentifikacija ir prieigos kontrolė
+Sistema aptarnauja kelis naudotojus, todėl svarbu užtikrinti, kad naudotojai negalėtų pasiekti ar keisti svetimų duomenų bei vykdyti administracinių operacijų neturėdami tam reikalingų teisių.
 
-### 8.1. Naudotojų autentifikacija
+Saugumui užtikrinti naudojami:
 
-Naudotojų autentifikacijai naudojamas Supabase Auth
-Magic Link mechanizmas.
+- Supabase Auth.
+- PostgreSQL Row-Level Security.
+- Serverio lygmens autentifikacija ir autorizacija.
+- Naudotojų rolės.
+- Individualių nustatymų izoliacija.
+- Periodinių užklausų autentifikacija.
 
-Naudotojas autentifikuojamas naudojant el. paštu
-atsiųstą prisijungimo nuorodą.
+### 3.2. Pakartojamas bandymas
 
-Sėkmingai autentifikavus naudotoją sukuriama sesija,
-kurios identifikatorius naudojamas prieigos kontrolei.
+Bandymų aplinka:
 
-### 8.2. Rekomendacijų RPC funkcija
+- Windows.
+- Node.js 24.18.0.
+- Next.js 16.4.6.
+- Supabase PostgreSQL.
+- Dvi atskiros naudotojų paskyros.
 
-Individualiems rekomendacijų kandidatams gauti naudojama:
+Automatiniai testai paleidžiami naudojant:
 
-get_alert_candidates_v2(p_alert_id uuid)
-
-Funkcija realizuota naudojant SECURITY DEFINER mechanizmą.
-
-Kadangi funkcija vykdoma su jos savininko privilegijomis,
-joje aiškiai tikrinama paieškos taisyklės nuosavybė:
-
-```sql
-a.user_id = auth.uid()
+```bash
+npm test
 ```
 
-Funkcijos vykdymo teisė suteikta authenticated rolei.
+Duomenų izoliacijos testas:
 
-Anoniminiai naudotojai neturi teisės vykdyti šios funkcijos.
+[db/tests/preferences-isolation.sql](../db/tests/preferences-isolation.sql)
 
-Funkcijoje taip pat tikrinamos kandidatų kainos,
-geografiniai kriterijai ir duomenų aktualumas.
+Išsamūs testavimo žingsniai:
 
-### 8.3. Periodinių užduočių autentifikacija
+[QUALITY_ATTRIBUTES.md](QUALITY_ATTRIBUTES.md)
 
-Periodinių užduočių API maršrutai apsaugoti naudojant
-CRON_SECRET aplinkos kintamąjį.
+### 3.3. Faktiniai rezultatai
 
-Užklausoje pateikiama Authorization antraštė su Bearer
-autentifikacijos reikšme.
+| Sėkmės kriterijus | Faktinis rezultatas | Išvada |
+| --- | --- | --- |
+| Rolių testai sėkmingi | 10/10 | Pasiekta |
+| CRON autentifikacijos testai sėkmingi | 10/10 | Pasiekta |
+| Individualių nustatymų izoliacija | 4/4 | Pasiekta |
+| REST API saugumo scenarijai | 2/2 | Pasiekta |
+| Administracinio API prieigos kontrolė | 3/3 | Pasiekta |
+| Visi pasirinkti saugumo scenarijai sėkmingi | 29/29 | Pasiekta |
 
-Autentifikacijos logika centralizuota faile:
+Atlikti bandymai patvirtina saugumo kriterijų įvykdymą testuotomis sąlygomis.
 
-src/lib/security/cron-auth.ts
+Rezultatai neįrodo absoliutaus sistemos saugumo.
 
-Autentifikacijos mechanizmas:
+## 4. SaaS veikimas ir paleidimas
 
-- Atmeta užklausas be Authorization antraštės.
-- Atmeta neteisingą autentifikacijos reikšmę.
-- Atmeta užklausas, kai serverio raktas nesukonfigūruotas.
-- Naudoja timingSafeEqual reikšmių palyginimui.
+### 4.1. Prisijungimas ir klientų izoliacija
 
-Neautorizuotoms užklausoms grąžinamas HTTP 401 statusas.
+Naudotojai autentifikuojami naudojant Supabase Auth.
 
-## 9. Telegram integracija
+Serveris gauna autentifikuoto naudotojo identifikatorių naudodamas auth.getUser().
 
-### 9.1. Paskyros susiejimas
+Individualių naudotojų duomenys atskiriami pagal user_id.
 
-Telegram paskyros susiejimui naudojamas unikalus UUID
-tokenas.
+Šioje sistemoje SaaS klientas yra individuali naudotojo paskyra. Atskiros organizacijų hierarchijos nerealizuotos.
 
-Susiejimo procesas:
+Duomenų bazės lygmeniu naudojama RLS taisyklė:
 
-1. Autentifikuotas naudotojas inicijuoja susiejimą.
-2. Duomenų bazėje sukuriamas susiejimo įrašas.
-3. Sugeneruojamas unikalus susiejimo tokenas.
-4. Naudotojas atidaro Telegram botą su šiuo tokenu.
-5. Telegram perduoda užklausą webhook maršrutui.
-6. Patikrinama webhook autentifikacija.
-7. Patikrinamas tokenas ir susiejimo būsena.
-8. Išsaugomas Telegram pokalbio identifikatorius.
-9. Panaudotas tokenas pakeičiamas nauju.
+auth.uid() = user_id
 
-### 9.2. Vienkartinio tokeno apsauga
+Individualių nustatymų lentelėje realizuotos SELECT, INSERT ir UPDATE politikos.
 
-Kursinio darbo metu įgyvendintas atominis Telegram
-susiejimo įrašo atnaujinimas.
+Serverio lygmeniu nustatymų skaitymo ir išsaugojimo funkcijos naudoja autentifikuoto naudotojo identifikatorių.
 
-Atnaujinimas atliekamas tik tuo atveju, kai tokenas
-sutampa ir paskyra dar nėra susieta.
+REST API neleidžia naudotojui pateikti user_id lauko.
 
-Pagrindinės atnaujinimo sąlygos:
+Atliktų izoliacijos testų rezultatai:
 
-```sql
-WHERE link_token = $2::uuid
-  AND chat_id IS NULL
+| Veiksmas | Rezultatas |
+| --- | --- |
+| A naudotojas skaito savo nustatymus | Leidžiama |
+| A naudotojas skaito B nustatymus | Blokuojama |
+| A naudotojas keičia B nustatymus | Blokuojama |
+| A naudotojas keičia savo nustatymus | Leidžiama |
+| A naudotojas perduoda svetimą user_id REST API | HTTP 400 |
+
+Realizacija:
+
+- src/lib/preferences/server.ts
+- src/app/api/preferences/route.ts
+- db/migrations/user-preferences.sql
+- db/tests/preferences-isolation.sql
+
+### 4.2. Naudotojų rolės
+
+Sistemoje realizuotos dvi rolės:
+
+- user – įprastas naudotojas.
+- admin – administratorius.
+
+Administratorius nustatomas pagal autentifikuoto naudotojo el. pašto adresą ir ADMIN_EMAIL aplinkos kintamąjį.
+
+Jeigu administratoriaus konfigūracija nepateikta, administratoriaus teisės nesuteikiamos.
+
+Rolių nustatymo logika centralizuota faile:
+
+[src/lib/auth/roles.ts](../src/lib/auth/roles.ts)
+
+Administracinė prieiga tikrinama:
+
+- src/proxy.ts
+- src/app/api/admin/import/route.ts
+
+Nagrinėjamas administracinis veiksmas – degalų kainų importavimas.
+
+| Naudotojas | Faktinis rezultatas |
+| --- | --- |
+| Neprisijungęs naudotojas | HTTP 401 |
+| Įprastas naudotojas | HTTP 403 |
+| Administratorius su tinkamu ADMIN_SECRET, nepateikus failo | HTTP 400 |
+
+Administratoriaus užklausa pasiekė failo validacijos etapą, o teisių neturinčių naudotojų užklausos buvo atmestos anksčiau.
+
+### 4.3. Individuali kliento konfigūracija
+
+Kiekvienas naudotojas gali individualiai nustatyti rekomendavimo kriterijų svorius.
+
+Nustatymai saugomi user_preferences lentelėje.
+
+| Laukas | Paskirtis |
+| --- | --- |
+| user_id | Naudotojo identifikatorius |
+| price_weight | Kainos kriterijaus svoris |
+| distance_weight | Atstumo kriterijaus svoris |
+| freshness_weight | Aktualumo kriterijaus svoris |
+| updated_at | Nustatymų atnaujinimo laikas |
+
+Duomenų bazėje tikrinama, kad kiekvieno kriterijaus reikšmė būtų nuo 0 iki 100, o jų suma būtų lygi 100.
+
+Praktinio bandymo metu dviejose paskyrose išsaugotos skirtingos konfigūracijos.
+
+| Naudotojas | Kaina | Atstumas | Aktualumas |
+| --- | ---: | ---: | ---: |
+| A | 100 % | 0 % | 0 % |
+| B | 0 % | 0 % | 100 % |
+
+Duomenų bazėje patvirtinta, kad abu naudotojai turi atskirus nustatymų įrašus.
+
+A naudotojui taikomas kainos prioritetas, o B naudotojui – duomenų aktualumo prioritetas.
+
+Automatiniai rekomendacijų algoritmo testai papildomai patvirtina, kad kriterijų svoriai gali pakeisti kandidatų pasirinkimą.
+
+Individualių nustatymų izoliacijos testai patvirtina, kad vienas naudotojas negali pakeisti kito naudotojo konfigūracijos.
+
+Dviejų paskyrų rekomendacijų palyginimas naudojant identišką kandidatų rinkinį realioje naudotojo sąsajoje atskirai dar neužfiksuotas.
+
+### 4.4. Stateless REST API
+
+Realizuoti du REST API metodai:
+
+| Metodas | Maršrutas | Paskirtis |
+| --- | --- | --- |
+| GET | /api/preferences | Individualių nustatymų gavimas |
+| PUT | /api/preferences | Individualių nustatymų keitimas |
+
+Realizacija:
+
+[src/app/api/preferences/route.ts](../src/app/api/preferences/route.ts)
+
+PUT užklausos pavyzdys:
+
+```json
+{
+  "price": 70,
+  "distance": 20,
+  "freshness": 10
+}
 ```
 
-Sėkmingo atnaujinimo metu sugeneruojamas naujas tokenas.
+Užklausos apdorojimo eiga:
 
-Papildomai duomenų bazėje realizuotas UNIQUE apribojimas
-link_token laukui.
+1. Serveris patikrina autentifikacijos duomenis.
+2. Nustato prisijungusio naudotojo identifikatorių.
+3. Patikrina pateiktus JSON duomenis.
+4. Patikrina kriterijų svorių reikšmes ir sumą.
+5. Išsaugo nustatymus PostgreSQL duomenų bazėje.
+6. Grąžina rezultatą JSON formatu.
 
-Šis mechanizmas neleidžia pakartotinai panaudoti jau
-panaudoto tokeno ar perrašyti susietos paskyros per
-atnaujintą webhook maršrutą.
+API nesaugo individualių nustatymų serverio proceso atmintyje tarp užklausų.
 
-Atskiras telegram-bot kataloge esantis ankstesnis boto
-vykdymo komponentas nebuvo išsamiai audituotas pagal
-naują susiejimo mechanizmą.
+Kiekviena užklausa turi jai apdoroti reikalingą autentifikacijos informaciją.
 
-### 9.3. Webhook autentifikacija
+Todėl užklausą gali apdoroti kitas tinkamai sukonfigūruotas serverio procesas, turintis prieigą prie tos pačios duomenų bazės.
 
-Telegram webhook užklausos tikrinamos pagal antraštę:
+Praktinio testavimo metu perkrovus serverį individualūs nustatymai išliko.
 
-X-Telegram-Bot-Api-Secret-Token
+Stateless principas demonstruojamas nustatymų REST API. Administracinio importavimo užklausų dažnio ribojimas vis dar naudoja konkretaus serverio proceso atmintį.
 
-Antraštės reikšmė lyginama su TELEGRAM_WEBHOOK_SECRET
-aplinkos kintamuoju.
+### 4.5. Vietinis paleidimas
 
-Užklausos atmetamos, jeigu autentifikacijos reikšmė
-nepateikta, neteisinga arba nesukonfigūruota serveryje.
+Aplikacija konteinerizuota naudojant Docker ir Docker Compose.
 
-## 10. Išorinės integracijos
+Konteinerizacijos failai:
 
-### 10.1. Lietuvos energetikos agentūra
+- Dockerfile
+- .dockerignore
+- compose.yaml
 
-Pagrindinis degalų kainų duomenų šaltinis yra Lietuvos
-energetikos agentūros skelbiami CSV duomenys.
+Naudojama kelių etapų Docker image surinkimo strategija.
 
-Duomenų importavimo metu kainos susiejamos su
-duomenų bazėje esančiomis degalinėmis.
+Pirmajame etape įdiegiamos priklausomybės ir sukompiliuojama Next.js aplikacija.
 
-Kainų istorija papildoma naujais įrašais.
+Antrajame etape paruošiama aplikacijos vykdymo aplinka.
 
-2026-11-27 kainų atnaujinimo metu importuoti 1935 kainų
-įrašai, susieti su 710 degalinių.
+Aplikacija vykdoma naudojant Node.js 24.18.0 ir neprivilegijuotą node naudotoją.
 
-Visiškas importuotų kainų atitikties pirminiam šaltiniui
-auditas nebuvo atliktas.
+Slapti aplinkos kintamieji perduodami konteinerio paleidimo metu naudojant .env.local failą.
 
-### 10.2. Geokodavimo infrastruktūra
+Viešieji Supabase kintamieji papildomai perduodami aplikacijos kompiliavimo metu.
 
-Adresų paieškai aplikacijoje numatyta Photon
-geokodavimo paslaugos integracija.
+.env.local failas neįtraukiamas į Docker image.
 
-Ankstesniuose projekto etapuose degalinių koordinačių
-paruošimui naudoti OpenStreetMap ir Lietuvos adresų
-registro duomenys bei rankinė koordinačių patikra.
+Po README aprašyto pradinio paruošimo sistema paleidžiama viena komanda:
 
-Geokodavimo paslaugos veikimas priklauso nuo išorinės
-infrastruktūros prieinamumo.
+```bash
+docker compose --env-file .env.local up --build
+```
 
-### 10.3. Administraciniai LEA pranešimai
+Aplikacijos adresas:
 
-Periodinė LEA tikrinimo užduotis nustato, ar paskelbti
-nauji degalų kainų duomenys.
+http://localhost:3000
 
-Kursinio darbo metu administracinių pranešimų gavėjas
-atskirtas nuo įprastų sistemos naudotojų.
-
-Gavėjas nustatomas naudojant LEA_ADMIN_CHAT_ID aplinkos
-kintamąjį.
-
-Pranešimo istorijos įrašas sukuriamas tik po sėkmingo
-Telegram API atsakymo.
-
-Šis komponentas informuoja administratorių apie naujus
-duomenis, tačiau pats neatlieka viso automatinio kainų
-importavimo proceso.
-
-## 11. Diegimo architektūra
+### 4.6. Diegimo architektūra
 
 ```mermaid
 flowchart TD
-    USER[Naudotojo naršyklė]
-    TELEGRAM[Telegram platforma]
-    LEA[LEA duomenų šaltinis]
-    PHOTON[Photon paslauga]
+    B[Naudotojo naršyklė]
 
-    subgraph VERCEL[Vercel infrastruktūra]
-        APP[Next.js aplikacija]
-        JOBS[Periodinės užduotys]
+    subgraph Docker[Docker konteineris]
+        N[Next.js 16.4.6]
+        A[REST API ir Server Actions]
+        R[Rekomendacijų modulis]
+        N --> A
+        A --> R
     end
 
-    subgraph SUPABASE[Supabase infrastruktūra]
+    subgraph Supabase[Supabase Cloud]
         AUTH[Supabase Auth]
         DB[(PostgreSQL ir PostGIS)]
     end
 
-    USER --> APP
-    APP --> AUTH
-    APP --> DB
-    JOBS --> APP
-    APP --> TELEGRAM
-    TELEGRAM --> APP
-    APP --> LEA
-    APP --> PHOTON
+    B -->|HTTP 3000| N
+    A -->|HTTPS| AUTH
+    A -->|HTTPS arba SQL| DB
 ```
 
-Diagrama vaizduoja sistemos diegimo modelį, o ne
-patvirtintą visų komponentų veikimo būseną.
+Duomenų bazė nekonteinerizuojama, nes naudojama esama Supabase debesijos infrastruktūra.
 
-Viešoji pilKura versija talpinama Vercel infrastruktūroje.
+Docker konteineriui reikalingas interneto ryšys.
 
-Kursinio darbo metu atlikti aplikacijos pakeitimai
-saugomi coursework Git šakoje ir patikrinti lokalioje
-aplinkoje.
+### 4.7. Konteinerizacijos rezultatai
 
-Atnaujinta aplikacijos versija dar nėra įdiegta
-į produkcinę aplinką.
-
-## 12. Duomenų bazės migracijos
-
-Kursinio darbo metu sukurtos keturios naujos migracijos.
-
-| Migracija | Paskirtis |
+| Rodiklis | Faktinis rezultatas |
 | --- | --- |
-| cheapest-stations-freshness.sql | Pasenusių kainų pašalinimas iš pigiausių degalinių rezultatų |
-| alert-candidates-v2.sql | Aktualumo ir nuosavybės kontrolę palaikanti RPC funkcija |
-| security-hardening.sql | Aplikacijos objektų prieigos privilegijų apribojimas |
-| telegram-token-security.sql | Telegram tokenų unikalumo užtikrinimas |
+| Docker versija | 29.10.1 |
+| Docker Compose versija | 5.8.1 |
+| Docker image sukūrimo trukmė | 84,8 s |
+| Next.js serverio pasiruošimo trukmė | 158 ms |
+| Node.js versija konteineryje | 24.18.0 |
+| Konteinerio būsena | Up |
+| Vykdymo naudotojas | node |
+| Aplikacijos portas | 3000 |
 
-Ankstesnė alerts-v2-migration.sql migracija nėra naujas
-kursinio darbo rezultatas.
+Papildomos patikrinimo komandos:
 
-Migracijų failai saugomi Git versijų kontrolės sistemoje,
-siekiant dokumentuoti duomenų bazės struktūros pakeitimus.
+```bash
+docker ps
+docker exec pilkura-web node --version
+docker exec pilkura-web whoami
+```
 
-## 13. Architektūrinių sprendimų pagrindimas
+Patvirtintas sėkmingas aplikacijos surinkimas ir serverio paleidimas konteineryje.
 
-| Sprendimas | Pagrindimas |
-| --- | --- |
-| Bendra duomenų bazė | Mažesnės infrastruktūros sąnaudos |
-| Shared Schema modelis | Paprastesnis bendrų duomenų naudojimas |
-| Row-Level Security | Naudotojų duomenų izoliacija DB lygmeniu |
-| PostGIS | Geografinė kandidatų atranka |
-| Atskiras rekomendacijų modulis | Kodo pakartotinis naudojimas ir testuojamumas |
-| Min-Max normalizavimas | Skirtingų matavimo vienetų kriterijų palyginimas |
-| Svertinis vertinimas | Kelių rekomendavimo kriterijų sujungimas |
-| Telegram integracija | Pranešimų pateikimas už aplikacijos ribų |
-| SQL migracijos | Duomenų bazės pakeitimų atsekamumas |
-| Git coursework šaka | Pradinės ir patobulintos versijų atskyrimas |
+Funkcinis testavimas Docker aplinkoje atliktas sekmingai: 7/7 scenarijai.
 
-## 14. Architektūros apribojimai
+## 5. Architektūros pakeitimai nuo I etapo
 
-- Shared Schema modelis užtikrina loginę, bet ne fizinę
-  naudotojų duomenų izoliaciją.
-- Privilegijuoti serverio komponentai gali apeiti RLS,
-  todėl jų prieigos kontrolė priklauso nuo serverio logikos.
-- PostGIS sisteminių objektų privilegijos nėra visiškai
-  apribotos dėl administracinės objektų nuosavybės.
-- Telegram tokenams nėra realizuotas atskiras galiojimo
-  terminas.
-- Lygiagrečios periodinės užduotys gali sukelti
-  pasikartojančius pranešimus.
-- Ankstesnis atskiras Telegram boto komponentas nebuvo
-  išsamiai patikrintas pagal naujus saugumo reikalavimus.
-- Išorinių integracijų veikimas priklauso nuo jų
-  prieinamumo ir konfigūracijos.
-- Visiškai automatinis degalų kainų atnaujinimas
-  nėra atkurtas.
-- Visiškas duomenų bazės atkūrimas nuo nulio nebuvo
-  patikrintas.
-- Sistemos apkrovos ir našumo testavimas nebuvo atliktas.
-- Atnaujintos aplikacijos diegimas produkcinėje aplinkoje
-  dar neatliktas.
+Pradinis projektas:
 
-## 15. Susijusi dokumentacija
+[pilKura-kursinio-I-dalis.md](../pilKura-kursinio-I-dalis.md)
 
-- [Projekto aprašymas](../README.md)
-- [Rekomendacijų algoritmas](RECOMMENDATION.md)
-- [Sistemos testavimas](TESTING.md)
-## 16. Personalizuotų rekomendacijų atvaizdavimo architektūra
+| I etapo planas | Galutinis sprendimas | Pakeitimo priežastis ir pasekmė |
+| --- | --- | --- |
+| Degalinių pasirinkimo modulis | Atskiras TypeScript rekomendacijų modulis | Algoritmą galima naudoti skirtingose sistemos dalyse ir testuoti nepriklausomai |
+| Mobiliesiems naudotojams skirta sistema | Internetinė Next.js aplikacija | Pasirinkta naršyklėje pasiekiama sistema, nereikalaujanti atskiro diegimo telefone |
+| Degalinių atranka pagal kainą ir atstumą | Papildomai vertinamas duomenų aktualumas | Sumažinama pasenusių kainų rekomendavimo rizika |
+| Rekomendavimo kriterijai | Individualūs kriterijų svoriai | Naudotojai gali pritaikyti rekomendacijas savo poreikiams |
+| Duomenų saugojimas PostgreSQL | Supabase PostgreSQL su PostGIS ir RLS | Geografinės užklausos ir duomenų izoliacija realizuojamos duomenų bazės lygmeniu |
+| Naudojamumas kaip pagrindinis kokybės atributas | Saugumas | SaaS architektūroje svarbi duomenų izoliacija, kurią galima patikrinti pakartojamais testais |
 
-II etapo metu rekomendacijų generavimo funkcionalumas papildytas
-tiesioginiu rezultatų atvaizdavimu naudotojo sąsajoje.
+Pagrindinė sistemos paskirtis nuo I etapo nepasikeitė.
 
-Anksčiau personalizuotos rekomendacijos daugiausia buvo
-perduodamos naudotojui Telegram pranešimais. Patobulintoje
-realizacijoje rekomendacijos taip pat pateikiamos alertų puslapyje.
+Galutinė sistema papildyta autentifikacija, naudotojų rolėmis, individualia konfigūracija ir konteinerizuota vykdymo aplinka.
 
-### 16.1. Realizacijos komponentai
+## 6. AI panaudojimas
 
-| Failas | Atsakomybė |
-|---|---|
-| src/app/alerts/page.tsx | Serverinis alertų ir rekomendacijų duomenų paruošimas |
-| src/app/alerts/AlertsList.tsx | Alertų ir rekomendacijų kortelių atvaizdavimas |
-| src/app/alerts/AlertForm.tsx | Naudotojo kriterijų įvedimas |
-| src/lib/recommendation/recommend.ts | Centralizuotas rekomendacijų algoritmas |
-| db/migrations/alert-candidates-v2.sql | Kandidatų atranka ir nuosavybės kontrolė |
+Kursinio darbo metu naudotas ChatGPT.
 
-### 16.2. Rekomendacijos pateikimo procesas
+AI naudotas kaip pagalbinis programavimo, testavimo ir dokumentacijos rengimo įrankis.
 
-1. Naudotojas prisijungia prie sistemos.
-2. Serverinis komponentas nuskaito naudotojo alertus.
-3. Patikrinama kiekvieno alerto aktyvumo būsena.
-4. Aktyviems alertams iškviečiama get_alert_candidates_v2 funkcija.
-5. Duomenų bazėje atrenkami tinkami kandidatai.
-6. Rekomendacijų algoritmas apskaičiuoja geriausią kandidatą.
-7. Apskaičiuotas rezultatas perduodamas naudotojo sąsajai.
-8. Naudotojui atvaizduojama rekomendacijos kortelė.
+| Įrankis ir užduotis | Kas sugeneruota ir panaudota | Kas atmesta arba pakeista | Kaip patikrinta |
+| --- | --- | --- | --- |
+| ChatGPT – rekomendacijų algoritmas | Kandidatų filtravimo ir vertinimo logika | Logika pritaikyta esamai duomenų struktūrai ir aktualumo kriterijui | 35 algoritmo testai |
+| ChatGPT – saugumas | RLS politikų ir autentifikacijos sprendimų pasiūlymai | Sprendimai pritaikyti esamai Supabase infrastruktūrai | SQL izoliacijos ir HTTP prieigos testai |
+| ChatGPT – individualūs nustatymai | Svorių validacija, serverio funkcijos ir naudotojo sąsaja | Nustatymai integruoti į esamą rekomendavimo modulį, nekuriant atskiro algoritmo | 13 svorių testų ir praktinis testavimas |
+| ChatGPT – REST API | GET ir PUT metodų realizacija | API apribotas autentifikuoto naudotojo nustatymais, neleidžiant perduoti user_id | 6 praktiniai scenarijai |
+| ChatGPT – Docker | Dockerfile ir Compose konfigūracija | Duomenų bazė palikta Supabase debesijoje | Docker build ir konteinerio paleidimas |
+| ChatGPT – dokumentacija | README ir architektūros dokumentų struktūra bei tekstas | Nepatikrinti rezultatai neįtraukiami kaip patvirtinti bandymai | Palyginimas su kodo pakeitimais ir testų išvestimis |
 
-Rekomendacijų skaičiavimas atliekamas serverio pusėje.
-Naudotojo sąsajai perduodamas apskaičiuotas rezultatas.
+AI pasiūlymai buvo integruojami į projektą etapais.
 
-Kandidatų atranka atliekama naudojant autentifikuoto
-naudotojo kontekstą ir duomenų bazės nuosavybės kontrolę.
+Pakeitimai tikrinami naudojant TypeScript kompiliatorių, automatinius testus, SQL užklausas ir praktinį aplikacijos testavimą.
 
-Rekomendacijų algoritmas nėra dubliuojamas naudotojo sąsajoje.
-Naudojamas bendras rekomendacijų modulis.
+Galutinėje sistemoje rekomendacijos generuojamos deterministiniu algoritmu, o ne generatyviniu AI modeliu.
 
-### 16.3. Rekomendacijos būsenos
+## 7. Sistemos apribojimai
 
-Sistema palaiko keturias pagrindines atvaizdavimo būsenas:
+- Rekomendacijos priklauso nuo degalų kainų duomenų aktualumo.
+- Senesni nei septynių dienų kainų duomenys atmetami.
+- Geografinis atstumas skaičiuojamas tiesia linija, o ne pagal kelių maršrutą.
+- Administratoriaus rolė nustatoma pagal ADMIN_EMAIL.
+- Dinaminis administratorių rolių valdymas nerealizuotas.
+- Administracinio importavimo rate limiteris naudoja serverio proceso atmintį.
+- Konteinerizuotai aplikacijai reikalingas interneto ryšys su Supabase.
+- Telegram pranešimų veikimas su individualiais svoriais atskirai dar nepatikrintas.
+- Naudojamumo kaip papildomo kokybės atributo bandymai dar neatlikti.
+- III etapo versijos diegimas produkcinėje Vercel aplinkoje dar nepatvirtintas.
 
-- Rekomendacija rasta.
-- Tinkamų degalinių nerasta.
-- Alertas pristabdytas.
-- Rekomendacijos apskaičiavimo klaida.
+## 8. Išvados
 
-Best match režime papildomai pateikiamas algoritmo
-sprendimo paaiškinimas, leidžiantis naudotojui suprasti
-kriterijų įtaką galutiniam rezultatui.
+III etape pilKura papildyta SaaS sistemai reikalingais autentifikacijos, autorizacijos, duomenų izoliacijos ir individualios konfigūracijos sprendimais.
+
+Pagrindinis rekomendacijų algoritmas išlaikytas ir papildytas individualių kriterijų svorių naudojimu.
+
+Visi 68 automatiniai testai buvo sėkmingi.
+
+Pasirinkto saugumo atributo 29 testavimo scenarijai patvirtino nustatytų kriterijų pasiekimą testuotomis sąlygomis.
+
+Realizuotas autentifikuotas stateless REST API ir patvirtintas aplikacijos surinkimas bei paleidimas Docker konteineryje.
+
+Sistema turi atskirtus komponentus, todėl rekomendavimo logiką, naudotojo sąsają ir duomenų saugojimo mechanizmus galima tobulinti nepriklausomai.

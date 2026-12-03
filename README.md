@@ -1,4 +1,4 @@
-# pilKura – išmanioji degalų kainų rekomendavimo sistema
+﻿# pilKura – išmanioji degalų kainų rekomendavimo sistema
 
 pilKura yra internetinė degalų kainų stebėjimo ir personalizuotų
 degalinių rekomendacijų sistema, leidžianti naudotojams pasirinkti
@@ -18,8 +18,8 @@ didžiausią dėmesį skiriant daugiakriteriam rekomendacijų algoritmui,
 Multi-Tenancy architektūrai, naudotojų duomenų izoliacijai,
 prieigos kontrolei ir programinės įrangos testavimui.
 
-Pradinė sistemos versija saugoma Git main šakoje, o kursinio
-darbo metu atlikti pakeitimai realizuojami coursework šakoje.
+I etapo dokumentacija saugoma main šakoje, o kursinio
+II etapo pakeitimai saugomi coursework, III etapo - coursework-stage-3 šakoje.
 
 ## Pagrindinis funkcionalumas
 
@@ -80,7 +80,7 @@ Sistema palaiko tris rekomendavimo režimus:
 | closest | Parenkama artimiausia tinkama degalinė |
 | best_match | Parenkama geriausiai kelis kriterijus atitinkanti degalinė |
 
-Best match režime naudojami trys kriterijai:
+Best match režime naudojami trys individualiai konfigūruojami kriterijai (numatytieji svoriai):
 
 - Degalų kaina – 60 %.
 - Atstumas iki degalinės – 30 %.
@@ -119,6 +119,7 @@ Naudotojų duomenų izoliacija realizuojama šiose lentelėse:
 - alerts
 - telegram_links
 - notifications_log
+- user_preferences
 
 Degalinių, degalų kainų ir savivaldybių duomenys yra bendri
 sistemos naudotojams.
@@ -238,6 +239,7 @@ Migracijų taikymo seka:
 3. alert-candidates-v2.sql
 4. security-hardening.sql
 5. telegram-token-security.sql
+6. user-preferences.sql
 
 Migracijų failai saugomi db/migrations kataloge.
 
@@ -287,6 +289,8 @@ kontrolei naudojamas src/proxy.ts failas.
 
 | Maršrutas | Paskirtis |
 | --- | --- |
+| GET /api/preferences | Individualių nustatymų gavimas |
+| PUT /api/preferences | Individualių nustatymų atnaujinimas |
 | /api/admin/import | Degalų kainų duomenų importavimas |
 | /api/geocode | Geografinės vietos paieška |
 | /api/notify-alerts | Periodinis rekomendacijų tikrinimas |
@@ -404,7 +408,7 @@ Išsamesnė testavimo metodika ir apribojimai pateikiami
   nėra visiškai atkurta.
 - Geokodavimo paslaugai reikalinga veikianti išorinė
   infrastruktūra.
-- Rekomendacijų kriterijų svoriai parinkti projektavimo metu,
+- Numatytieji rekomendacijų kriterijų svoriai parinkti projektavimo metu,
   neatliekant naudotojų preferencijų tyrimo.
 - Neatnaujinus kainų ilgiau nei septynias dienas,
   sistema gali negrąžinti tinkamų rekomendacijų.
@@ -413,7 +417,7 @@ Išsamesnė testavimo metodika ir apribojimai pateikiami
 
 ## Diegimo būsena
 
-Kursinio darbo aplikacijos pakeitimai realizuoti coursework
+Galutiniai III etapo aplikacijos pakeitimai realizuoti coursework-stage-3
 Git šakoje ir patikrinti lokalioje aplinkoje.
 
 Dalis duomenų bazės migracijų jau pritaikyta naudojamoje
@@ -481,3 +485,121 @@ Abiejose paskyrose sukuriami skirtingi alertai. Patikrinama,
 kad kiekvienas naudotojas mato tik savo alertus ir rekomendacijas.
 
 Telegram susiejimas nėra būtinas rekomendacijoms svetainėje gauti.
+
+## III etapo funkcionalumas
+
+III etape realizuota:
+
+- Naudotojo ir administratoriaus rolės.
+- Administracinio API prieigos kontrolė.
+- Individualūs rekomendacijų kriterijų svoriai.
+- Individualių nustatymų izoliacija naudojant RLS.
+- Autentifikuotas stateless REST API.
+- Aplikacijos konteinerizacija naudojant Docker Compose.
+
+Individualūs svoriai saugomi user_preferences lentelėje.
+Kiekvieno kriterijaus reikšmė gali būti nuo 0 iki 100,
+o visų trijų kriterijų suma turi būti lygi 100.
+
+Nustatymai taikomi Best match rekomendavimo režimui.
+
+## Paleidimas naudojant Docker
+
+### Pradinis paruošimas
+
+- Įdiegti Docker Desktop su Docker Compose.
+- Paleisti Docker Engine.
+- Paruošti Supabase duomenų bazę ir pritaikyti migracijas.
+- Sukurti .env.local pagal .env.local.example.
+- Įrašyti reikalingus aplinkos kintamuosius.
+- Supabase Auth nustatymuose leisti lokalų autentifikacijos callback adresą.
+- Užtikrinti, kad 3000 portas būtų laisvas.
+
+### Paleidimo komanda
+
+```bash
+docker compose --env-file .env.local up --build
+```
+
+Sistema pasiekiama http://localhost:3000.
+
+Konteineryje naudojama Node.js 24.18.0 Linux aplinka.
+Aplikacija vykdoma neprivilegijuoto node naudotojo teisėmis.
+
+Viešieji Supabase aplinkos kintamieji perduodami
+kompiliavimo metu. Slapti serverio kintamieji
+perduodami konteinerio paleidimo metu.
+
+.env.local failas neįtraukiamas į Docker image.
+
+Duomenų bazė ir autentifikacijos infrastruktūra
+veikia Supabase debesijoje.
+
+### Sustabdymas
+
+```bash
+docker compose --env-file .env.local down
+```
+
+## III etapo testavimo rezultatai
+
+2026-12-03 atlikti bandymai:
+
+| Testavimo kategorija | Atlikta | Sėkminga |
+| --- | ---: | ---: |
+| Rekomendacijų algoritmas | 35 | 35 |
+| CRON autentifikacija | 10 | 10 |
+| Naudotojų rolės | 10 | 10 |
+| Individualių svorių validacija | 13 | 13 |
+| Iš viso automatinių testų | 68 | 68 |
+| Individualių nustatymų RLS testai | 4 | 4 |
+| REST API praktiniai scenarijai | 6 | 6 |
+
+Automatiniai testai paleidžiami komanda:
+
+```bash
+npm test
+```
+
+Individualių nustatymų izoliacijos testas:
+
+db/tests/preferences-isolation.sql
+
+Prieš vykdant SQL testą būtina nurodyti dviejų
+testavimo paskyrų identifikatorius.
+
+Docker image sukūrimas truko 84,8 sekundės.
+Next.js serveris konteineryje pasiruošė per 158 ms.
+Patvirtinta Node.js versija ir neprivilegijuotas naudotojas.
+
+## III etapo demonstracijos scenarijus
+
+1. Paleisti sistemą naudojant Docker Compose.
+2. Prisijungti su dviem atskiromis paskyromis.
+3. Parodyti atskirus naudotojų alertus.
+4. Sukurti Best match rekomendavimo taisyklę.
+5. Pakeisti individualius rekomendacijų svorius.
+6. Parodyti nustatymų poveikį rekomendacijai.
+7. Patikrinti, kad kitos paskyros nustatymai nepasikeitė.
+8. Pademonstruoti administratoriaus prieigos kontrolę.
+9. Pademonstruoti GET ir PUT /api/preferences.
+10. Paleisti automatinius ir duomenų izoliacijos testus.
+
+## III etapo dokumentacija
+
+- [Galutinė architektūra](docs/ARCHITECTURE.md)
+- [Kokybės atributų patikrinimas](docs/QUALITY_ATTRIBUTES.md)
+- [Testavimo metodika ir rezultatai](docs/TESTING.md)
+- [Rekomendacijų algoritmas](docs/RECOMMENDATION.md)
+
+## Papildomi III etapo apribojimai
+
+- Administratoriaus rolė nustatoma pagal ADMIN_EMAIL.
+- Administracinio importavimo užklausų dažnio ribojimas
+  naudoja konkretaus serverio proceso atmintį.
+- Stateless principas demonstruojamas individualių
+  nustatymų REST API.
+- Konteinerizuotai aplikacijai reikalingas interneto
+  ryšys su Supabase.
+- Telegram pranešimų veikimas su individualiais
+  rekomendacijų svoriais atskirai dar nepatikrintas.

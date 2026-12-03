@@ -1,4 +1,4 @@
-# pilKura – sistemos testavimas
+﻿# pilKura – sistemos testavimas
 
 ## 1. Testavimo tikslas
 
@@ -1038,3 +1038,211 @@ neteisėto panaudojimo rizika.
 
 Automatinis degalų kainų atnaujinimas neatkurtas.
 Demonstracijos rezultatai priklauso nuo duomenų aktualumo.
+
+---
+
+## III etapo testavimas
+
+Bandymo data: 2026-12-03.
+
+III etape papildomai testuojamos naudotojų rolės,
+individuali konfigūracija, REST API ir konteinerizuota
+aplikacijos vykdymo aplinka.
+
+### Automatiniai testai
+
+Testavimo komanda:
+
+```bash
+npm test
+```
+
+| Testavimo modulis | Testų skaičius | Sėkmingi |
+| --- | ---: | ---: |
+| Rekomendacijų algoritmas | 35 | 35 |
+| CRON autentifikacija | 10 | 10 |
+| Naudotojų rolės | 10 | 10 |
+| Individualių svorių validacija | 13 | 13 |
+| Iš viso | 68 | 68 |
+
+Visi II etapo automatiniai testai išliko sėkmingi.
+
+Nauji testavimo failai:
+
+- src/lib/auth/roles.test.ts
+- src/lib/preferences/weights.test.ts
+
+### Individualių nustatymų testavimas
+
+Individualių kriterijų svorių validacija tikrina:
+
+- Numatytąsias reikšmes.
+- Individualias reikšmes.
+- Kraštines reikšmes nuo 0 iki 100.
+- Neigiamų reikšmių atmetimą.
+- Trupmeninių reikšmių atmetimą.
+- Netinkamos svorių sumos atmetimą.
+- Procentinių reikšmių konvertavimą algoritmui.
+- Individualių naudotojų konfigūracijų nepriklausomumą.
+
+Praktinio testavimo metu patvirtintas nustatymų
+išsaugojimas ir jų išlikimas perkrovus puslapį.
+
+### Individualių nustatymų izoliacija
+
+Testavimo failas:
+
+db/tests/preferences-isolation.sql
+
+| ID | Scenarijus | Rezultatas |
+| --- | --- | --- |
+| P01 | Savų nustatymų skaitymas | PASS |
+| P02 | Svetimų nustatymų skaitymo blokavimas | PASS |
+| P03 | Svetimų nustatymų keitimo blokavimas | PASS |
+| P04 | Savų nustatymų keitimas | PASS |
+
+Rezultatas: 4/4 sėkmingi testai.
+
+Testai vykdomi Supabase SQL Editor aplinkoje,
+naudojant dviejų testavimo paskyrų identifikatorius.
+
+Testavimo transakcija užbaigiama ROLLBACK operacija.
+
+### Naudotojų rolių testavimas
+
+| ID | Scenarijus | Laukiamas rezultatas | Faktinis rezultatas |
+| --- | --- | --- | --- |
+| A01 | Neautentifikuota administracinė užklausa | HTTP 401 | PASS |
+| A02 | Įprasto naudotojo administracinė užklausa | HTTP 403 | PASS |
+| A03 | Administratoriaus užklausa be importuojamo failo, pateikus tinkamą ADMIN_SECRET | HTTP 400 | PASS |
+
+Trečiasis scenarijus patvirtina, kad administratorius
+praėjo autentifikacijos ir autorizacijos patikras.
+
+Realus importavimas šio bandymo metu nevykdytas.
+
+### Stateless REST API testavimas
+
+Testuojamas maršrutas: /api/preferences.
+
+| ID | Scenarijus | Laukiamas rezultatas | Faktinis rezultatas |
+| --- | --- | --- | --- |
+| T01 | Autentifikuotas GET | HTTP 200 | PASS |
+| T02 | Autentifikuotas PUT | HTTP 200 | PASS |
+| T03 | Netinkama svorių suma | HTTP 400 | PASS |
+| T04 | Svetimo user_id perdavimas | HTTP 400 | PASS |
+| T05 | Neautentifikuotas GET | HTTP 401 | PASS |
+| T06 | Serverio perkrovimas | Nustatymai išlieka | PASS |
+
+Rezultatas: 6/6 sėkmingi praktiniai scenarijai.
+
+Testai atlikti naršyklės Developer Tools aplinkoje.
+Rezultatai užfiksuoti pagal praktinio testavimo patvirtinimą.
+
+T06 scenarijus patvirtina duomenų išlikimą,
+o stateless architektūros principas papildomai
+pagrindžiamas API realizacija.
+
+### Docker konteinerizacijos testavimas
+
+Paleidimo komanda:
+
+```bash
+docker compose --env-file .env.local up --build
+```
+
+| Patikrinimas | Faktinis rezultatas |
+| --- | --- |
+| Docker Engine | Veikia |
+| Docker Compose | Veikia |
+| Priklausomybių diegimas | PASS |
+| Next.js production build | PASS |
+| Docker image sukūrimas | PASS |
+| Konteinerio paleidimas | PASS |
+| Node.js versija | v24.18.0 |
+| Konteinerio naudotojas | node |
+| Konteinerio būsena | Up |
+| Aplikacijos portas | 3000 |
+
+Docker image sukūrimo trukmė: 84,8 sekundės.
+
+Next.js serverio pasiruošimo trukmė: 158 ms.
+
+Papildomos patikrinimo komandos:
+
+```bash
+docker ps
+docker exec pilkura-web node --version
+docker exec pilkura-web whoami
+```
+
+### III etapo rezultatų suvestinė
+
+| Testavimo kategorija | Atlikta | Sėkminga |
+| --- | ---: | ---: |
+| Automatiniai testai | 68 | 68 |
+| Individualių nustatymų SQL izoliacijos testai | 4 | 4 |
+| Administracinio API praktiniai scenarijai | 3 | 3 |
+| REST API praktiniai scenarijai | 6 | 6 |
+| Iš viso | 81 | 81 |
+
+Ši suvestinė apima III etape vykdytus automatinius
+ir nurodytus praktinius testavimo scenarijus.
+Docker techniniai patikrinimai skaičiuojami atskirai.
+
+### Papildomai reikalingi patikrinimai
+
+
+- Telegram pranešimų veikimas su individualiais svoriais.
+- Dviejų naudotojų rekomendacijų palyginimas
+  naudojant identiškus kandidatus.
+- III etapo versijos diegimo debesijoje patikrinimas.
+
+### Išvada
+
+III etape realizuotos funkcijos nepablogino
+automatiniuose testuose tikrinamo pagrindinio
+rekomendacijų algoritmo veikimo.
+
+Individualių nustatymų izoliacija, naudotojų rolės
+ir REST API veikimas patvirtinti testuotomis sąlygomis.
+
+Aplikacija sėkmingai sukompiliuota ir paleista
+Docker konteineryje.
+
+Išsamus saugumo kokybės atributo įvertinimas
+pateikiamas QUALITY_ATTRIBUTES.md dokumente.
+
+## Galutinis Docker funkcinis testavimas
+
+Bandymo data: 2026-12-03.
+
+| ID | Scenarijus | Rezultatas |
+| --- | --- | --- |
+| D01 | Pagrindinio puslapio užkrovimas | PASS |
+| D02 | Naudotojo autentifikacija | PASS |
+| D03 | Esamų alertų atvaizdavimas | PASS |
+| D04 | Individualių svorių keitimas | PASS |
+| D05 | Nustatymų išlikimas perkrovus puslapį | PASS |
+| D06 | Administratoriaus puslapio pasiekiamumas | PASS |
+| D07 | Atsijungimas nuo paskyros | PASS |
+
+Rezultatas: 7/7 sėkmingi funkciniai testai.
+
+### Aptikta ir ištaisyta problema
+
+Pirminio testavimo metu autentifikacijos callback
+nukreipdavo naudotoją į vidinį Docker serverio
+adresą 0.0.0.0:3000.
+
+Pataisytas failas:
+
+src/app/auth/callback/route.ts
+
+Po pataisymo Docker image sukurtas iš naujo.
+Prisijungimas pakartotinai patikrintas sėkmingai.
+
+Papildomai apribotas callback next parametras.
+
+Prisijungimas produkcinėje Vercel aplinkoje
+po šio pakeitimo dar nepatikrintas.
