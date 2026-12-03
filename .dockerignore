@@ -1,0 +1,17 @@
+node_modules
+.next
+.git
+.github
+.env
+.env.*
+**/.env
+**/.env.*
+*.log
+coverage
+.vscode
+.idea
+.DS_Store
+*.zip
+*.rar
+*.pem
+*.key
